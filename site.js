@@ -13,14 +13,15 @@ function go(h) {
   const e = document.getElementById(h);
   const rule = e?.matches('.rule') ? e : null, inRules = h === 'rules' || !!rule;
   const fig = e?.closest('.v'), mod = e?.closest('.mod');
-  const group = mod ? $('#' + mod.dataset.g) : e?.matches('.layer[id^=g]') ? e : null;
+  const chain = [], steps = [];   // 從最外面一路走到目前這一層
+  for (let g = mod ? document.getElementById(mod.dataset.g) : e?.matches('.layer[id^=g]') ? e : null; g; g = document.getElementById(g.dataset.p)) chain.unshift(g);
+  steps.push(...chain.map(g => g.id)); if (mod) steps.push(mod.id);
   const clu = mod && (e.closest('.clu') || $('.clu', mod)), tabs = mod && $('[data-tabs]', mod);
   $('#find').hidden = inRules; $('#rules').hidden = !inRules;
   $$('[data-nav]').forEach(a => mark(a, (a.dataset.nav === 'rules') === inRules, 'page'));
-  only('.layer[id^=g]', group); only('.mod', mod); only('.clu', clu); only('.rule', rule);
-  $('.home-end').hidden = !!group;
-  L1.classList.toggle('done', !!group); pick(L1, group?.id);
-  if (group) { group.classList.toggle('done', !!mod); pick(group, mod?.id); }
+  $$('.layer[id^=g]').forEach(g => g.hidden = !chain.includes(g)); only('.mod', mod); only('.clu', clu); only('.rule', rule);
+  $('.home-end').hidden = steps.length > 0;
+  [L1, ...chain].forEach((g, i) => { g.classList.toggle('done', !!steps[i]); pick(g, steps[i]); });
   if (tabs) pick(tabs, clu.id);
   R1.classList.toggle('done', !!rule); pick(R1, rule?.id);
   $$('.v.hit').forEach(x => x.classList.remove('hit'));

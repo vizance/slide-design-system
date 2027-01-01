@@ -35,10 +35,17 @@ VS = lambda m: [v for c in m["clusters"] for v in c["variants"]]
 n_var = sum(len(VS(m)) for m in D["modules"])
 
 # 一層最多 4 個，再多就會變成一整面找不到東西的牆
-layers = [("大類", D["groups"])] + [(g["name"], g["modules"]) for g in D["groups"]] + [(m["id"], m["clusters"]) for m in D["modules"]] + [(f'{m["id"]} {c["name"]}', c["variants"]) for m in D["modules"] for c in m["clusters"]]
+def walk(gs, up=""):
+    for g in gs:
+        yield g, up
+        yield from walk(g.get("groups", []), g["id"])
+GS = list(walk(D["groups"]))
+BIG = {i: [n["name"] for n in (top, g)] for top in D["groups"] for g in (top.get("groups") or [top]) for i in g["modules"]}   # 搜尋「互動法」也找得到
+OF = {i: g["id"] if len(g["modules"]) > 1 else "" for g, _ in GS for i in g.get("modules", [])}   # 只有一個模組的大類，點下去直接打開
+layers = [("大類", D["groups"])] + [(g["name"], g.get("groups") or g["modules"]) for g, _ in GS] + [(m["id"], m["clusters"]) for m in D["modules"]] + [(f'{m["id"]} {c["name"]}', c["variants"]) for m in D["modules"] for c in m["clusters"]]
 for name, items in layers:
     if len(items) > 4: raise SystemExit(f"「{name}」這一層有 {len(items)} 個，最多 4 個，請再分一層")
-if sorted(M) != sorted(i for g in D["groups"] for i in g["modules"]): raise SystemExit("有模組沒有分到大類，或分了兩次")
+if sorted(M) != sorted(i for g, _ in GS for i in g.get("modules", [])): raise SystemExit("有模組沒有分到大類，或分了兩次")
 
 def tile(link, name, what="", pic="", code=""):
     pic = f'<span class="pic">{slide(pic)}</span>' if pic else ""
@@ -58,24 +65,26 @@ def fig(code, v):
 def module(m, group):
     i, cs = m["id"], m["clusters"]
     link = lambda t: re.sub(r"M\d\d(\.[A-Z]\d)?", lambda x: f'<a href="#{x[0]}">{x[0]}</a>', E(t))
-    tabs = layer("哪一種情況？", [tile(f"{i}-{k}", c["name"]) for k, c in enumerate(cs, 1)], "data-tabs") if len(cs) > 1 else ""
+    tabs = layer(f'{i} {E(m["name"])}', [tile(f"{i}-{k}", c["name"]) for k, c in enumerate(cs, 1)], "data-tabs") if len(cs) > 1 else ""
     figs = "".join(f'<div class="clu" id="{i}-{k}"><div class="grid n{len(c["variants"])}">' + "\n".join(fig(f'{i}.{v["id"]}', v) for v in c["variants"]) + "</div></div>\n" for k, c in enumerate(cs, 1))
     return f'''<section class="mod" id="{i}" data-g="{group}" aria-label="{i} {E(m["name"])}">
 {tabs}<div class="mod-d"><p><b>適合</b>{link(m["when"])}</p><p><b>不適合</b>{link(m["avoid"])}</p></div>
 {figs}<p class="hint">點圖可以放大，看製作時要注意什麼。</p></section>'''
 
-first = layer("這一頁想做什麼？", [tile(g["id"], g["name"], g["what"], g["thumb"]) for g in D["groups"]], 'id="L1"')
-second = "\n".join(layer("用哪一種方式？", [tile(i, M[i]["name"], M[i]["what"], f'{i}.{VS(M[i])[0]["id"]}', i) for i in g["modules"]], f'id="{g["id"]}"') for g in D["groups"])
-third = "\n".join(module(M[i], g["id"]) for g in D["groups"] for i in g["modules"])
+gtile = lambda g: tile(g["id"] if len(g.get("modules", "12")) > 1 else g["modules"][0], g["name"], g["what"], g["thumb"])
+mtile = lambda i: tile(i, M[i]["name"], M[i]["what"], f'{i}.{VS(M[i])[0]["id"]}', i)
+first = layer("全部版型", [gtile(g) for g in D["groups"]], 'id="L1"')
+second = "\n".join(layer(E(g["name"]), [gtile(x) for x in g.get("groups", [])] or [mtile(i) for i in g["modules"]], f'id="{g["id"]}"' + (f' data-p="{up}"' if up else "")) for g, up in GS if g.get("groups") or len(g["modules"]) > 1)
+third = "\n".join(module(m, OF[m["id"]]) for m in D["modules"])
 
 # 搜尋用的資料：編號、名稱、使用時機、其他說明
 say = {}
 for t, c in D["intents"]: say.setdefault(c, []).append(t)
-find = [[f'{m["id"]}.{v["id"]}', v["name"], v["when"], " ".join([m["name"], m["en"], c["name"], v["tip"], *say.get(f'{m["id"]}.{v["id"]}', [])])] for m in D["modules"] for c in m["clusters"] for v in c["variants"]]
+find = [[f'{m["id"]}.{v["id"]}', v["name"], v["when"], " ".join([m["name"], m["en"], c["name"], *BIG[m["id"]], v["tip"], *say.get(f'{m["id"]}.{v["id"]}', [])])] for m in D["modules"] for c in m["clusters"] for v in c["variants"]]
 data = json.dumps(find, ensure_ascii=False).replace("</", "<\\/")
 
 swap = '<div class="swap" role="group" aria-label="切換配色">' + "".join(f'<button type="button" data-c="{t["id"]}" aria-pressed="false"><i style="background:{t["main"]}"></i>{E(t["for"])}</button>' for t in TH) + "</div>"
-rules = layer("想看哪一條規則？", [tile("theme", "選顏色", "看課程主題，三套選一套"), tile("standard", "搶眼", "一頁只有一個最搶眼的地方"), tile("align", "對齊", "清單的開頭排在同一條線"), tile("spec", "字級", "只有 8 種，放不下就拆頁")], 'id="R1"')
+rules = layer("設計規則", [tile("theme", "配色總覽", "看課程主題，三套選一套"), tile("standard", "重點層級", "一頁只有一個最搶眼的地方"), tile("align", "對齊原則", "清單的開頭排在同一條線"), tile("spec", "字級級距", "標題是內文的 1.8 倍")], 'id="R1"')
 fold = lambda t, body: f'<details class="fold"><summary>{t}</summary>{body}</details>'
 demo = lambda t, c: slide(c).replace("這裡放課程名稱", t["title"]).replace("副標題或上課時間", t["sub"]).replace("課程名稱｜", t["title"] + "｜")
 trio = "".join(f'<div class="trio-c" data-theme="{t["id"]}"><h3><i></i>{E(t["for"])}<small>{t["name"]}</small></h3><p>{E(t["topics"])}</p>' + "".join(f'<figure><div class="pic">{demo(t, c)}</div></figure>' for c in ("M11.T1", "M02.L2")) + "</div>" for t in TH)
@@ -83,10 +92,11 @@ chip = lambda t, s: f'<span class="chip" style="{s}">{t}</span>'
 L2 = slide("M02.L2")
 FIVE = re.sub(r'<div class="rows">.*?</div>\n</div>', '<div class="rows five">' + "".join(f'<div class="row"><p class="num">{i}</p><p class="lab">{t}</p></div>' for i, t in enumerate(["先定目標", "寄出會議通知和資料", "開會", "整理會議紀錄", "追蹤待辦"], 1)) + "</div>", slide("M02.L1"), flags=re.S).replace("一場好的會議，有", "開一場會，要做").replace("3 個條件", "5 件事")
 LINE = FIVE.replace('<p class="foot">', '<i class="guide" style="left:%spx"></i><p class="foot">')
-SW = [("var(--main)", "主色 main", "綠、紫、藍其中一種。外框、標題重點字、現在講的這一項"), ("var(--tint)", "淺色 tint", "整份材料的底色：原文、指令、表格、範例"), ("var(--main-soft)", "中間色 main-soft", "表格標題列、課程大綱的連接線、照片空位"), ("#F3C000", "黃 yellow", "這一頁最要看的地方，只當底色，配黑字"), ("#111111", "黑 ink", "文字、圖示、外框、箭頭，還有整組一樣重要時的編號"), ("#5F5F5F", "深灰 gray-text", "副標、補充說明、頁尾"), ("#E6E6E6", "淺灰 off", "退後的編號和框"), ("#767676", "中灰 off-text", "退後的文字")]
+SW = [("var(--main)", "主色 main", "綠、紫、藍其中一種。外框、標題重點字、現在講的這一項"), ("var(--tint)", "淺色 tint", "整份材料的底色：原文、指令、表格、範例"), ("var(--main-soft)", "中間色 main-soft", "表格標題列、課程大綱的連接線、照片空位"), ("#F3C000", "黃 yellow", "這一頁最要看的地方，只當底色，配黑字"), ("#D47C00", "橘黃 time", "只有課程大綱的時間。黃色的字在白底上看不清楚，所以深一點"), ("#111111", "黑 ink", "文字、圖示、外框、箭頭，還有整組一樣重要時的編號"), ("#5F5F5F", "深灰 gray-text", "副標、補充說明、頁尾"), ("#E6E6E6", "淺灰 off", "退後的編號和框"), ("#767676", "中灰 off-text", "退後的文字")]
 SW = '<div class="sw">' + "".join(f'<div><i style="background:{c}"></i><b>{n}</b><br>{"跟著配色換" if "var" in c else c}<br>{E(u)}</div>' for c, n, u in SW) + "</div>"
 HEX = '<table class="lv hex"><thead><tr><th>主題</th><th>主色</th><th>中間色</th><th>淺色</th></tr></thead><tbody>' + "".join(f'<tr data-theme="{t["id"]}"><td>{E(t["for"])}</td>' + "".join(f'<td><i class="dot" style="background:{t[k]}"></i>{t[k]}</td>' for k in ("main", "soft", "tint")) + "</tr>" for t in TH) + "</tbody></table>"
-TY = [(132, "大字", "封面、提問、換你練習"), (104, "章節", "章節頁、過場句"), (72, "標題", "每頁標題，一行寫完"), (52, "內文", "清單、卡片、表格"), (44, "說明", "卡片裡的第二行"), (36, "標籤", "時間、代號"), (32, "小字", "只有課程大綱的兩行說明"), (24, "頁尾", "左下角課程名稱")]
+TY = [(132, "大字", "封面、提問、換你練習"), (104, "章節", "章節頁、過場句"), (88, "標題", "每頁最上面的結論，一行最多 18 個字"), (64, "主角", "內容裡最大的字，例如圖解中間的色塊、要輸入的指令"), (48, "內文", "清單、卡片、表格"), (40, "說明", "卡片裡的第二行"), (36, "標籤", "時間、代號"), (32, "小字", "只有課程大綱的兩行說明"), (24, "頁尾", "左下角課程名稱")]
+OLD = slide("M02.L1")
 CODE = '<div class="code"><p><b>M02</b>.L1</p><p>哪一種方式。M02 是清單。</p><p>M02.<b>L1</b></p><p>清單的第 1 種樣子。L 是 List。</p></div><p>討論簡報時直接講編號就好，例如「這一頁用 M02.L2」。編號給了就不會換。</p>'
 
 page = f'''<!doctype html>
@@ -110,7 +120,7 @@ page = f'''<!doctype html>
 <body>
 <a class="skip" href="#main">跳到內容</a>
 <header class="top"><h1><a href="#home">朱騏簡報設計系統</a></h1>
-<nav aria-label="主選單"><a href="#home" data-nav="find">找版型</a><a href="#rules" data-nav="rules">看規則</a></nav>
+<nav aria-label="主選單"><a href="#home" data-nav="find">全部版型</a><a href="#rules" data-nav="rules">設計規則</a></nav>
 <div class="seek"><input type="search" aria-label="搜尋版型" placeholder="搜尋編號或用途，例如 M02.L2" autocomplete="off"><div class="seek-r" hidden></div></div>
 {swap}</header>
 <main id="main" tabindex="-1">
@@ -165,7 +175,7 @@ page = f'''<!doctype html>
 <section class="rule" id="align"><p class="lead">清單裡的每一句話長短不同。每一行都各自置中，開頭就會忽左忽右。讓開頭排在同一條線上，學員由上往下掃一眼就能讀完。</p>
 <div class="cmp">
 <figure><div class="pic ctr">{FIVE}</div><figcaption><b>每一行各自置中</b>：開頭的位置一直在變</figcaption></figure>
-<figure><div class="pic">{LINE % 744}</div><figcaption><b>現在</b>：開頭排在同一條線，整組放在正中間</figcaption></figure>
+<figure><div class="pic">{LINE % 762}</div><figcaption><b>現在</b>：開頭排在同一條線，整組放在正中間</figcaption></figure>
 </div>
 <ol class="rules"><li>單獨一、兩行的字置中，例如標題、提問、圖示下面的字。</li><li>上下排在一起的字，從同一條線開始，例如清單、表格的每一欄，和三行以上的句子。</li><li>框跟著最長的那一句縮放，左右留一樣寬，再把整組放到畫面正中間。</li><li>活動頁、封面和章節頁整頁靠左，標題和內容都從左邊開始。</li></ol>
 <details class="fold"><summary>這些標準從哪裡來</summary>
@@ -177,8 +187,20 @@ page = f'''<!doctype html>
 </ul>
 <p class="sub">「框跟著最長的那一句縮放」來自朱騏自己的講義，他以前的清單框都縮得很窄。</p></details>
 </section>
-<section class="rule" id="spec"><p class="lead">畫面是 1920 × 1080。左右各留 128px，標題固定在同一個高度，內容都放在標題下面同一塊區域。</p>
+<section class="rule" id="spec"><p class="lead">標題是這一頁的結論，要最先被看到。所以標題用 88，內文用 48，差 1.8 倍。</p>
+<div class="cmp">
+<figure><div class="pic lvl">{OLD}</div><figcaption><b>上一版</b>：標題 72、內文 52，差 1.4 倍</figcaption></figure>
+<figure><div class="pic">{OLD}</div><figcaption><b>現在</b>：標題 88、內文 48，差 1.8 倍</figcaption></figure>
+</div>
+<ol class="rules"><li>標題一行最多 18 個字。超過就在句子中間斷成兩行，不縮小字。</li><li>同一頁的內容最大用 64，不能跟標題一樣大。</li><li>字放不下就拆成兩頁，不另外加新的字級。</li></ol>
 <ul class="ty">{"".join(f'<li><b>{s}</b><span style="font-size:{s * .42:.0f}px">{n}</span><small>{E(u)}</small></li>' for s, n, u in TY)}</ul>
+<p class="sub">畫面是 1920 × 1080，左右各留 128px。數字除以 2，就是 PowerPoint 的字級，例如 88 是 44 pt。</p>
+<details class="fold"><summary>這些標準從哪裡來</summary>
+<ul class="src">
+<li>現場簡報的標題用 36 到 44 pt，內文用 24 到 30 pt，標題要看得出比內文大：<a href="https://www.presentations.ai/blog/what-font-size-is-best-for-presentations">Presentations.AI</a></li>
+<li>教育訓練簡報的標題建議 28 pt 以上，內文 16 pt 以上，差 1.75 倍。一頁最多用三種字級：<a href="https://www.brightcarbon.com/blog/presentation-font-size">BrightCarbon</a></li>
+</ul>
+<p class="sub">1.8 倍是照這些範圍和朱騏自己的講義訂的。他以前的講義，標題大約是內文的 1.7 到 2 倍。</p></details>
 </section>
 </div>
 </main>

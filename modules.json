@@ -1,9 +1,13 @@
 {
- "updated": "2027-01-01 14:51",
+ "updated": "2027-01-01 15:17",
  "groups": [
-  {"id": "g1", "name": "講給學員聽", "what": "步驟、清單、重點卡、對照", "thumb": "M02.L1", "modules": ["M01", "M02", "M03", "M04"]},
-  {"id": "g2", "name": "拿給學員看", "what": "圖解、文件、人物、AI 指令", "thumb": "M05.G1", "modules": ["M05", "M06", "M07", "M08"]},
-  {"id": "g3", "name": "帶著學員走", "what": "提問、活動、開場和換單元", "thumb": "M10.A2", "modules": ["M09", "M10", "M11"]}
+  {"id": "g1", "name": "講述法", "what": "講師講，學員聽和看。講太久，就加一點互動。", "thumb": "M02.L1", "groups": [
+   {"id": "g1a", "name": "條列", "what": "步驟、清單、重點卡", "thumb": "M02.L1", "modules": ["M01", "M02", "M03"]},
+   {"id": "g1b", "name": "關係", "what": "對照、圖解", "thumb": "M05.G1", "modules": ["M04", "M05"]},
+   {"id": "g1c", "name": "實例", "what": "材料、人物、指令", "thumb": "M06.E1", "modules": ["M06", "M07", "M08"]}
+  ]},
+  {"id": "g2", "name": "互動法", "what": "學員自己想、自己寫、自己做，或和同學討論。", "thumb": "M10.A2", "modules": ["M09", "M10"]},
+  {"id": "g3", "name": "開場、換段、收尾", "what": "讓學員知道課程走到哪裡。不算講述，也不算互動。", "thumb": "M11.T2", "modules": ["M11"]}
  ],
  "modules": [
   {
@@ -16,17 +20,17 @@
    "avoid": "幾件事沒有先後順序，改用 M03 重點卡。",
    "clusters": [
     {
-     "name": "看整個流程",
+     "name": "流程總覽",
      "variants": [
       {"id": "S1", "name": "步驟卡", "component": "StepCards", "when": "第一次介紹整個流程，讓學員知道總共有幾步。", "tip": "放 2 到 3 步，卡片中間用三角箭頭。超過 3 步就拆成兩頁。"},
       {"id": "S4", "name": "直式流程", "component": "VerticalFlow", "when": "每一步都有名稱和一句說明，橫的放不下。", "tip": "由上往下排，最多 3 步。每句說明都要一行寫完。"}
      ]
     },
     {
-     "name": "只講其中一步",
+     "name": "單步說明",
      "variants": [
-      {"id": "S2", "name": "步驟卡：講到這一步", "component": "StepCards", "when": "開始細講其中一步。", "tip": "複製上一張，正在講的卡片加主色框，其他卡片退成灰色。"},
-      {"id": "S3", "name": "步驟加實例", "component": "StepDetail", "when": "一頁講完一步，還要看到實際例子。", "tip": "左邊是走到第幾步，中間寫重點，右邊放真實例子。"}
+      {"id": "S2", "name": "步驟進度", "component": "StepCards", "when": "開始細講其中一步。", "tip": "複製上一張，正在講的卡片加主色框，其他卡片退成灰色。"},
+      {"id": "S3", "name": "步驟實例", "component": "StepDetail", "when": "一頁講完一步，還要看到實際例子。", "tip": "左邊是走到第幾步，中間寫重點，右邊放真實例子。"}
      ]
     }
    ]
@@ -41,22 +45,22 @@
    "avoid": "每一項都配得到圖，改用 M03 重點卡，避免整份都是編號清單。",
    "clusters": [
     {
-     "name": "一次看全部",
+     "name": "整組總覽",
      "variants": [
-      {"id": "L1", "name": "總覽", "component": "ProgressList", "when": "還沒開始講，先讓學員看到全部。", "tip": "每一項一樣重要，所以全部用黑色編號和黑框。字從同一條線開始，框跟著最長的那一句。5 項時加上 five，每列會矮一點。"},
+      {"id": "L1", "name": "編號清單", "component": "ProgressList", "when": "還沒開始講，先讓學員看到全部。", "tip": "每一項一樣重要，所以全部用黑色編號和黑框。字從同一條線開始，框跟著最長的那一句。5 項時加上 five，每列會矮一點。"},
       {"id": "L3", "name": "打勾回顧", "component": "CheckList", "when": "單元結束，把講過的條件再確認一次。", "tip": "項目要和前面的總覽一模一樣。"}
      ]
     },
     {
-     "name": "只講其中一項",
+     "name": "逐項進度",
      "variants": [
-      {"id": "L2", "name": "進度：講到這一項", "component": "ProgressList", "when": "同一張清單要分好幾頁講，每講一項就回來一次。", "tip": "整張清單只有一項有顏色，其他退成灰色。"}
+      {"id": "L2", "name": "進度清單", "component": "ProgressList", "when": "同一張清單要分好幾頁講，每講一項就回來一次。", "tip": "整張清單只有一項有顏色，其他退成灰色。"}
      ]
     },
     {
-     "name": "名詞和例句",
+     "name": "名詞例句",
      "variants": [
-      {"id": "L4", "name": "名單加說明", "component": "TermList", "when": "一次介紹一組名詞。左邊放名詞，右邊放一句白話。", "tip": "最多 5 列，每句說明都要一行寫完。只有名詞加框，說明不加框。"},
+      {"id": "L4", "name": "名詞說明", "component": "TermList", "when": "一次介紹一組名詞。左邊放名詞，右邊放一句白話。", "tip": "最多 5 列，每句說明都要一行寫完。只有名詞加框，說明不加框。"},
       {"id": "L5", "name": "例句清單", "component": "SentenceList", "when": "連續唸幾個例子給學員聽。", "tip": "最多 3 句，每句只標出要注意的那幾個字。"}
      ]
     }
@@ -72,14 +76,14 @@
    "avoid": "文字超過兩行，或重點超過 3 個，改用 M02 清單。",
    "clusters": [
     {
-     "name": "有圖示",
+     "name": "圖示卡片",
      "variants": [
       {"id": "C1", "name": "圖示卡", "component": "IconCards", "when": "3 個重點，每個一句話就講完。", "tip": "卡片一樣寬、一樣高，高度跟著字最多的那一張。圖示對齊同一條線。"},
       {"id": "C2", "name": "大圖示", "component": "BigFigures", "when": "只有 2 樣東西，要學員記住。", "tip": "圖示放大，下面只寫一句話。"}
      ]
     },
     {
-     "name": "只有字",
+     "name": "文字卡片",
      "variants": [
       {"id": "C3", "name": "六格卡", "component": "SixCards", "when": "剛好有 6 個平行的理由或特徵。", "tip": "每格放一個詞，加一句短說明，不放圖示。"}
      ]
@@ -96,13 +100,13 @@
    "avoid": "要比 3 種以上，改用 M06.E3 表格。",
    "clusters": [
     {
-     "name": "好的和不好的",
+     "name": "對錯對照",
      "variants": [
       {"id": "V1", "name": "左右對照", "component": "PairCards", "when": "可以這樣做和不要這樣做，放在同一頁比。", "tip": "要學員照做的那一邊用主色框，另一邊用灰框加打叉。"}
      ]
     },
     {
-     "name": "以前和現在",
+     "name": "前後對照",
      "variants": [
       {"id": "V2", "name": "前後長條", "component": "TimeBars", "when": "比較以前和現在，時間怎麼分配。", "tip": "長條要照真實比例畫。太窄的色塊不放字，用下方圖例說明。"},
       {"id": "V3", "name": "改寫對照", "component": "RewritePairs", "when": "一句一句示範怎麼改。", "tip": "左邊是原本的，右邊是改好的，最多 3 組。"}
@@ -120,14 +124,14 @@
    "avoid": "只是幾件事並排，沒有關係，改用 M03 重點卡。",
    "clusters": [
     {
-     "name": "東西怎麼走",
+     "name": "流程圖",
      "variants": [
       {"id": "G1", "name": "進出流程", "component": "InputOutput", "when": "說明放進什麼、中間做什麼、出來什麼。", "tip": "中間的主色色塊只寫一個動作。"},
       {"id": "G4", "name": "循環圖", "component": "Cycle", "when": "做完最後一步，會回到第一步。", "tip": "放 4 步，照順時針排。"}
      ]
     },
     {
-     "name": "大小和上下層",
+     "name": "層級圖",
      "variants": [
       {"id": "G2", "name": "範圍縮小", "component": "ScopeDown", "when": "題目太大，示範怎麼挑出一小塊來做。", "tip": "留下的那一格用主色，箭頭要對準它。"},
       {"id": "G3", "name": "金字塔", "component": "Pyramid", "when": "東西有上下層，下面撐住上面。", "tip": "最多 3 層，只有要強調的那一層用主色。"},
@@ -135,7 +139,7 @@
      ]
     },
     {
-     "name": "自己畫關係",
+     "name": "概念圖",
      "variants": [
       {"id": "G6", "name": "概念圖", "component": "ConceptDiagram", "when": "現成的圖畫不出這個關係，例如分岔、合流、接力。", "tip": "白底黑線，只有一個主色的主角。"}
      ]
@@ -152,7 +156,7 @@
    "avoid": "只是要講結論，學員不需要看原文，改用 M02 清單。",
    "clusters": [
     {
-     "name": "文字和表格",
+     "name": "文字表格",
      "variants": [
       {"id": "E1", "name": "原文", "component": "SourceText", "when": "先讓學員看完整份資料，還不講重點。", "tip": "每一行前面加代號，後面才能指著講。"},
       {"id": "E2", "name": "圈選原文", "component": "SourceMark", "when": "接在原文後面，指出正在講的那幾行。", "tip": "一頁只圈一處。左邊放原文，右邊寫一句說明。"},
@@ -160,7 +164,7 @@
      ]
     },
     {
-     "name": "圖片和截圖",
+     "name": "圖片截圖",
      "variants": [
       {"id": "E4", "name": "圖片標示", "component": "ImagePoint", "when": "指著圖片的某一塊講。", "tip": "正在講的那一塊保持原樣，其他地方蓋上灰色。"},
       {"id": "E5", "name": "整頁圖片", "component": "FullImage", "when": "手寫稿、書頁或網頁截圖，直接放大給學員看。", "tip": "整張圖都要看得到，不要裁掉邊。"}
@@ -178,14 +182,14 @@
    "avoid": "查不到原話的出處，就不要用引言。",
    "clusters": [
     {
-     "name": "介紹一個人",
+     "name": "單人介紹",
      "variants": [
       {"id": "P1", "name": "引言", "component": "QuotePage", "when": "引用別人說過的一句話。", "tip": "放人物照片、姓名和身分，話最多三行。"},
       {"id": "P3", "name": "人物說明", "component": "PersonNote", "when": "介紹作者、專家或案例主角。", "tip": "左邊放照片，右邊放 2 到 3 段話。只有一句話時，改用 M07.P1 引言。"}
      ]
     },
     {
-     "name": "好幾個人的說法",
+     "name": "多人對話",
      "variants": [
       {"id": "P2", "name": "對話泡泡", "component": "ChatBubbles", "when": "列出幾個人的說法，帶出學員的處境。", "tip": "一次出現一句，要強調的那一句用主色。"}
      ]
@@ -205,11 +209,11 @@
      "name": "現場示範",
      "variants": [
       {"id": "D1", "name": "指令示範", "component": "SimplePrompt", "when": "切到工具現場示範之前。", "tip": "上面放真實截圖，下面放要輸入的那句話，一個字都不改。"},
-      {"id": "D2", "name": "指令少了什麼", "component": "MissingSlots", "when": "示範完，指出這句指令漏掉的要求。", "tip": "虛線框代表還沒寫進去的東西。"}
+      {"id": "D2", "name": "缺漏標示", "component": "MissingSlots", "when": "示範完，指出這句指令漏掉的要求。", "tip": "虛線框代表還沒寫進去的東西。"}
      ]
     },
     {
-     "name": "讓學員帶走",
+     "name": "學員套用",
      "variants": [
       {"id": "D3", "name": "填空指令", "component": "PromptExample", "when": "給學員一段可以套用的指令。", "tip": "先看填空版，按一下再出現填好的例子。兩段字從同一條線開始。"},
       {"id": "D4", "name": "長指令", "component": "LongPrompt", "when": "要讓學員看到一段完整的長指令。", "tip": "分兩欄放，小標題用主色。字會比較小，請學員同時看學習單。"}
@@ -227,7 +231,7 @@
    "avoid": "要學員寫下來，改用 M10 活動。",
    "clusters": [
     {
-     "name": "全班一起想",
+     "name": "全班提問",
      "variants": [
       {"id": "Q1", "name": "大字提問", "component": "QuestionBreak", "when": "全班一起想一個問題。", "tip": "一頁只問一題，最關鍵的那幾個字用主色。"}
      ]
@@ -244,27 +248,27 @@
    "avoid": "只是問一個問題，不用動手，改用 M09 提問。",
    "clusters": [
     {
-     "name": "練習之前",
+     "name": "示範填空",
      "variants": [
       {"id": "A4", "name": "填空句", "component": "FillSentence", "when": "練習之前，先示範怎麼寫完一句話。", "tip": "先看到空格，按一下才出現答案。"}
      ]
     },
     {
-     "name": "自己練習",
+     "name": "個人練習",
      "variants": [
       {"id": "A2", "name": "換你練習", "component": "PracticePage", "when": "學員用自己的工作練習剛學到的東西。", "tip": "最多 3 題。最下面留一句，給一時想不到的人。"},
-      {"id": "A6", "name": "練習：提示加範例", "component": "PracticeHint", "when": "練習時容易卡住，學員需要抬頭看範例。", "tip": "左邊放提示，右邊放範例，練習時一直留在畫面上。"},
+      {"id": "A6", "name": "提示範例", "component": "PracticeHint", "when": "練習時容易卡住，學員需要抬頭看範例。", "tip": "左邊放提示，右邊放範例，練習時一直留在畫面上。"},
       {"id": "A5", "name": "寫學習單", "component": "WorksheetPage", "when": "停下來，讓學員填紙本。", "tip": "直接畫出學習單的那一格，學員才找得到要寫在哪裡。"}
      ]
     },
     {
-     "name": "和同學一起",
+     "name": "同學分享",
      "variants": [
       {"id": "A1", "name": "兩段式活動", "component": "IceBreaker", "when": "先自己想，再和同學分享，例如破冰。", "tip": "膠囊寫出兩段各幾分鐘，示範答案按一下才出現。"}
      ]
     },
     {
-     "name": "打開工具操作",
+     "name": "工具實作",
      "variants": [
       {"id": "A3", "name": "照步驟練習", "component": "PracticeSteps", "when": "學員要打開工具，跟著操作。", "tip": "一行一個動作，最多 5 步。"}
      ]
@@ -277,22 +281,22 @@
    "letter": "T",
    "en": "Transition",
    "what": "讓學員知道課程走到哪裡了。",
-   "when": "開場、換單元和收尾。",
+   "when": "開場、換段和收尾。",
    "avoid": "單元裡面的小段落，用 M02.L2 進度清單就夠了。",
    "clusters": [
     {
      "name": "開場",
      "variants": [
       {"id": "T1", "name": "封面", "component": "CoverPage", "when": "整份簡報的第一頁。", "tip": "副標放在主色的色塊裡，只放一行，最多 14 個字。"},
-      {"id": "T2", "name": "課程大綱", "component": "CourseOutline", "when": "開場說明整堂課怎麼走。換單元時也可以再放一次。", "tip": "放 3 到 5 段，超過就拆成兩張。每一段放一張真實照片。名稱寫 3 到 4 個字，下面一行問句、一行肯定句，肯定句寫出有幾個重點。黃色方塊是分鐘數，灰色是休息。再放一次時，其他單元退成灰色。"}
+      {"id": "T2", "name": "課程大綱", "component": "CourseOutline", "when": "開場說明整堂課怎麼走。換段時也可以再放一次。", "tip": "放 3 到 5 段，超過就拆成兩張。每一段放一張真實照片。名稱用「動詞＋名詞」，每一段字數一樣，例如都寫 4 個字。下面一行問句，一行「動詞＋數量」，也盡量一樣長。時間用橘黃色。黃色方塊是分鐘數，灰色是休息。再放一次時，其他單元退成灰色。"}
      ]
     },
     {
-     "name": "換單元",
+     "name": "換段",
      "variants": [
       {"id": "T3", "name": "章節頁", "component": "ChapterPage", "when": "新單元開始。", "tip": "右邊放講師或課堂照片，標題最多兩行。"},
       {"id": "T4", "name": "過場句", "component": "BoardPage", "when": "單元講完，用一句話帶到下一段。", "tip": "整頁只有一句話。"},
-      {"id": "T6", "name": "側邊位置標", "component": "SideMarker", "when": "想讓學員隨時知道現在在哪一段。", "tip": "貼在畫面左邊，可以加在任何內頁上。"}
+      {"id": "T6", "name": "側邊位置標", "component": "SideMarker", "when": "想讓學員隨時知道現在在哪一段。", "tip": "現在這一段用主色，和左邊的外框連成一塊，其他段落只留灰字。可以加在任何內頁上。"}
      ]
     },
     {

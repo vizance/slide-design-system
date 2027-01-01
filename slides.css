@@ -1,6 +1,8 @@
 /* 朱騏企業內訓簡報樣式。1920 × 1080，直接放進 Claude Slides 的 project/deck.css 就能用。
-   版面：左右安全邊 128px，內容寬 1664px；標題固定在 y 108；內容區固定在 y 272 到 912。
-   字級 7 種：24 頁尾、36 標籤、44 說明、52 內文、72 標題、104 章節、132 大字。
+   版面：左右安全邊 128px，內容寬 1664px；標題固定在 y 96；內容區固定在 y 272 到 912。
+   字級：24 頁尾、32 大綱小字、36 標籤、40 說明、48 內文、64 內容裡最大的字、88 標題、104 章節、132 大字。
+   標題是內文的 1.8 倍，同一頁的內容不能比 64 大，這樣標題才會最先被看到。
+   標題一行最多 18 個字，超過就在句子中間斷成兩行，外層加 two。
    主色有 3 種，看這堂課教什麼（themes.json）：綠是復盤與規劃，紫是 AI，藍是筆記與學習。一份簡報只用一種。
    搶眼程度分 4 級：
    主角（一頁最多 1 個）＝主色底白字，或黃底黑字；重點字＝標題裡主色的字；
@@ -11,7 +13,7 @@
    淺色底、沒有框＝一整份要讀的材料（原文、指令、表格、範例）。
    對齊：單獨一兩行的字置中；上下排在一起的同一組字，從同一條線開始。
    框會跟著最長的那一句縮放，左右留一樣寬，整組放在畫面正中間。 */
-:root{--main:#007A78;--main-soft:#B2DAD9;--tint:#E4F1F0;--yellow:#F3C000;--ink:#111111;--gray-text:#5F5F5F;--off:#E6E6E6;--off-text:#767676;--paper:#FFFFFF}
+:root{--main:#007A78;--main-soft:#B2DAD9;--tint:#E4F1F0;--yellow:#F3C000;--time:#D47C00;--ink:#111111;--gray-text:#5F5F5F;--off:#E6E6E6;--off-text:#767676;--paper:#FFFFFF}
 body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);line-height:1.4}
 section{background:var(--main)}
 b{font-weight:700}
@@ -22,19 +24,22 @@ b{font-weight:700}
 
 /* 內頁：主色細外框、標題、內容區、頁尾，每頁位置都一樣 */
 .page{position:absolute;left:24px;top:24px;width:1872px;height:1032px;box-sizing:border-box;padding:84px 104px 0;background:var(--paper);display:flex;flex-direction:column}
-.h{font-size:72px;font-weight:700;line-height:94px;text-align:center}
-.body{margin-top:70px;width:1664px;height:640px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.h{margin-top:-12px;font-size:88px;font-weight:700;line-height:112px;text-align:center}
+.body{margin-top:64px;width:1664px;height:640px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .body.full{margin-top:0;height:804px}
+.page.two{padding-top:40px}
+.page.two .h{margin-top:0;line-height:100px}
+.page.two .body{margin-top:36px;height:612px}
 .foot{position:absolute;left:104px;bottom:20px;width:1200px;font-size:24px;line-height:1.2;color:var(--gray-text)}
-.line{margin-top:48px;font-size:52px;font-weight:500;line-height:1.5;text-align:center}
-.pre{margin-bottom:44px;font-size:52px;font-weight:500;line-height:1.4;text-align:center}
+.line{margin-top:48px;font-size:48px;font-weight:500;line-height:1.5;text-align:center}
+.pre{margin-bottom:44px;font-size:48px;font-weight:500;line-height:1.4;text-align:center}
 
 /* 封面：課程名稱、副標、講師都靠左。副標用主色的色塊，和活動頁的時間標籤同一種樣子 */
 .cover{background:linear-gradient(160deg,var(--paper) 0%,var(--main-soft) 65%,var(--main) 100%)}
 .cover-b{position:absolute;left:128px;top:270px;width:1664px;display:flex;flex-direction:column;align-items:flex-start}
 .cover-t{font-size:132px;font-weight:700;line-height:1.25}
-.cover-s{margin-top:44px;border-radius:16px;background:var(--main);color:var(--paper);padding:0 44px;font-size:52px;font-weight:700;line-height:112px}
-.by{position:absolute;left:128px;top:830px;width:900px;font-size:52px;font-weight:700;line-height:1.6}
+.cover-s{margin-top:44px;border-radius:16px;background:var(--main);color:var(--paper);padding:0 44px;font-size:48px;font-weight:700;line-height:112px}
+.by{position:absolute;left:128px;top:830px;width:900px;font-size:48px;font-weight:700;line-height:1.6}
 
 /* 章節頁與過場句：沒有外框，色塊的上緣、高度、圓角都一樣 */
 .chap{background:var(--paper)}
@@ -43,29 +48,29 @@ b{font-weight:700}
 .panel{position:absolute;left:128px;top:128px;width:968px;height:784px;box-sizing:border-box;background:var(--main);border-radius:100px 0 0 100px}
 .panel-n{position:absolute;left:112px;top:112px;width:120px;height:120px;border-radius:16px;background:var(--paper);color:var(--main);font-size:72px;font-weight:700;line-height:120px;text-align:center}
 .panel-t{position:absolute;left:108px;top:280px;width:840px;font-size:104px;font-weight:700;line-height:1.3;color:var(--paper)}
-.panel-d{position:absolute;left:112px;top:608px;width:840px;font-size:44px;font-weight:500;line-height:1.5;color:var(--paper)}
+.panel-d{position:absolute;left:112px;top:608px;width:840px;font-size:40px;font-weight:500;line-height:1.5;color:var(--paper)}
 .board{position:absolute;left:128px;top:128px;width:1664px;height:784px;box-sizing:border-box;border-radius:100px;background:var(--main);display:flex;flex-direction:column;justify-content:center;align-items:center}
 .board-t{font-size:104px;font-weight:700;line-height:1.45;text-align:center;color:var(--paper)}
 
 /* 大字提問 */
 .big{font-size:132px;font-weight:700;line-height:1.4;text-align:center}
-.big-pre{margin-bottom:44px;font-size:52px;font-weight:500;line-height:1.5;text-align:center;color:var(--gray-text)}
+.big-pre{margin-bottom:44px;font-size:48px;font-weight:500;line-height:1.5;text-align:center;color:var(--gray-text)}
 
 /* 課程大綱：照片、時間、編號、3 到 4 個字的名稱、兩行說明。兩段之間的黃色方塊是分鐘數，灰色是休息 */
-.track{position:absolute;left:56px;top:606px;width:1760px;height:20px;background:var(--main-soft)}
-.nodes{position:absolute;left:56px;top:236px;width:1760px;height:620px;display:flex}
+.track{position:absolute;left:56px;top:622px;width:1760px;height:20px;background:var(--main-soft)}
+.nodes{position:absolute;left:56px;top:252px;width:1760px;height:620px;display:flex}
 .node{position:relative;width:352px;display:flex;flex-direction:column;align-items:center}
 .node-p{width:272px;height:256px;border-radius:40px;object-fit:cover;background:var(--main-soft)}
-.node-time{margin-top:18px;font-size:36px;font-weight:700;line-height:48px}
-.node-n{margin-top:14px;width:88px;height:88px;border-radius:44px;background:var(--main);color:var(--paper);font-size:44px;font-weight:700;line-height:88px;text-align:center}
-.node-t{margin-top:20px;font-size:52px;font-weight:700;line-height:64px;color:var(--main);white-space:nowrap}
+.node-time{margin-top:18px;font-size:40px;font-weight:700;line-height:48px;color:var(--time)}
+.node-n{margin-top:14px;width:88px;height:88px;border-radius:44px;background:var(--main);color:var(--paper);font-size:40px;font-weight:700;line-height:88px;text-align:center}
+.node-t{margin-top:20px;font-size:48px;font-weight:700;line-height:64px;color:var(--main);white-space:nowrap}
 .node-d{margin-top:12px;font-size:32px;font-weight:500;line-height:46px;text-align:center;color:var(--gray-text);white-space:nowrap}
 .node-g{position:absolute;left:220px;top:336px;width:264px;height:88px;display:flex;justify-content:center;gap:16px}
-.mins{width:88px;height:88px;border-radius:16px;background:var(--yellow);font-size:44px;font-weight:700;line-height:88px;text-align:center}
+.mins{width:88px;height:88px;border-radius:16px;background:var(--yellow);font-size:40px;font-weight:700;line-height:88px;text-align:center}
 .mins.rest{background:var(--off-text);color:var(--paper)}
 .nodes.three .node{width:586px}.nodes.three .node-g{left:337px;width:498px}
 .nodes.four .node{width:440px}.nodes.four .node-g{left:264px;width:352px}
-.node.off{color:var(--off-text)}
+.node.off,.node.off .node-time{color:var(--off-text)}
 .node.off .node-p{opacity:.35}
 .node.off .node-n{background:var(--off);color:var(--off-text)}
 .node.off .node-t,.node.off .node-d{color:var(--off-text)}
@@ -73,8 +78,8 @@ b{font-weight:700}
 /* 編號清單、打勾清單、名單 */
 .rows{display:flex;flex-direction:column;gap:36px}
 .row{display:flex;align-items:center;gap:24px}
-.num{width:120px;height:120px;border-radius:16px;background:var(--ink);color:var(--paper);font-size:52px;font-weight:700;line-height:120px;text-align:center}
-.lab{flex:1;box-sizing:border-box;height:120px;border-radius:16px;padding:0 72px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);font-size:52px;font-weight:500;line-height:120px}
+.num{width:120px;height:120px;border-radius:16px;background:var(--ink);color:var(--paper);font-size:48px;font-weight:700;line-height:120px;text-align:center}
+.lab{flex:1;box-sizing:border-box;height:120px;border-radius:16px;padding:0 72px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);font-size:48px;font-weight:500;line-height:120px}
 .num.now{background:var(--main)}
 .lab.now{box-shadow:inset 0 0 0 6px var(--main);color:var(--main);font-weight:700}
 .num.off{background:var(--off);color:var(--off-text)}
@@ -90,8 +95,8 @@ b{font-weight:700}
 .card{width:512px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:72px 24px;display:flex;flex-direction:column;align-items:center}
 .card.wide{width:800px}
 .card-i{width:160px;height:160px}
-.card-t{margin-top:32px;font-size:52px;font-weight:700;line-height:1.35;text-align:center}
-.card-d{margin-top:20px;font-size:44px;font-weight:500;line-height:1.45;text-align:center;color:var(--gray-text)}
+.card-t{margin-top:32px;font-size:48px;font-weight:700;line-height:1.35;text-align:center}
+.card-d{margin-top:20px;font-size:40px;font-weight:500;line-height:1.45;text-align:center;color:var(--gray-text)}
 .card.now{box-shadow:inset 0 0 0 6px var(--main)}
 .card.now .card-t{color:var(--main)}
 .card.off{box-shadow:inset 0 0 0 4px var(--off);color:var(--off-text)}
@@ -107,18 +112,18 @@ b{font-weight:700}
 .figs.two .fig{width:800px}
 .disc{width:300px;height:300px;border-radius:150px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);display:flex;align-items:center;justify-content:center}
 .figs.two .disc{width:380px;height:380px;border-radius:190px}
-.fig-t{margin-top:44px;font-size:52px;font-weight:700;line-height:1.4;text-align:center}
+.fig-t{margin-top:44px;font-size:48px;font-weight:700;line-height:1.4;text-align:center}
 .figs .go{align-self:flex-start;margin-top:124px}
-.core{width:440px;height:300px;border-radius:24px;background:var(--main);color:var(--paper);font-size:72px;font-weight:700;line-height:300px;text-align:center}
+.core{width:440px;height:300px;border-radius:24px;background:var(--main);color:var(--paper);font-size:64px;font-weight:700;line-height:300px;text-align:center}
 .figs.art{gap:15px}
 .figs.art .fig{width:800px}
 .figs.art .go{margin-top:174px}
 .panel-a{width:800px;height:400px;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);display:flex;align-items:center;justify-content:center;gap:24px}
-.tile{width:208px;border-radius:16px;background:var(--main);color:var(--paper);font-size:72px;font-weight:700;line-height:160px;text-align:center}
+.tile{width:208px;border-radius:16px;background:var(--main);color:var(--paper);font-size:64px;font-weight:700;line-height:160px;text-align:center}
 
 /* 原文與圈選：兩頁的框同高 */
 .doc{height:640px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:24px 16px;display:flex;flex-direction:column}
-.ln{font-size:44px;line-height:74px;padding:0 56px}
+.ln{font-size:40px;line-height:74px;padding:0 56px}
 .mark{position:relative;width:1664px;height:640px}
 .sheet-bg{position:absolute;left:0;top:0;width:1120px;height:640px;border-radius:24px;background:var(--tint)}
 .mark .doc{position:absolute;left:0;top:0;width:1120px;height:640px;padding:16px 0;background:none}
@@ -127,7 +132,7 @@ b{font-weight:700}
 .dash{position:absolute;left:1120px;width:42px;height:0;border-top:4px dashed var(--ink)}
 .tip-w{position:absolute;left:1160px;width:24px;height:30px}
 .tip-a{width:24px;height:30px;background:var(--ink)}
-.memo{position:absolute;left:1204px;width:460px;font-size:44px;font-weight:700;line-height:1.5}
+.memo{position:absolute;left:1204px;width:460px;font-size:40px;font-weight:700;line-height:1.5}
 .memo-n{position:absolute;left:1204px;width:64px;height:64px;border-radius:12px;background:var(--main);color:var(--paper);font-size:36px;font-weight:700;line-height:64px;text-align:center}
 .memo.in{left:1292px;width:372px}
 
@@ -137,7 +142,7 @@ b{font-weight:700}
 .who{width:160px;height:160px;border-radius:80px;background:var(--ink);color:var(--paper);font-size:36px;font-weight:700;line-height:160px;text-align:center}
 .who.teal{background:var(--main)}
 .who.off{background:var(--off);color:var(--ink)}
-.bub{flex:1;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:40px 72px;font-size:52px;font-weight:500;line-height:76px}
+.bub{flex:1;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:40px 72px;font-size:48px;font-weight:500;line-height:76px}
 .bub.teal{background:var(--main);box-shadow:none;color:var(--paper);font-weight:700}
 
 /* 左右對照：要學員照做的那一邊用主色框，另一邊用灰框加打叉 */
@@ -147,32 +152,32 @@ b{font-weight:700}
 .side-h{height:136px;background:var(--main);display:flex;align-items:center;justify-content:center;gap:24px}
 .side-h.no{background:var(--off)}
 .mk{width:72px;height:72px;border-radius:36px;background:var(--paper);display:flex;align-items:center;justify-content:center}
-.side-t{font-size:52px;font-weight:700;line-height:76px;color:var(--paper)}
+.side-t{font-size:48px;font-weight:700;line-height:76px;color:var(--paper)}
 .side-h.no .side-t{color:var(--ink)}
 .side-h.no .mk{background:var(--ink)}
 .side-b{height:384px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
-.side-p{font-size:52px;font-weight:700;line-height:1.5;text-align:center}
+.side-p{font-size:48px;font-weight:700;line-height:1.5;text-align:center}
 
 /* 範圍縮小：箭頭對準主色那一格 */
 .zone{box-sizing:border-box;width:1664px;height:448px;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:72px 48px 0;display:flex;flex-direction:column;align-items:center}
-.zone-t{margin-bottom:56px;font-size:72px;font-weight:700;line-height:1.4}
+.zone-t{margin-bottom:56px;font-size:64px;font-weight:700;line-height:1.4}
 .acts{width:1664px;display:flex;gap:32px}
-.actb{flex:1;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);font-size:52px;font-weight:500;line-height:148px;text-align:center}
+.actb{flex:1;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);font-size:48px;font-weight:500;line-height:148px;text-align:center}
 .actb.now{background:var(--main);box-shadow:none;color:var(--paper);font-weight:700}
 .zone .acts{width:1568px;gap:24px}
 .down{margin:28px 0;width:84px;height:48px;background:var(--ink)}
 .down.at{align-self:flex-start;margin-left:1129px}
-.result{width:1664px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:62px 40px;font-size:72px;font-weight:700;line-height:1.5;text-align:center}
+.result{width:1664px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:62px 40px;font-size:64px;font-weight:700;line-height:1.5;text-align:center}
 
 /* 指令、截圖、還沒寫到的要求 */
 .shot{width:1664px;height:344px;box-sizing:border-box;border:4px solid var(--main);object-fit:cover;background:var(--main-soft)}
-.prompt{width:1664px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:44px 48px;font-size:72px;font-weight:700;line-height:104px;text-align:center}
+.prompt{width:1664px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:44px 48px;font-size:64px;font-weight:700;line-height:104px;text-align:center}
 .slots{margin-top:56px;display:flex;gap:64px}
-.slot{width:800px;box-sizing:border-box;border:4px dashed var(--ink);border-radius:24px;font-size:52px;font-weight:700;line-height:272px;text-align:center}
+.slot{width:800px;box-sizing:border-box;border:4px dashed var(--ink);border-radius:24px;font-size:48px;font-weight:700;line-height:272px;text-align:center}
 
 /* 表格：欄寬跟著那一欄最長的字，每一欄的字從同一條線開始。有幾欄就寫幾個 auto */
 .tb{display:grid;grid-template-columns:auto auto auto;border-radius:24px;overflow:hidden;background:var(--tint)}
-.td{border-top:4px solid var(--paper);padding:0 72px;font-size:52px;font-weight:500;line-height:144px}
+.td{border-top:4px solid var(--paper);padding:0 72px;font-size:48px;font-weight:500;line-height:144px}
 .td.head{border-top:none;background:var(--main-soft);font-weight:700;line-height:128px}
 .td.top{border-top:none}
 .td.fill{background:var(--yellow);font-weight:700}
@@ -183,9 +188,9 @@ b{font-weight:700}
 /* 填空句 */
 .fills{width:1664px;display:flex;flex-direction:column;gap:80px}
 .fillr{display:flex;align-items:flex-start;gap:32px}
-.fill-k{width:192px;font-size:72px;font-weight:700;line-height:130px}
+.fill-k{width:192px;font-size:64px;font-weight:700;line-height:130px}
 .fill-b{width:1440px;display:flex;flex-direction:column;align-items:flex-end}
-.fill-v{width:1440px;font-size:72px;font-weight:700;line-height:130px;color:var(--main)}
+.fill-v{width:1440px;font-size:64px;font-weight:700;line-height:130px;color:var(--main)}
 .fill-l{width:1440px;height:4px;background:var(--ink)}
 .fill-t{background:var(--main);color:var(--paper);padding:0 32px;font-size:36px;font-weight:700;line-height:68px}
 
@@ -195,21 +200,21 @@ b{font-weight:700}
 .pill-a{background:var(--main);color:var(--paper);padding:0 28px;font-size:36px;font-weight:700;line-height:60px}
 .pill-b{color:var(--main);padding:0 28px;font-size:36px;font-weight:700;line-height:60px}
 .act-t{margin-top:8px;font-size:132px;font-weight:700;line-height:160px}
-.act-d{font-size:52px;font-weight:500;line-height:72px;color:var(--gray-text)}
+.act-d{font-size:48px;font-weight:500;line-height:72px;color:var(--gray-text)}
 .box{margin-top:32px;width:1664px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--main);padding:44px 56px;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
-.q{font-size:52px;font-weight:700;line-height:1.4}
+.q{font-size:48px;font-weight:700;line-height:1.4}
 .tip{margin-top:28px;font-size:36px;font-weight:500;line-height:1.4;color:var(--gray-text)}
 
 /* 活動頁：兩段式、步驟版 */
 .pills{display:flex;align-items:center;gap:22px}
 .tri{width:20px;height:28px;background:var(--ink)}
 .step{display:flex;align-items:flex-start;gap:28px}
-.step-n{width:170px;font-size:44px;font-weight:700;line-height:56px;white-space:nowrap;color:var(--main)}
-.step-t{width:1340px;font-size:44px;font-weight:500;line-height:56px}
+.step-n{width:170px;font-size:40px;font-weight:700;line-height:56px;white-space:nowrap;color:var(--main)}
+.step-t{width:1340px;font-size:40px;font-weight:500;line-height:56px}
 .box.steps{margin-top:28px;padding:28px 56px;gap:12px}
-.ans{margin-left:52px;background:var(--tint);border-radius:12px;padding:0 20px;font-size:44px;font-weight:500;line-height:60px}
+.ans{margin-left:52px;background:var(--tint);border-radius:12px;padding:0 20px;font-size:40px;font-weight:500;line-height:60px}
 .box.ice{margin-top:24px;padding:28px 56px;gap:10px}
-.q.sm{font-size:44px;line-height:60px}
+.q.sm{font-size:40px;line-height:60px}
 
 /* 寫學習單 */
 .sheet-h{font-size:132px;font-weight:700;line-height:160px;text-align:center}
@@ -218,32 +223,32 @@ b{font-weight:700}
 .sheet-a{width:248px;box-sizing:border-box;padding:40px 32px;font-size:36px;font-weight:700;line-height:1.5}
 .sheet-b{width:280px;box-sizing:border-box;border-left:4px solid var(--main-soft);padding:40px 32px;font-size:36px;line-height:1.5}
 .sheet-c{flex:1;box-sizing:border-box;border-left:4px solid var(--main-soft);padding:40px 48px;display:flex;flex-direction:column;gap:20px}
-.sheet-q{font-size:44px;font-weight:700;line-height:1.45}
+.sheet-q{font-size:40px;font-weight:700;line-height:1.45}
 .sheet-r{display:flex;align-items:flex-end;gap:16px;margin-bottom:36px}
-.sheet-l{font-size:44px;font-weight:500;line-height:1.45}
+.sheet-l{font-size:40px;font-weight:500;line-height:1.45}
 .sheet-line{width:760px;height:4px;background:var(--ink);margin-bottom:10px}
 
 /* 指令卡：填空版加範例，兩段字從同一條線開始 */
 .tpl{display:flex;flex-direction:column}
-.blank{padding:0 72px;font-size:52px;font-weight:700;line-height:1.6}
-.prompt.fill{margin-top:48px;width:auto;padding:48px 72px;font-size:44px;font-weight:500;line-height:1.6;text-align:left}
+.blank{padding:0 72px;font-size:48px;font-weight:700;line-height:1.6}
+.prompt.fill{margin-top:48px;width:auto;padding:48px 72px;font-size:40px;font-weight:500;line-height:1.6;text-align:left}
 
 /* 名單加說明：只有名詞加框，說明不加框。三欄各自從同一條線開始 */
 .terms{display:grid;grid-template-columns:106px auto auto;gap:24px 20px}
 .terms .num,.terms .lab{height:106px;line-height:106px}
 .terms .num{width:106px}
 .terms .lab{padding:0 48px;font-weight:700}
-.def{padding-left:20px;font-size:44px;font-weight:500;line-height:106px}
+.def{padding-left:20px;font-size:40px;font-weight:500;line-height:106px}
 .def.off{color:var(--off-text)}
 
 /* 前後對照長條：1 分鐘 = 12px，120 分鐘 = 1440px */
 .bars{width:1664px;display:flex;flex-direction:column;gap:56px}
 .bar{display:flex;align-items:flex-start;gap:24px}
-.bar-t{width:200px;font-size:44px;font-weight:700;line-height:136px}
+.bar-t{width:200px;font-size:40px;font-weight:700;line-height:136px}
 .bar-t.gray{color:var(--gray-text)}
 .segs{display:flex}
 .seg{display:flex;flex-direction:column;align-items:center}
-.seg-b{height:136px;box-sizing:border-box;border-right:4px solid var(--paper);background:var(--main);color:var(--paper);font-size:44px;font-weight:700;line-height:136px;text-align:center}
+.seg-b{height:136px;box-sizing:border-box;border-right:4px solid var(--paper);background:var(--main);color:var(--paper);font-size:40px;font-weight:700;line-height:136px;text-align:center}
 .seg-b.gray{background:var(--off);color:var(--ink)}
 .seg-b.rest{background:var(--yellow)}
 .seg-m{margin-top:8px;font-size:36px;font-weight:500;line-height:56px;white-space:nowrap;color:var(--gray-text)}
@@ -255,15 +260,15 @@ b{font-weight:700}
 .quote{width:1664px;height:804px;display:flex;align-items:center;justify-content:center;gap:112px}
 .who-col{width:440px;display:flex;flex-direction:column;align-items:center}
 .face-pic{width:400px;height:400px;box-sizing:border-box;border-radius:200px;border:12px solid var(--main);object-fit:cover;background:var(--main-soft)}
-.who-n{margin-top:32px;font-size:52px;font-weight:700;line-height:1.4;text-align:center}
+.who-n{margin-top:32px;font-size:48px;font-weight:700;line-height:1.4;text-align:center}
 .who-d{font-size:36px;line-height:1.5;text-align:center;color:var(--gray-text)}
 .quote-t{font-size:72px;font-weight:700;line-height:1.6}
 
 /* 直式流程 */
 .flow{display:flex;flex-direction:column}
 .flow-r{height:160px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);display:flex;align-items:center;padding:0 72px;gap:48px}
-.flow-t{width:176px;font-size:52px;font-weight:700;line-height:76px}
-.flow-d{font-size:44px;font-weight:500;line-height:60px}
+.flow-t{width:176px;font-size:48px;font-weight:700;line-height:76px}
+.flow-d{font-size:40px;font-weight:500;line-height:60px}
 .flow-r.now{box-shadow:inset 0 0 0 6px var(--main)}
 .flow-r.now .flow-t{color:var(--main)}
 .flow-r.off{box-shadow:inset 0 0 0 4px var(--off);color:var(--off-text)}
@@ -279,27 +284,27 @@ b{font-weight:700}
 .rail-r.now .rail-n{background:var(--main);color:var(--paper)}
 .gist{width:568px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:44px 56px;display:flex;flex-direction:column;justify-content:center}
 .gist-h.next{margin-top:32px}
-.gist-h{font-size:44px;font-weight:700;line-height:64px}
-.gist-p{font-size:44px;font-weight:500;line-height:64px}
+.gist-h{font-size:40px;font-weight:700;line-height:64px}
+.gist-p{font-size:40px;font-weight:500;line-height:64px}
 .demo-i{width:624px;height:640px;box-sizing:border-box;border:4px solid var(--main);object-fit:cover;background:var(--main-soft)}
 
 /* 例句清單 */
 .says{display:flex;flex-direction:column;gap:32px}
 .say{height:192px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:0 72px;display:flex;align-items:center}
-.say-t{font-size:52px;font-weight:500;line-height:76px}
+.say-t{font-size:48px;font-weight:500;line-height:76px}
 .say-t b{color:var(--main)}
 
 /* 六格卡 */
 .six{width:1664px;display:flex;flex-wrap:wrap;gap:32px 64px}
 .six-c{width:512px;height:304px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:52px 32px 0;text-align:center}
-.six-t{font-size:52px;font-weight:700;line-height:72px}
+.six-t{font-size:48px;font-weight:700;line-height:72px}
 .six-d{margin-top:16px;font-size:36px;font-weight:500;line-height:54px;color:var(--gray-text)}
 
 /* 改寫對照：左右兩欄一樣寬，每一欄的字從同一條線開始 */
 .fix{display:grid;grid-template-columns:1fr 34px 1fr;gap:28px 32px;align-items:center}
 .fix-h{padding:0 72px;font-size:36px;font-weight:700;line-height:52px}
 .fix-h.off{color:var(--off-text)}
-.fix-a,.fix-b{height:160px;box-sizing:border-box;border-radius:24px;padding:0 72px;font-size:52px;line-height:160px}
+.fix-a,.fix-b{height:160px;box-sizing:border-box;border-radius:24px;padding:0 72px;font-size:48px;line-height:160px}
 .fix-a{box-shadow:inset 0 0 0 4px var(--off);font-weight:500;color:var(--off-text)}
 .fix-b{background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);font-weight:700}
 .fix-g{width:34px;height:52px;background:var(--ink)}
@@ -308,31 +313,31 @@ b{font-weight:700}
 /* 金字塔 */
 .pyr{position:relative;width:1664px;height:640px}
 .pyr-s{position:absolute;left:0;top:0;width:800px;height:640px}
-.pyr-n{position:absolute;left:0;width:800px;font-size:52px;font-weight:700;line-height:76px;text-align:center}
+.pyr-n{position:absolute;left:0;width:800px;font-size:48px;font-weight:700;line-height:76px;text-align:center}
 .pyr-l{position:absolute;height:4px;background:var(--ink)}
 .pyr-d{position:absolute;left:912px;width:752px}
-.pyr-dt{font-size:52px;font-weight:700;line-height:72px}
-.pyr-dd{font-size:44px;font-weight:500;line-height:64px;color:var(--gray-text)}
+.pyr-dt{font-size:48px;font-weight:700;line-height:72px}
+.pyr-dd{font-size:40px;font-weight:500;line-height:64px;color:var(--gray-text)}
 
 /* 循環圖 */
 .loop{position:relative;width:1664px;height:640px}
 .loop-s{position:absolute;left:0;top:0;width:1664px;height:640px}
 .loop-c{position:absolute;width:520px;height:156px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);display:flex;align-items:center;justify-content:center;gap:24px}
-.loop-n{width:80px;height:80px;border-radius:40px;background:var(--ink);color:var(--paper);font-size:44px;font-weight:700;line-height:80px;text-align:center}
-.loop-t{font-size:44px;font-weight:700;line-height:60px}
+.loop-n{width:80px;height:80px;border-radius:40px;background:var(--ink);color:var(--paper);font-size:40px;font-weight:700;line-height:80px;text-align:center}
+.loop-t{font-size:40px;font-weight:700;line-height:60px}
 
 /* 樹狀圖 */
 .tree{position:relative;width:1664px;height:640px}
 .tree-s{position:absolute;left:0;top:0;width:1664px;height:640px}
-.tree-r{position:absolute;left:0;top:244px;width:400px;height:152px;border-radius:24px;background:var(--main);color:var(--paper);font-size:52px;font-weight:700;line-height:152px;text-align:center}
-.tree-b{position:absolute;left:560px;width:232px;height:104px;box-sizing:border-box;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:0 72px;font-size:44px;font-weight:700;line-height:104px}
-.tree-d{position:absolute;left:832px;width:560px;font-size:44px;font-weight:500;line-height:104px;color:var(--gray-text)}
+.tree-r{position:absolute;left:0;top:244px;width:400px;height:152px;border-radius:24px;background:var(--main);color:var(--paper);font-size:48px;font-weight:700;line-height:152px;text-align:center}
+.tree-b{position:absolute;left:560px;width:232px;height:104px;box-sizing:border-box;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:0 72px;font-size:40px;font-weight:700;line-height:104px}
+.tree-d{position:absolute;left:832px;width:560px;font-size:40px;font-weight:500;line-height:104px;color:var(--gray-text)}
 
 /* 圖片標示 */
 .point{position:relative;width:1664px;height:640px}
 .point-i{position:absolute;left:432px;top:0;width:800px;height:640px;box-sizing:border-box;border:4px solid var(--main);object-fit:cover;background:var(--main-soft)}
 .point-off{position:absolute;left:832px;top:4px;width:396px;height:632px;background:#5F5F5FB3}
-.point-t{position:absolute;width:336px;font-size:52px;font-weight:700;line-height:72px}
+.point-t{position:absolute;width:336px;font-size:48px;font-weight:700;line-height:72px}
 .point-t.l{left:0;text-align:right;color:var(--main)}
 .point-t.r{left:1328px;color:var(--off-text)}
 .point-l{position:absolute;width:80px;height:4px;background:var(--main)}
@@ -344,7 +349,7 @@ b{font-weight:700}
 /* 人物說明 */
 .person{height:640px;display:flex;align-items:center;gap:96px}
 .person-t{display:flex;flex-direction:column;gap:40px}
-.person-p{font-size:52px;font-weight:500;line-height:76px}
+.person-p{font-size:48px;font-weight:500;line-height:76px}
 
 /* 長指令兩欄 */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:64px}
@@ -357,14 +362,22 @@ b{font-weight:700}
 .hint-a{width:512px;height:392px;box-sizing:border-box;border:4px solid var(--main);border-radius:24px;padding:36px 40px}
 .hint-b{width:1088px;height:392px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:36px 48px}
 .hint-h{font-size:36px;font-weight:700;line-height:52px;color:var(--main)}
-.hint-p{margin-top:16px;font-size:44px;font-weight:500;line-height:64px}
+.hint-p{margin-top:16px;font-size:40px;font-weight:500;line-height:64px}
 
 /* QR Code */
 .scan{height:640px;display:flex;align-items:center;justify-content:center;gap:112px}
 .scan-i{width:560px;height:560px;box-sizing:border-box;border:4px solid var(--main);object-fit:contain;background:var(--main-soft)}
 .scan-t{display:flex;flex-direction:column;gap:40px}
 
-/* 側邊位置標：貼在外框左側，可以加在任何內頁 */
-.spot{position:absolute;left:0;top:272px;width:72px;display:flex;flex-direction:column;gap:16px}
-.spot-t{width:72px;box-sizing:border-box;padding:28px 0;font-size:36px;font-weight:700;line-height:72px;writing-mode:vertical-rl;color:var(--off-text)}
-.spot-t.now{box-shadow:inset 0 0 0 4px var(--main);color:var(--main)}
+/* 側邊位置標：現在這一段用主色，和外框連成一塊。往左多伸 4px 蓋住接縫。可以加在任何內頁 */
+.spot{position:absolute;left:-4px;top:272px;width:80px;display:flex;flex-direction:column;gap:16px}
+.spot-t{width:80px;box-sizing:border-box;padding:32px 0;font-size:36px;font-weight:700;line-height:80px;writing-mode:vertical-rl;color:var(--off-text)}
+.spot-t.now{background:var(--main);border-radius:0 20px 20px 0;color:var(--paper)}
+
+/* 標題兩行的頁：清單、表格、結論框矮一點，和標題才有距離 */
+.page.two .rows{gap:28px}
+.page.two .rows .num,.page.two .rows .lab,.page.two .rows .done{height:104px;line-height:104px}
+.page.two .rows.five{gap:20px}
+.page.two .result{padding:40px}
+.page.two .td{line-height:128px}
+.page.two .td.head{line-height:112px}
