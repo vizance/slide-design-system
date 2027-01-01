@@ -104,6 +104,9 @@ main{max-width:1280px;margin:0 auto;padding:44px 40px 96px;outline:0}
 .cmp{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 .cmp figcaption{margin-top:10px}
 .ctr .lab{flex:none!important;width:1096px!important;text-align:center}
+.sl .zone-a,.sl .zone-b{position:absolute;left:24px;width:20px;border-radius:10px;background:#E5484D}.sl .zone-b{background:#111}
+.trio3 figcaption{margin-top:10px}.trio3 small{font-size:15px;color:#5F5F5F}
+.far .figs.two{display:flex!important;gap:64px!important}.far .figs.two .fig{width:800px!important}
 .sl .guide{position:absolute;top:244px;width:10px;height:696px;background:#E5484D}
 .blur .sl{filter:blur(8px) grayscale(1)}
 .src{max-width:46em}

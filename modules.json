@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 15:17",
+ "updated": "2027-01-01 15:36",
  "groups": [
   {"id": "g1", "name": "講述法", "what": "講師講，學員聽和看。講太久，就加一點互動。", "thumb": "M02.L1", "groups": [
    {"id": "g1a", "name": "條列", "what": "步驟、清單、重點卡", "thumb": "M02.L1", "modules": ["M01", "M02", "M03"]},
@@ -79,7 +79,7 @@
      "name": "圖示卡片",
      "variants": [
       {"id": "C1", "name": "圖示卡", "component": "IconCards", "when": "3 個重點，每個一句話就講完。", "tip": "卡片一樣寬、一樣高，高度跟著字最多的那一張。圖示對齊同一條線。"},
-      {"id": "C2", "name": "大圖示", "component": "BigFigures", "when": "只有 2 樣東西，要學員記住。", "tip": "圖示放大，下面只寫一句話。"}
+      {"id": "C2", "name": "大圖示", "component": "BigFigures", "when": "只有 2 樣東西，要學員記住。", "tip": "圖示放大，下面只寫一句話。兩個圖示中間隔 120px，不要拉到畫面兩邊。"}
      ]
     },
     {
@@ -233,7 +233,8 @@
     {
      "name": "全班提問",
      "variants": [
-      {"id": "Q1", "name": "大字提問", "component": "QuestionBreak", "when": "全班一起想一個問題。", "tip": "一頁只問一題，最關鍵的那幾個字用主色。"}
+      {"id": "Q1", "name": "大字提問", "component": "QuestionBreak", "when": "全班一起想一個問題。", "tip": "一頁只問一題，最關鍵的那幾個字用主色。補充的小字放在大字下面。"},
+      {"id": "Q2", "name": "編號提問", "component": "NumberedQuestion", "when": "一次要回答好幾個問題，例如課後答疑。", "tip": "標籤只寫「第一個問題」這種順序。問題一定放在大字裡。"}
      ]
     }
    ]

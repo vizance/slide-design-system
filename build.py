@@ -84,7 +84,7 @@ find = [[f'{m["id"]}.{v["id"]}', v["name"], v["when"], " ".join([m["name"], m["e
 data = json.dumps(find, ensure_ascii=False).replace("</", "<\\/")
 
 swap = '<div class="swap" role="group" aria-label="切換配色">' + "".join(f'<button type="button" data-c="{t["id"]}" aria-pressed="false"><i style="background:{t["main"]}"></i>{E(t["for"])}</button>' for t in TH) + "</div>"
-rules = layer("設計規則", [tile("theme", "配色總覽", "看課程主題，三套選一套"), tile("standard", "重點層級", "一頁只有一個最搶眼的地方"), tile("align", "對齊原則", "清單的開頭排在同一條線"), tile("spec", "字級級距", "標題是內文的 1.8 倍")], 'id="R1"')
+rules = layer("設計規則", [tile("theme", "配色總覽", "看課程主題，三套選一套"), tile("standard", "重點層級", "一頁只有一個最搶眼的地方"), tile("align", "版面位置", "標題放多高、四周留多寬、怎麼對齊"), tile("spec", "字級級距", "標題是內文的 1.8 倍")], 'id="R1"')
 fold = lambda t, body: f'<details class="fold"><summary>{t}</summary>{body}</details>'
 demo = lambda t, c: slide(c).replace("這裡放課程名稱", t["title"]).replace("副標題或上課時間", t["sub"]).replace("課程名稱｜", t["title"] + "｜")
 trio = "".join(f'<div class="trio-c" data-theme="{t["id"]}"><h3><i></i>{E(t["for"])}<small>{t["name"]}</small></h3><p>{E(t["topics"])}</p>' + "".join(f'<figure><div class="pic">{demo(t, c)}</div></figure>' for c in ("M11.T1", "M02.L2")) + "</div>" for t in TH)
@@ -97,6 +97,12 @@ SW = '<div class="sw">' + "".join(f'<div><i style="background:{c}"></i><b>{n}</b
 HEX = '<table class="lv hex"><thead><tr><th>主題</th><th>主色</th><th>中間色</th><th>淺色</th></tr></thead><tbody>' + "".join(f'<tr data-theme="{t["id"]}"><td>{E(t["for"])}</td>' + "".join(f'<td><i class="dot" style="background:{t[k]}"></i>{t[k]}</td>' for k in ("main", "soft", "tint")) + "</tr>" for t in TH) + "</tbody></table>"
 TY = [(132, "大字", "封面、提問、換你練習"), (104, "章節", "章節頁、過場句"), (88, "標題", "每頁最上面的結論，一行最多 18 個字"), (64, "主角", "內容裡最大的字，例如圖解中間的色塊、要輸入的指令"), (48, "內文", "清單、卡片、表格"), (40, "說明", "卡片裡的第二行"), (36, "標籤", "時間、代號"), (32, "小字", "只有課程大綱的兩行說明"), (24, "頁尾", "左下角課程名稱")]
 OLD = slide("M02.L1")
+# 標題的三種位置：各放一頁真的版型，左邊標出標題和內容的範圍
+TWO = re.sub(r'<div class="row"><p class="num">3</p>.*?</div>', "", OLD, flags=re.S).replace("3 個條件", "2 個條件").replace("page mid", "page low")
+MARK = lambda h, a, b, c, d: h.replace('<p class="foot">', f'<i class="zone-a" style="top:{a - 24}px;height:{b - a}px"></i><i class="zone-b" style="top:{c - 24}px;height:{d - c}px"></i><p class="foot">')
+SPOTS = [(MARK(FIVE.replace("page mid", "page"), 96, 208, 284, 900), "內容多", "標題的框從 96 開始", "內容高過 540"), (MARK(OLD, 152, 264, 382, 814), "內容中等", "從 152 開始", "內容 301 到 540"), (MARK(TWO, 208, 320, 474, 750), "內容少", "從 208 開始", "內容 300 以下")]
+SPOTS = '<div class="trio3">' + "".join(f'<figure><div class="pic">{h}</div><figcaption><b>{n}</b>：{a}<br><small>{b}</small></figcaption></figure>' for h, n, a, b in SPOTS) + "</div>"
+FAR = slide("M03.C2")
 CODE = '<div class="code"><p><b>M02</b>.L1</p><p>哪一種方式。M02 是清單。</p><p>M02.<b>L1</b></p><p>清單的第 1 種樣子。L 是 List。</p></div><p>討論簡報時直接講編號就好，例如「這一頁用 M02.L2」。編號給了就不會換。</p>'
 
 page = f'''<!doctype html>
@@ -172,20 +178,35 @@ page = f'''<!doctype html>
 </ul>
 <p class="sub">分成 4 級、黑色和主色不同頁，是照這些做法和朱騏自己的講義訂出來的規則。</p></details>
 </section>
-<section class="rule" id="align"><p class="lead">清單裡的每一句話長短不同。每一行都各自置中，開頭就會忽左忽右。讓開頭排在同一條線上，學員由上往下掃一眼就能讀完。</p>
+<section class="rule" id="align"><p class="lead">標題和內容是一整組，放在畫面中間稍微偏上。內容少，標題就跟著往下。</p>
+<p class="sub">左邊的紅線是標題的範圍，黑線是內容的範圍。</p>
+{SPOTS}
+<ol class="rules"><li>標題只有 3 種高度，看內容有多高來選。不要每一頁各放各的，連續翻頁時標題才不會跳來跳去。</li><li>四周至少留 96px，也就是畫面寬的 5%。左右目前留 128px。</li><li>外框、側邊標、頁尾和滿版照片可以更靠邊，其他東西不行。</li></ol>
+<details class="fold"><summary>兩、三個東西，要隔多遠</summary>
+<div class="cmp">
+<figure><div class="pic far">{FAR}</div><figcaption><b>上一版</b>：兩個圓拉到畫面兩邊，像兩件不相干的事</figcaption></figure>
+<figure><div class="pic">{FAR}</div><figcaption><b>現在</b>：中間隔 120px，整組放在正中間</figcaption></figure>
+</div>
+<ol class="rules"><li>沒有框的圖示，中間隔 120px。從比較寬的那一邊算起，可能是圖，也可能是下面的字。</li><li>有框的卡片隔 64px。框已經把東西分開了，不用再拉遠。</li><li>中間有箭頭時，箭頭兩邊各留 32px 以內，看起來才像一條路。</li></ol></details>
+<details class="fold"><summary>清單怎麼對齊</summary>
+<p class="sub">清單裡的每一句話長短不同。每一行都各自置中，開頭就會忽左忽右。讓開頭排在同一條線上，學員由上往下掃一眼就能讀完。</p>
 <div class="cmp">
 <figure><div class="pic ctr">{FIVE}</div><figcaption><b>每一行各自置中</b>：開頭的位置一直在變</figcaption></figure>
 <figure><div class="pic">{LINE % 762}</div><figcaption><b>現在</b>：開頭排在同一條線，整組放在正中間</figcaption></figure>
 </div>
-<ol class="rules"><li>單獨一、兩行的字置中，例如標題、提問、圖示下面的字。</li><li>上下排在一起的字，從同一條線開始，例如清單、表格的每一欄，和三行以上的句子。</li><li>框跟著最長的那一句縮放，左右留一樣寬，再把整組放到畫面正中間。</li><li>活動頁、封面和章節頁整頁靠左，標題和內容都從左邊開始。</li></ol>
+<ol class="rules"><li>單獨一、兩行的字置中，例如標題、提問、圖示下面的字。</li><li>上下排在一起的字，從同一條線開始，例如清單、表格的每一欄，和三行以上的句子。</li><li>框跟著最長的那一句縮放，左右留一樣寬，再把整組放到畫面正中間。</li><li>活動頁、封面和章節頁整頁靠左，標題和內容都從左邊開始。</li></ol></details>
 <details class="fold"><summary>這些標準從哪裡來</summary>
 <ul class="src">
+<li>16:9 的簡報，四周留白大約是畫面寬的 1/20，也就是 5%：<a href="https://blog.infodiagram.com/2022/07/design-ppt-tips-slide-margins-white-space.html">infoDiagram</a></li>
+<li>標題的位置和樣式，整份簡報要一致，看的人才會覺得穩定：<a href="https://help.knowmoreplatform.com/en/article/avoid-jumping-slide-titles-qv2bd4/">KnowMore</a></li>
+<li>靠得近的東西，看起來就是同一組：<a href="https://www.nngroup.com/articles/gestalt-proximity/">Nielsen Norman Group</a></li>
+<li>東西和東西之間的空白要一樣大：<a href="https://www.brightcarbon.com/blog/presentation-whitespace/">BrightCarbon</a></li>
 <li>標題和短句可以置中。一整段字置中會變難讀，因為左右兩邊都不整齊：<a href="https://practicaltypography.com/centered-text.html">Practical Typography</a></li>
 <li>簡報裡的清單適合靠左，短句和標題適合置中，同一組字的對齊要一致：<a href="https://presentationload.com/blogs/blog/text-alignment-on-ppt-slides">PresentationLoad</a></li>
 <li>置中的文字，每一行開頭的位置都在變，掃讀會比較吃力：<a href="https://www.k-state.edu/webservices/cms/best-practices/text-flush-left.html">堪薩斯州立大學的網頁規範</a></li>
 <li>東西對齊之後，會出現一條看不見的線，把畫面上的東西連在一起：<a href="https://www.macworld.com/article/1142984/designtipsali.html">Macworld</a></li>
 </ul>
-<p class="sub">「框跟著最長的那一句縮放」來自朱騏自己的講義，他以前的清單框都縮得很窄。</p></details>
+<p class="sub">沒有找到「內容少的時候標題要放多低」的公開規範。3 種高度是量朱騏自己的講義訂的：內容滿的頁，標題上緣離畫面頂端大約 100 到 130px；只有兩、三項的頁，大約 155 到 180px。「框跟著最長的那一句縮放」也來自他的講義，他以前的清單框都縮得很窄。</p></details>
 </section>
 <section class="rule" id="spec"><p class="lead">標題是這一頁的結論，要最先被看到。所以標題用 88，內文用 48，差 1.8 倍。</p>
 <div class="cmp">
