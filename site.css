@@ -70,12 +70,14 @@ h3{font-size:22px;line-height:1.5;font-weight:700}
 .rules li::before{content:counter(r);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:6px;background:#111;color:#fff;font-weight:700;font-size:15px;line-height:28px;text-align:center}
 .cmp{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 .cmp figcaption{margin-top:10px}
+.ctr .lab{flex:none!important;width:1096px!important;text-align:center}
+.sl .guide{position:absolute;top:244px;width:10px;height:696px;background:#E5484D}
 .blur .sl{filter:blur(8px) grayscale(1)}
 .src{margin-top:28px;max-width:46em}
 .src li{padding:8px 0;border-bottom:1px solid #E6E6E6}
 /* 上一版的樣子，只用來比較 */
 .was .num{background:#111!important;color:#fff!important}.was .num.now{background:#007A78!important}
-.was .lab{background:#E4F1F0!important;color:#111!important}.was .lab.now{background:#007A78!important;color:#fff!important;box-shadow:none!important}
+.was .lab{background:#E4F1F0!important;color:#111!important;box-shadow:none!important}.was .lab.now{background:#007A78!important;color:#fff!important;box-shadow:none!important}
 /* 放不進去 */
 .fit{margin-top:28px;display:flex;height:64px;font-weight:700;border-radius:8px;overflow:hidden}
 .fit span{display:flex;align-items:center;padding:0 20px;white-space:nowrap}

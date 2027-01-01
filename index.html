@@ -82,12 +82,14 @@ h3{font-size:22px;line-height:1.5;font-weight:700}
 .rules li::before{content:counter(r);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:6px;background:#111;color:#fff;font-weight:700;font-size:15px;line-height:28px;text-align:center}
 .cmp{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 .cmp figcaption{margin-top:10px}
+.ctr .lab{flex:none!important;width:1096px!important;text-align:center}
+.sl .guide{position:absolute;top:244px;width:10px;height:696px;background:#E5484D}
 .blur .sl{filter:blur(8px) grayscale(1)}
 .src{margin-top:28px;max-width:46em}
 .src li{padding:8px 0;border-bottom:1px solid #E6E6E6}
 /* 上一版的樣子，只用來比較 */
 .was .num{background:#111!important;color:#fff!important}.was .num.now{background:#007A78!important}
-.was .lab{background:#E4F1F0!important;color:#111!important}.was .lab.now{background:#007A78!important;color:#fff!important;box-shadow:none!important}
+.was .lab{background:#E4F1F0!important;color:#111!important;box-shadow:none!important}.was .lab.now{background:#007A78!important;color:#fff!important;box-shadow:none!important}
 /* 放不進去 */
 .fit{margin-top:28px;display:flex;height:64px;font-weight:700;border-radius:8px;overflow:hidden}
 .fit span{display:flex;align-items:center;padding:0 20px;white-space:nowrap}
@@ -168,45 +170,46 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 .sl .node.off .node-n{background:var(--off);color:var(--off-text)}
 .sl .node.off .node-min{border-color:var(--off);color:var(--off-text)}
 .sl .rows{display:flex;flex-direction:column;gap:36px}
-.sl .row{display:flex;align-items:center;gap:32px}
+.sl .row{display:flex;align-items:center;gap:24px}
 .sl .num{width:120px;height:120px;border-radius:16px;background:var(--ink);color:var(--paper);font-size:52px;font-weight:700;line-height:120px;text-align:center}
-.sl .lab{width:1096px;height:120px;border-radius:16px;background:var(--tint);font-size:52px;font-weight:500;line-height:120px;text-align:center}
+.sl .lab{flex:1;box-sizing:border-box;height:120px;border-radius:16px;padding:0 72px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);font-size:52px;font-weight:500;line-height:120px}
 .sl .num.now{background:var(--teal)}
-.sl .lab.now{box-shadow:inset 0 0 0 4px var(--teal);color:var(--teal);font-weight:700}
+.sl .lab.now{box-shadow:inset 0 0 0 6px var(--teal);color:var(--teal);font-weight:700}
 .sl .num.off{background:var(--off);color:var(--off-text)}
-.sl .lab.off{background:none;color:var(--off-text)}
+.sl .lab.off{box-shadow:inset 0 0 0 4px var(--off);color:var(--off-text)}
 .sl .done{width:120px;height:120px;border-radius:16px;background:var(--teal);display:flex;align-items:center;justify-content:center}
-.sl .cards{display:flex;align-items:center;gap:15px}
+.sl .rows.five{gap:24px}
+.sl .rows.five .num,.sl .rows.five .done{width:104px;height:104px;line-height:104px}
+.sl .rows.five .lab{height:104px;line-height:104px}
+.sl .cards{display:flex;align-items:stretch;gap:15px}
 .sl .cards.free{gap:64px}
-.sl .card{width:512px;height:560px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:52px 24px 0;display:flex;flex-direction:column;align-items:center}
-.sl .card.mid{padding-top:104px}
+.sl .card{width:512px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:72px 24px;display:flex;flex-direction:column;align-items:center}
 .sl .card.wide{width:800px}
-.sl .cards.low .card{height:440px;padding-top:60px}
 .sl .card-i{width:160px;height:160px}
 .sl .card-t{margin-top:32px;font-size:52px;font-weight:700;line-height:1.35;text-align:center}
 .sl .card-d{margin-top:20px;font-size:44px;font-weight:500;line-height:1.45;text-align:center;color:var(--gray-text)}
-.sl .card.now{box-shadow:inset 0 0 0 4px var(--teal)}
+.sl .card.now{box-shadow:inset 0 0 0 6px var(--teal)}
 .sl .card.now .card-t{color:var(--teal)}
-.sl .card.off{background:none;box-shadow:inset 0 0 0 4px var(--off);color:var(--off-text)}
+.sl .card.off{box-shadow:inset 0 0 0 4px var(--off);color:var(--off-text)}
 .sl .card.off .card-i{opacity:.35}
 .sl .card.off .card-d{color:var(--off-text)}
-.sl .go{width:34px;height:52px;background:var(--teal)}
+.sl .go{align-self:center;width:34px;height:52px;background:var(--ink)}
 .sl .go.off{background:var(--off)}
 .sl .figs{display:flex;align-items:flex-start;gap:68px}
 .sl .figs.two{gap:64px}
 .sl .fig{width:440px;display:flex;flex-direction:column;align-items:center}
 .sl .figs.two .fig{width:800px}
-.sl .disc{width:300px;height:300px;border-radius:150px;background:var(--tint);display:flex;align-items:center;justify-content:center}
+.sl .disc{width:300px;height:300px;border-radius:150px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);display:flex;align-items:center;justify-content:center}
 .sl .figs.two .disc{width:380px;height:380px;border-radius:190px}
 .sl .fig-t{margin-top:44px;font-size:52px;font-weight:700;line-height:1.4;text-align:center}
-.sl .figs .go{margin-top:124px}
+.sl .figs .go{align-self:flex-start;margin-top:124px}
 .sl .core{width:440px;height:300px;border-radius:24px;background:var(--teal);color:var(--paper);font-size:72px;font-weight:700;line-height:300px;text-align:center}
 .sl .figs.art{gap:15px}
 .sl .figs.art .fig{width:800px}
 .sl .figs.art .go{margin-top:174px}
-.sl .panel-a{width:800px;height:400px;border-radius:24px;background:var(--tint);display:flex;align-items:center;justify-content:center;gap:24px}
+.sl .panel-a{width:800px;height:400px;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);display:flex;align-items:center;justify-content:center;gap:24px}
 .sl .tile{width:208px;border-radius:16px;background:var(--teal);color:var(--paper);font-size:72px;font-weight:700;line-height:160px;text-align:center}
-.sl .doc{width:1664px;height:640px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:24px 0;display:flex;flex-direction:column}
+.sl .doc{height:640px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:24px 16px;display:flex;flex-direction:column}
 .sl .ln{font-size:44px;line-height:74px;padding:0 56px}
 .sl .mark{position:relative;width:1664px;height:640px}
 .sl .sheet-bg{position:absolute;left:0;top:0;width:1120px;height:640px;border-radius:24px;background:var(--tint)}
@@ -219,15 +222,16 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 .sl .memo{position:absolute;left:1204px;width:460px;font-size:44px;font-weight:700;line-height:1.5}
 .sl .memo-n{position:absolute;left:1204px;width:64px;height:64px;border-radius:12px;background:var(--teal);color:var(--paper);font-size:36px;font-weight:700;line-height:64px;text-align:center}
 .sl .memo.in{left:1292px;width:372px}
-.sl .chat{width:1664px;display:flex;flex-direction:column;gap:40px}
+.sl .chat{display:flex;flex-direction:column;gap:40px}
 .sl .msg{display:flex;align-items:center;gap:32px}
 .sl .who{width:160px;height:160px;border-radius:80px;background:var(--ink);color:var(--paper);font-size:36px;font-weight:700;line-height:160px;text-align:center}
 .sl .who.teal{background:var(--teal)}
 .sl .who.off{background:var(--off);color:var(--ink)}
-.sl .bub{width:1472px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:40px 56px;font-size:52px;font-weight:500;line-height:76px}
-.sl .bub.teal{background:var(--teal);color:var(--paper);font-weight:700}
+.sl .bub{flex:1;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:40px 72px;font-size:52px;font-weight:500;line-height:76px}
+.sl .bub.teal{background:var(--teal);box-shadow:none;color:var(--paper);font-weight:700}
 .sl .pair{display:flex;gap:64px}
-.sl .side{width:800px;height:520px;border-radius:24px;overflow:hidden;background:var(--tint);display:flex;flex-direction:column}
+.sl .side{width:800px;height:520px;box-sizing:border-box;border:4px solid var(--teal);border-radius:24px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.sl .side.no{border-color:#BDBDBD}
 .sl .side-h{height:136px;background:var(--teal);display:flex;align-items:center;justify-content:center;gap:24px}
 .sl .side-h.no{background:var(--off)}
 .sl .mk{width:72px;height:72px;border-radius:36px;background:var(--paper);display:flex;align-items:center;justify-content:center}
@@ -236,27 +240,26 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 .sl .side-h.no .mk{background:var(--ink)}
 .sl .side-b{height:384px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
 .sl .side-p{font-size:52px;font-weight:700;line-height:1.5;text-align:center}
-.sl .zone{box-sizing:border-box;width:1664px;height:448px;border-radius:24px;background:var(--tint);padding:72px 48px 0;display:flex;flex-direction:column;align-items:center}
+.sl .zone{box-sizing:border-box;width:1664px;height:448px;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:72px 48px 0;display:flex;flex-direction:column;align-items:center}
 .sl .zone-t{margin-bottom:56px;font-size:72px;font-weight:700;line-height:1.4}
 .sl .acts{width:1664px;display:flex;gap:32px}
-.sl .actb{flex:1;border-radius:16px;background:var(--tint);font-size:52px;font-weight:500;line-height:148px;text-align:center}
-.sl .actb.now{background:var(--teal);color:var(--paper);font-weight:700}
+.sl .actb{flex:1;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);font-size:52px;font-weight:500;line-height:148px;text-align:center}
+.sl .actb.now{background:var(--teal);box-shadow:none;color:var(--paper);font-weight:700}
 .sl .zone .acts{width:1568px;gap:24px}
-.sl .zone .actb{background:var(--paper)}
-.sl .down{margin:28px 0;width:84px;height:48px;background:var(--teal)}
+.sl .down{margin:28px 0;width:84px;height:48px;background:var(--ink)}
 .sl .down.at{align-self:flex-start;margin-left:1129px}
-.sl .result{width:1664px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:62px 40px;font-size:72px;font-weight:700;line-height:1.5;text-align:center}
+.sl .result{width:1664px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:62px 40px;font-size:72px;font-weight:700;line-height:1.5;text-align:center}
 .sl .shot{width:1664px;height:344px;box-sizing:border-box;border:4px solid var(--teal);object-fit:cover;background:var(--teal-soft)}
 .sl .prompt{width:1664px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:44px 48px;font-size:72px;font-weight:700;line-height:104px;text-align:center}
 .sl .slots{margin-top:56px;display:flex;gap:64px}
 .sl .slot{width:800px;box-sizing:border-box;border:4px dashed var(--ink);border-radius:24px;font-size:52px;font-weight:700;line-height:272px;text-align:center}
-.sl .tb{width:1664px;border-radius:24px;overflow:hidden;background:var(--tint);display:flex;flex-direction:column}
-.sl .tr{display:flex}
-.sl .tr.top{background:var(--teal-soft)}
-.sl .tr.line-top{border-top:4px solid var(--paper)}
-.sl .td{flex:1;padding:0 24px;font-size:52px;font-weight:500;line-height:148px;text-align:center}
-.sl .td.head{background:var(--teal-soft);font-weight:700;line-height:128px}
+.sl .tb{display:grid;grid-template-columns:auto auto auto;border-radius:24px;overflow:hidden;background:var(--tint)}
+.sl .td{border-top:4px solid var(--paper);padding:0 72px;font-size:52px;font-weight:500;line-height:144px}
+.sl .td.head{border-top:none;background:var(--teal-soft);font-weight:700;line-height:128px}
+.sl .td.top{border-top:none}
 .sl .td.fill{background:var(--yellow);font-weight:700}
+.sl .td.fill.fragment{opacity:1;background:var(--tint);color:var(--tint)}
+.sl .td.fill.fragment.visible{background:var(--yellow);color:var(--ink)}
 .sl .td.none{color:var(--gray-text)}
 .sl .fills{width:1664px;display:flex;flex-direction:column;gap:80px}
 .sl .fillr{display:flex;align-items:flex-start;gap:32px}
@@ -271,16 +274,16 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 .sl .pill-b{color:var(--teal);padding:0 28px;font-size:36px;font-weight:700;line-height:60px}
 .sl .act-t{margin-top:8px;font-size:132px;font-weight:700;line-height:160px}
 .sl .act-d{font-size:52px;font-weight:500;line-height:72px;color:var(--gray-text)}
-.sl .box{margin-top:32px;width:1664px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:44px 56px;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.sl .box{margin-top:32px;width:1664px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--teal);padding:44px 56px;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
 .sl .q{font-size:52px;font-weight:700;line-height:1.4}
 .sl .tip{margin-top:28px;font-size:36px;font-weight:500;line-height:1.4;color:var(--gray-text)}
 .sl .pills{display:flex;align-items:center;gap:22px}
-.sl .tri{width:20px;height:28px;background:var(--teal)}
+.sl .tri{width:20px;height:28px;background:var(--ink)}
 .sl .step{display:flex;align-items:flex-start;gap:28px}
 .sl .step-n{width:170px;font-size:44px;font-weight:700;line-height:56px;white-space:nowrap;color:var(--teal)}
 .sl .step-t{width:1340px;font-size:44px;font-weight:500;line-height:56px}
 .sl .box.steps{margin-top:28px;padding:28px 56px;gap:12px}
-.sl .ans{margin-left:52px;background:var(--paper);border-radius:12px;padding:0 20px;font-size:44px;font-weight:500;line-height:60px}
+.sl .ans{margin-left:52px;background:var(--tint);border-radius:12px;padding:0 20px;font-size:44px;font-weight:500;line-height:60px}
 .sl .box.ice{margin-top:24px;padding:28px 56px;gap:10px}
 .sl .q.sm{font-size:44px;line-height:60px}
 .sl .sheet-h{font-size:132px;font-weight:700;line-height:160px;text-align:center}
@@ -293,15 +296,15 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 .sl .sheet-r{display:flex;align-items:flex-end;gap:16px;margin-bottom:36px}
 .sl .sheet-l{font-size:44px;font-weight:500;line-height:1.45}
 .sl .sheet-line{width:760px;height:4px;background:var(--ink);margin-bottom:10px}
-.sl .blank{font-size:52px;font-weight:700;line-height:1.6;text-align:center}
-.sl .prompt.fill{margin-top:48px;padding:48px 52px;font-size:44px;font-weight:500;line-height:1.6}
-.sl .terms{width:1664px;display:flex;flex-direction:column;gap:26px}
-.sl .terms .row{gap:24px}
+.sl .tpl{display:flex;flex-direction:column}
+.sl .blank{padding:0 72px;font-size:52px;font-weight:700;line-height:1.6}
+.sl .prompt.fill{margin-top:48px;width:auto;padding:48px 72px;font-size:44px;font-weight:500;line-height:1.6;text-align:left}
+.sl .terms{display:grid;grid-template-columns:106px auto auto;gap:24px 20px}
 .sl .terms .num,.sl .terms .lab{height:106px;line-height:106px}
 .sl .terms .num{width:106px}
-.sl .lab.term{width:400px;font-weight:700}
-.sl .def{width:1110px;box-sizing:border-box;padding:0 40px;border-radius:16px;background:var(--tint);font-size:44px;font-weight:500;line-height:106px}
-.sl .def.off{background:none;color:var(--off-text)}
+.sl .terms .lab{padding:0 48px;font-weight:700}
+.sl .def{padding-left:20px;font-size:44px;font-weight:500;line-height:106px}
+.sl .def.off{color:var(--off-text)}
 .sl .bars{width:1664px;display:flex;flex-direction:column;gap:56px}
 .sl .bar{display:flex;align-items:flex-start;gap:24px}
 .sl .bar-t{width:200px;font-size:44px;font-weight:700;line-height:136px}
@@ -309,7 +312,7 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 .sl .segs{display:flex}
 .sl .seg{display:flex;flex-direction:column;align-items:center}
 .sl .seg-b{height:136px;box-sizing:border-box;border-right:4px solid var(--paper);background:var(--teal);color:var(--paper);font-size:44px;font-weight:700;line-height:136px;text-align:center}
-.sl .seg-b.gray{background:var(--tint);color:var(--ink)}
+.sl .seg-b.gray{background:var(--off);color:var(--ink)}
 .sl .seg-b.rest{background:var(--yellow)}
 .sl .seg-m{margin-top:8px;font-size:36px;font-weight:500;line-height:56px;white-space:nowrap;color:var(--gray-text)}
 .sl .key{display:flex;align-items:center;gap:18px;margin-top:44px}
@@ -321,14 +324,14 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 .sl .who-n{margin-top:32px;font-size:52px;font-weight:700;line-height:1.4;text-align:center}
 .sl .who-d{font-size:36px;line-height:1.5;text-align:center;color:var(--gray-text)}
 .sl .quote-t{font-size:72px;font-weight:700;line-height:1.6}
-.sl .flow{width:1240px;display:flex;flex-direction:column;align-items:center}
-.sl .flow-r{width:1240px;height:160px;box-sizing:border-box;border-radius:24px;background:var(--tint);display:flex;align-items:center;padding:0 56px;gap:48px}
-.sl .flow-t{width:200px;font-size:52px;font-weight:700;line-height:76px}
-.sl .flow-d{width:880px;font-size:44px;font-weight:500;line-height:60px}
-.sl .flow-r.now{box-shadow:inset 0 0 0 4px var(--teal)}
+.sl .flow{display:flex;flex-direction:column}
+.sl .flow-r{height:160px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);display:flex;align-items:center;padding:0 72px;gap:48px}
+.sl .flow-t{width:176px;font-size:52px;font-weight:700;line-height:76px}
+.sl .flow-d{font-size:44px;font-weight:500;line-height:60px}
+.sl .flow-r.now{box-shadow:inset 0 0 0 6px var(--teal)}
 .sl .flow-r.now .flow-t{color:var(--teal)}
-.sl .flow-r.off{background:none;box-shadow:inset 0 0 0 4px var(--off);color:var(--off-text)}
-.sl .flow-a{margin:18px 0;width:52px;height:34px;background:var(--teal)}
+.sl .flow-r.off{box-shadow:inset 0 0 0 4px var(--off);color:var(--off-text)}
+.sl .flow-a{align-self:center;margin:18px 0;width:52px;height:34px;background:var(--ink)}
 .sl .flow-a.off{background:var(--off)}
 .sl .trio{width:1664px;height:640px;display:flex;gap:48px}
 .sl .rail{width:376px;display:flex;flex-direction:column;justify-content:space-between}
@@ -336,43 +339,44 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 .sl .rail-n{width:72px;height:72px;border-radius:12px;background:var(--off);font-size:36px;font-weight:700;line-height:72px;text-align:center}
 .sl .rail-r.now{color:var(--teal)}
 .sl .rail-r.now .rail-n{background:var(--teal);color:var(--paper)}
-.sl .gist{width:568px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:44px 48px;display:flex;flex-direction:column}
+.sl .gist{width:568px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:44px 56px;display:flex;flex-direction:column;justify-content:center}
+.sl .gist-h.next{margin-top:32px}
 .sl .gist-h{font-size:44px;font-weight:700;line-height:64px}
-.sl .gist-p{margin-bottom:32px;font-size:44px;font-weight:500;line-height:64px}
+.sl .gist-p{font-size:44px;font-weight:500;line-height:64px}
 .sl .demo-i{width:624px;height:640px;box-sizing:border-box;border:4px solid var(--teal);object-fit:cover;background:var(--teal-soft)}
-.sl .says{width:1664px;display:flex;flex-direction:column;gap:32px}
-.sl .say{width:1664px;height:192px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:0 56px;display:flex;align-items:center}
+.sl .says{display:flex;flex-direction:column;gap:32px}
+.sl .say{height:192px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:0 72px;display:flex;align-items:center}
 .sl .say-t{font-size:52px;font-weight:500;line-height:76px}
 .sl .say-t b{color:var(--teal)}
 .sl .six{width:1664px;display:flex;flex-wrap:wrap;gap:32px 64px}
-.sl .six-c{width:512px;height:304px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:52px 32px 0;text-align:center}
+.sl .six-c{width:512px;height:304px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:52px 32px 0;text-align:center}
 .sl .six-t{font-size:52px;font-weight:700;line-height:72px}
 .sl .six-d{margin-top:16px;font-size:36px;font-weight:500;line-height:54px;color:var(--gray-text)}
-.sl .fix{width:1664px;display:flex;flex-direction:column;gap:28px}
-.sl .fix-r{display:flex;align-items:center;gap:32px}
-.sl .fix-h{width:783px;font-size:36px;font-weight:700;line-height:52px;text-align:center}
+.sl .fix{display:grid;grid-template-columns:1fr 34px 1fr;gap:28px 32px;align-items:center}
+.sl .fix-h{padding:0 72px;font-size:36px;font-weight:700;line-height:52px}
 .sl .fix-h.off{color:var(--off-text)}
-.sl .fix-a{width:783px;height:160px;box-sizing:border-box;border-radius:24px;box-shadow:inset 0 0 0 4px var(--off);font-size:52px;font-weight:500;line-height:160px;text-align:center;color:var(--off-text)}
-.sl .fix-b{width:783px;height:160px;box-sizing:border-box;border-radius:24px;background:var(--tint);font-size:52px;font-weight:700;line-height:160px;text-align:center}
-.sl .fix-g{width:34px;height:52px;background:var(--teal)}
+.sl .fix-a,.sl .fix-b{height:160px;box-sizing:border-box;border-radius:24px;padding:0 72px;font-size:52px;line-height:160px}
+.sl .fix-a{box-shadow:inset 0 0 0 4px var(--off);font-weight:500;color:var(--off-text)}
+.sl .fix-b{background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);font-weight:700}
+.sl .fix-g{width:34px;height:52px;background:var(--ink)}
 .sl .fix-g.none{background:none}
 .sl .pyr{position:relative;width:1664px;height:640px}
 .sl .pyr-s{position:absolute;left:0;top:0;width:800px;height:640px}
 .sl .pyr-n{position:absolute;left:0;width:800px;font-size:52px;font-weight:700;line-height:76px;text-align:center}
-.sl .pyr-l{position:absolute;height:4px;background:var(--teal-soft)}
+.sl .pyr-l{position:absolute;height:4px;background:var(--ink)}
 .sl .pyr-d{position:absolute;left:912px;width:752px}
 .sl .pyr-dt{font-size:52px;font-weight:700;line-height:72px}
 .sl .pyr-dd{font-size:44px;font-weight:500;line-height:64px;color:var(--gray-text)}
 .sl .loop{position:relative;width:1664px;height:640px}
 .sl .loop-s{position:absolute;left:0;top:0;width:1664px;height:640px}
-.sl .loop-c{position:absolute;width:520px;height:156px;box-sizing:border-box;border-radius:24px;background:var(--tint);display:flex;align-items:center;gap:24px;padding:0 32px}
+.sl .loop-c{position:absolute;width:520px;height:156px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);display:flex;align-items:center;justify-content:center;gap:24px}
 .sl .loop-n{width:80px;height:80px;border-radius:40px;background:var(--ink);color:var(--paper);font-size:44px;font-weight:700;line-height:80px;text-align:center}
-.sl .loop-t{width:352px;font-size:44px;font-weight:700;line-height:60px}
+.sl .loop-t{font-size:44px;font-weight:700;line-height:60px}
 .sl .tree{position:relative;width:1664px;height:640px}
 .sl .tree-s{position:absolute;left:0;top:0;width:1664px;height:640px}
 .sl .tree-r{position:absolute;left:0;top:244px;width:400px;height:152px;border-radius:24px;background:var(--teal);color:var(--paper);font-size:52px;font-weight:700;line-height:152px;text-align:center}
-.sl .tree-b{position:absolute;left:560px;width:320px;height:104px;border-radius:16px;background:var(--tint);font-size:44px;font-weight:700;line-height:104px;text-align:center}
-.sl .tree-d{position:absolute;left:928px;width:736px;font-size:44px;font-weight:500;line-height:104px;color:var(--gray-text)}
+.sl .tree-b{position:absolute;left:560px;width:232px;height:104px;box-sizing:border-box;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:0 72px;font-size:44px;font-weight:700;line-height:104px}
+.sl .tree-d{position:absolute;left:832px;width:560px;font-size:44px;font-weight:500;line-height:104px;color:var(--gray-text)}
 .sl .point{position:relative;width:1664px;height:640px}
 .sl .point-i{position:absolute;left:432px;top:0;width:800px;height:640px;box-sizing:border-box;border:4px solid var(--teal);object-fit:cover;background:var(--teal-soft)}
 .sl .point-off{position:absolute;left:832px;top:4px;width:396px;height:632px;background:#5F5F5FB3}
@@ -382,11 +386,11 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 .sl .point-l{position:absolute;width:80px;height:4px;background:var(--teal)}
 .sl .point-l.off{background:var(--off)}
 .sl .full-i{width:1664px;height:640px;box-sizing:border-box;border:4px solid var(--teal);object-fit:contain;background:var(--teal-soft)}
-.sl .person{width:1664px;height:640px;display:flex;align-items:center;gap:96px}
-.sl .person-t{width:1128px;display:flex;flex-direction:column;gap:40px}
+.sl .person{height:640px;display:flex;align-items:center;gap:96px}
+.sl .person-t{display:flex;flex-direction:column;gap:40px}
 .sl .person-p{font-size:52px;font-weight:500;line-height:76px}
-.sl .duo{display:flex;gap:64px}
-.sl .duo-c{width:800px;height:640px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:36px 48px}
+.sl .duo{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.sl .duo-c{height:640px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:36px 72px}
 .sl .duo-h{font-size:36px;font-weight:700;line-height:58px;color:var(--teal)}
 .sl .duo-p{margin-bottom:22px;font-size:36px;font-weight:500;line-height:58px}
 .sl .hint{margin-top:36px;width:1664px;display:flex;gap:64px}
@@ -394,9 +398,9 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 .sl .hint-b{width:1088px;height:392px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:36px 48px}
 .sl .hint-h{font-size:36px;font-weight:700;line-height:52px;color:var(--teal)}
 .sl .hint-p{margin-top:16px;font-size:44px;font-weight:500;line-height:64px}
-.sl .scan{width:1664px;height:640px;display:flex;align-items:center;justify-content:center;gap:112px}
+.sl .scan{height:640px;display:flex;align-items:center;justify-content:center;gap:112px}
 .sl .scan-i{width:560px;height:560px;box-sizing:border-box;border:4px solid var(--teal);object-fit:contain;background:var(--teal-soft)}
-.sl .scan-t{width:800px;display:flex;flex-direction:column;gap:40px}
+.sl .scan-t{display:flex;flex-direction:column;gap:40px}
 .sl .spot{position:absolute;left:0;top:272px;width:72px;display:flex;flex-direction:column;gap:16px}
 .sl .spot-t{width:72px;box-sizing:border-box;padding:28px 0;font-size:36px;font-weight:700;line-height:72px;writing-mode:vertical-rl;color:var(--off-text)}
 .sl .spot-t.now{box-shadow:inset 0 0 0 4px var(--teal);color:var(--teal)}
@@ -404,9 +408,9 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
-<details class="menu"><summary>目錄</summary><nav aria-label="目錄"><a href="#M01"><b>M01</b>步驟</a><a href="#M02"><b>M02</b>清單</a><a href="#M03"><b>M03</b>重點卡</a><a href="#M04"><b>M04</b>對照</a><a href="#M05"><b>M05</b>圖解</a><a href="#M06"><b>M06</b>材料</a><a href="#M07"><b>M07</b>人物</a><a href="#M08"><b>M08</b>指令</a><a href="#M09"><b>M09</b>提問</a><a href="#M10"><b>M10</b>活動</a><a href="#M11"><b>M11</b>轉場</a><a href="#standard">搶眼的標準</a><a href="#missing">放不進去的概念</a><a href="#spec">顏色和字級</a></nav></details>
+<details class="menu"><summary>目錄</summary><nav aria-label="目錄"><a href="#M01"><b>M01</b>步驟</a><a href="#M02"><b>M02</b>清單</a><a href="#M03"><b>M03</b>重點卡</a><a href="#M04"><b>M04</b>對照</a><a href="#M05"><b>M05</b>圖解</a><a href="#M06"><b>M06</b>材料</a><a href="#M07"><b>M07</b>人物</a><a href="#M08"><b>M08</b>指令</a><a href="#M09"><b>M09</b>提問</a><a href="#M10"><b>M10</b>活動</a><a href="#M11"><b>M11</b>轉場</a><a href="#standard">搶眼的標準</a><a href="#align">對齊的標準</a><a href="#missing">放不進去的概念</a><a href="#spec">顏色和字級</a></nav></details>
 <div class="app">
-<nav class="toc" aria-label="目錄"><a class="toc-h" href="#main">朱騏簡報設計系統</a><p>講解</p><a class="i" href="#M01"><b>M01</b>步驟</a><a class="i" href="#M02"><b>M02</b>清單</a><a class="i" href="#M03"><b>M03</b>重點卡</a><a class="i" href="#M04"><b>M04</b>對照</a><a class="i" href="#M05"><b>M05</b>圖解</a><p>給學員看材料</p><a class="i" href="#M06"><b>M06</b>材料</a><a class="i" href="#M07"><b>M07</b>人物</a><p>示範</p><a class="i" href="#M08"><b>M08</b>指令</a><p>互動</p><a class="i" href="#M09"><b>M09</b>提問</a><a class="i" href="#M10"><b>M10</b>活動</a><p>串場</p><a class="i" href="#M11"><b>M11</b>轉場</a><p>規則</p><a class="i" href="#standard">搶眼的標準</a><a class="i" href="#missing">放不進去的概念</a><a class="i" href="#spec">顏色和字級</a></nav>
+<nav class="toc" aria-label="目錄"><a class="toc-h" href="#main">朱騏簡報設計系統</a><p>講解</p><a class="i" href="#M01"><b>M01</b>步驟</a><a class="i" href="#M02"><b>M02</b>清單</a><a class="i" href="#M03"><b>M03</b>重點卡</a><a class="i" href="#M04"><b>M04</b>對照</a><a class="i" href="#M05"><b>M05</b>圖解</a><p>給學員看材料</p><a class="i" href="#M06"><b>M06</b>材料</a><a class="i" href="#M07"><b>M07</b>人物</a><p>示範</p><a class="i" href="#M08"><b>M08</b>指令</a><p>互動</p><a class="i" href="#M09"><b>M09</b>提問</a><a class="i" href="#M10"><b>M10</b>活動</a><p>串場</p><a class="i" href="#M11"><b>M11</b>轉場</a><p>規則</p><a class="i" href="#standard">搶眼的標準</a><a class="i" href="#align">對齊的標準</a><a class="i" href="#missing">放不進去的概念</a><a class="i" href="#spec">顏色和字級</a></nav>
 <main id="main">
 <div class="hero">
 <div><h1>朱騏簡報設計系統</h1><p class="lead">一共 11 個模組、30 種版型。做簡報時先想這一頁要幫學員做到什麼，再挑一個編號。討論簡報時直接講編號就好，例如「這一頁用 M02.L2」。</p></div>
@@ -467,7 +471,7 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
 </div></div><button type="button" data-zoom="M02.L1" aria-label="放大 M02.L1 總覽"></button></div>
-<figcaption><p class="v-t"><b>M02.L1</b>總覽</p><p>還沒開始講，先讓學員看到全部。</p><p class="hint2">每一項一樣重要，所以編號全部用黑色。</p></figcaption></figure>
+<figcaption><p class="v-t"><b>M02.L1</b>總覽</p><p>還沒開始講，先讓學員看到全部。</p><p class="hint2">每一項一樣重要，所以全部用黑色編號和黑框。字從同一條線開始，框跟著最長的那一句。5 項時加上 five，每列會矮一點。</p></figcaption></figure>
 <figure class="v" id="M02.L2">
 <div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
@@ -504,17 +508,17 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 <div class="h">用 <b class="k">SMART</b> 原則寫目標</div>
 <div class="body">
 <div class="terms">
-<div class="row"><p class="num now">S</p><p class="lab term">Specific</p><p class="def">具體：我想要做到什麼？</p></div>
-<div class="row"><p class="num now">M</p><p class="lab term">Measurable</p><p class="def">可衡量：看什麼數字，知道完成了？</p></div>
-<div class="row"><p class="num now">A</p><p class="lab term">Achievable</p><p class="def">做得到：為什麼這個目標是合理的？</p></div>
-<div class="row"><p class="num now">R</p><p class="lab term">Relevant</p><p class="def">有關聯：它和更大的目標有關嗎？</p></div>
-<div class="row"><p class="num now">T</p><p class="lab term">Time-bound</p><p class="def">有期限：什麼時候要完成？</p></div>
+<p class="num now">S</p><p class="lab">Specific</p><p class="def">具體：我想要做到什麼？</p>
+<p class="num now">M</p><p class="lab">Measurable</p><p class="def">可衡量：看什麼數字，知道完成了？</p>
+<p class="num now">A</p><p class="lab">Achievable</p><p class="def">做得到：為什麼這個目標是合理的？</p>
+<p class="num now">R</p><p class="lab">Relevant</p><p class="def">有關聯：它和更大的目標有關嗎？</p>
+<p class="num now">T</p><p class="lab">Time-bound</p><p class="def">有期限：什麼時候要完成？</p>
 </div>
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
 </div></div><button type="button" data-zoom="M02.L4" aria-label="放大 M02.L4 名單加說明"></button></div>
-<figcaption><p class="v-t"><b>M02.L4</b>名單加說明</p><p>一次介紹一組名詞。左邊放名詞，右邊放一句白話。</p><p class="hint2">最多 5 列，每句說明都要一行寫完。</p></figcaption></figure></div><p class="more">還沒正式使用的提案：<a href="#M02.L5">M02.L5 例句清單</a></p></section><section class="b" id="M03">
+<figcaption><p class="v-t"><b>M02.L4</b>名單加說明</p><p>一次介紹一組名詞。左邊放名詞，右邊放一句白話。</p><p class="hint2">最多 5 列，每句說明都要一行寫完。只有名詞加框，說明不加框。</p></figcaption></figure></div><p class="more">還沒正式使用的提案：<a href="#M02.L5">M02.L5 例句清單</a></p></section><section class="b" id="M03">
 <div class="mod-h"><b>M03</b><h2>重點卡 <small>Card，變形代號 C</small></h2></div>
 <dl class="mod-d"><div><dt>做什麼</dt><dd>幾個平行的重點，每個配一個圖示。</dd></div><div><dt>什麼時候用</dt><dd>有 2 到 3 個重點，沒有先後順序，也畫得出圖示。</dd></div><div><dt>什麼時候換別的</dt><dd>文字超過兩行，或重點超過 3 個，改用 M02 清單。</dd></div></dl>
 <div class="grid"><figure class="v" id="M03.C1">
@@ -523,15 +527,15 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 <div class="h">寄出紀錄之前，<b class="k">再確認 3 件事</b></div>
 <div class="body">
 <div class="cards free">
-<div class="card mid"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4" /> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg><div class="card-t">決定了什麼</div></div>
-<div class="card mid"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <polyline points="16 11 18 13 22 9" /></svg><div class="card-t">誰負責</div></div>
-<div class="card mid"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg><div class="card-t">什麼時候<br>要完成</div></div>
+<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4" /> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg><div class="card-t">決定了什麼</div></div>
+<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <polyline points="16 11 18 13 22 9" /></svg><div class="card-t">誰負責</div></div>
+<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg><div class="card-t">什麼時候<br>要完成</div></div>
 </div>
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
 </div></div><button type="button" data-zoom="M03.C1" aria-label="放大 M03.C1 圖示卡"></button></div>
-<figcaption><p class="v-t"><b>M03.C1</b>圖示卡</p><p>3 個重點，每個一句話就講完。</p><p class="hint2">卡片一樣寬、一樣高，圖示對齊同一條線。</p></figcaption></figure>
+<figcaption><p class="v-t"><b>M03.C1</b>圖示卡</p><p>3 個重點，每個一句話就講完。</p><p class="hint2">卡片一樣寬、一樣高，高度跟著字最多的那一張。圖示對齊同一條線。</p></figcaption></figure>
 <figure class="v" id="M03.C2">
 <div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
@@ -555,13 +559,13 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 <div class="body">
 <div class="pair">
 <div class="side"><div class="side-h"><div class="mk"><svg class="mk-i" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#007A78" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><div class="side-t">這樣寫</div></div><div class="side-b"><p class="side-p">「小美週五前<br>交出活動初稿」</p></div></div>
-<div class="side"><div class="side-h no"><div class="mk"><svg class="mk-i" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></div><div class="side-t">不要這樣寫</div></div><div class="side-b"><p class="side-p">「活動的事<br>大家再努力一下」</p></div></div>
+<div class="side no"><div class="side-h no"><div class="mk"><svg class="mk-i" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></div><div class="side-t">不要這樣寫</div></div><div class="side-b"><p class="side-p">「活動的事<br>大家再努力一下」</p></div></div>
 </div>
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
 </div></div><button type="button" data-zoom="M04.V1" aria-label="放大 M04.V1 左右對照"></button></div>
-<figcaption><p class="v-t"><b>M04.V1</b>左右對照</p><p>可以這樣做和不要這樣做，放在同一頁比。</p><p class="hint2">要學員照做的那一邊用深綠，另一邊用淺灰加打叉。</p></figcaption></figure>
+<figcaption><p class="v-t"><b>M04.V1</b>左右對照</p><p>可以這樣做和不要這樣做，放在同一頁比。</p><p class="hint2">要學員照做的那一邊用深綠框，另一邊用灰框加打叉。</p></figcaption></figure>
 <figure class="v" id="M04.V2">
 <div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
@@ -663,23 +667,23 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
 </div></div><button type="button" data-zoom="M06.E2" aria-label="放大 M06.E2 圈選原文"></button></div>
-<figcaption><p class="v-t"><b>M06.E2</b>圈選原文</p><p>接在原文後面，指出正在講的那幾行。</p><p class="hint2">一頁只圈一處。框的位置和原文頁一樣，翻頁時不會跳。</p></figcaption></figure>
+<figcaption><p class="v-t"><b>M06.E2</b>圈選原文</p><p>接在原文後面，指出正在講的那幾行。</p><p class="hint2">一頁只圈一處。左邊放原文，右邊寫一句說明。</p></figcaption></figure>
 <figure class="v" id="M06.E3">
 <div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">整理成表格，就看得出<b class="k">哪一格是空的</b></div>
 <div class="body">
 <div class="tb">
-<div class="tr top"><p class="td head">事情</p><p class="td head">負責人</p><p class="td head">期限</p></div>
-<div class="tr line-top"><p class="td">行程初稿</p><p class="td">小美</p><p class="td">9 月 5 日前</p></div>
-<div class="tr line-top"><p class="td">統計人數</p><p class="td">阿明</p><p class="td">9 月 8 日前</p></div>
-<div class="tr line-top"><p class="td">遊覽車</p><p class="td fill">還沒有人</p><p class="td none">沒有給期限</p></div>
+<p class="td head">事情</p><p class="td head">負責人</p><p class="td head">期限</p>
+<p class="td">行程初稿</p><p class="td">小美</p><p class="td">9 月 5 日前</p>
+<p class="td">統計人數</p><p class="td">阿明</p><p class="td">9 月 8 日前</p>
+<p class="td">遊覽車</p><p class="td fill">還沒有人</p><p class="td none">沒有給期限</p>
 </div>
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
 </div></div><button type="button" data-zoom="M06.E3" aria-label="放大 M06.E3 表格"></button></div>
-<figcaption><p class="v-t"><b>M06.E3</b>表格</p><p>整理好的成果，或要學員找出哪一格有問題。</p><p class="hint2">只有一格用黃底，按一下才出現。</p></figcaption></figure></div><p class="more">還沒正式使用的提案：<a href="#M06.E5">M06.E5 整頁圖片</a>、<a href="#M06.E4">M06.E4 圖片標示</a></p></section><section class="b" id="M07">
+<figcaption><p class="v-t"><b>M06.E3</b>表格</p><p>整理好的成果，或要學員找出哪一格有問題。</p><p class="hint2">只有一格用黃底，按一下才出現。欄寬跟著最長的字，每一欄從同一條線開始。</p></figcaption></figure></div><p class="more">還沒正式使用的提案：<a href="#M06.E5">M06.E5 整頁圖片</a>、<a href="#M06.E4">M06.E4 圖片標示</a></p></section><section class="b" id="M07">
 <div class="mod-h"><b>M07</b><h2>人物 <small>People，變形代號 P</small></h2></div>
 <dl class="mod-d"><div><dt>做什麼</dt><dd>用一個人說的話，帶出觀點或處境。</dd></div><div><dt>什麼時候用</dt><dd>想讓學員覺得「我也是這樣」，或需要有份量的人來說。</dd></div><div><dt>什麼時候換別的</dt><dd>查不到原話的出處，就不要用引言。</dd></div></dl>
 <div class="grid"><figure class="v" id="M07.P1">
@@ -745,13 +749,15 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 <div class="page">
 <div class="h">把<b class="k">你的資料</b>填進這段指令</div>
 <div class="body">
+<div class="tpl">
 <p class="blank">請根據 <span class="k">{一份會議紀錄}</span>，<br>整理出 <span class="k">{你要的 3 種內容}</span>，<br>沒有寫到的地方，請標示「待確認」</p>
 <p class="prompt fill">請根據「秋季員工旅遊的會議紀錄」，<br>整理出「摘要、決定、待辦事項」，<br>沒有寫到的地方，請標示「待確認」</p>
+</div>
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
 </div></div><button type="button" data-zoom="M08.D3" aria-label="放大 M08.D3 填空指令"></button></div>
-<figcaption><p class="v-t"><b>M08.D3</b>填空指令</p><p>給學員一段可以套用的指令。</p><p class="hint2">先看填空版，按一下再出現填好的例子。</p></figcaption></figure></div><p class="more">還沒正式使用的提案：<a href="#M08.D4">M08.D4 長指令</a></p></section><section class="b" id="M09">
+<figcaption><p class="v-t"><b>M08.D3</b>填空指令</p><p>給學員一段可以套用的指令。</p><p class="hint2">先看填空版，按一下再出現填好的例子。兩段字從同一條線開始。</p></figcaption></figure></div><p class="more">還沒正式使用的提案：<a href="#M08.D4">M08.D4 長指令</a></p></section><section class="b" id="M09">
 <div class="mod-h"><b>M09</b><h2>提問 <small>Question，變形代號 Q</small></h2></div>
 <dl class="mod-d"><div><dt>做什麼</dt><dd>把問題丟給學員，然後停下來等。</dd></div><div><dt>什麼時候用</dt><dd>換主題之前，或想讓學員先想自己的情況。</dd></div><div><dt>什麼時候換別的</dt><dd>要學員寫下來，改用 M10 活動。</dd></div></dl>
 <div class="grid"><figure class="v" id="M09.Q1">
@@ -906,10 +912,17 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 <table class="lv"><thead><tr><th>等級</th><th>樣子</th><th>用在哪裡</th><th>數量</th></tr></thead><tbody>
 <tr><td>1. 主角</td><td><span class="chip" style="background:#007A78;color:#fff">深綠底白字</span><span class="chip" style="background:#F3C000">黃底黑字</span></td><td>現在講的這一項，或這一頁最要看的地方</td><td>一頁最多 1 個</td></tr>
 <tr><td>2. 重點字</td><td><span class="chip" style="color:#007A78;padding-left:0">深綠色的字</span></td><td>最關鍵的幾個字，或要學員填的地方</td><td>標題裡最多 1 段</td></tr>
-<tr><td>3. 一般</td><td><span class="chip" style="background:#E4F1F0">淺綠底黑字</span><span class="chip" style="background:#111;color:#fff">整組同色的編號</span></td><td>一樣重要的內容。整組編號全黑或全深綠，不混在一起</td><td>不限，但要整組一樣</td></tr>
-<tr><td>4. 退後</td><td><span class="chip" style="background:#E6E6E6;color:#5F5F5F">淺灰底灰字</span></td><td>講過的，或還沒講到的</td><td>其他全部</td></tr>
+<tr><td>3. 一般</td><td><span class="chip" style="box-shadow:inset 0 0 0 3px #111">白底黑框</span><span class="chip" style="background:#111;color:#fff">整組同色的編號</span></td><td>一樣重要的內容。整組編號全黑或全深綠，不混在一起</td><td>不限，但要整組一樣</td></tr>
+<tr><td>4. 退後</td><td><span class="chip" style="box-shadow:inset 0 0 0 3px #E6E6E6;color:#767676">灰框灰字</span></td><td>講過的，或還沒講到的</td><td>其他全部</td></tr>
 </tbody></table>
 <ol class="rules"><li>整組一樣重要時，全部用同一種樣子。</li><li>講到其中一項時，只有它有顏色，其他退成灰色。灰色的字還是要讀得到。</li><li>黑底和深綠底不放在同一頁。兩個都很重，學員會不知道先看哪個。</li><li>黃色一頁最多一塊。時間長條例外，黃色在那裡代表休息。</li></ol>
+<h3 style="margin-top:48px">框和底色，各代表一件事</h3>
+<table class="lv"><thead><tr><th>樣子</th><th>代表什麼</th><th>用在哪裡</th></tr></thead><tbody>
+<tr><td><span class="chip" style="box-shadow:inset 0 0 0 3px #111">黑框</span></td><td>一項一項，都一樣重要</td><td>清單、步驟卡、重點卡、圖解</td></tr>
+<tr><td><span class="chip" style="box-shadow:inset 0 0 0 4px #007A78;color:#007A78">深綠框</span></td><td>現在要看，或現在要做的那一項</td><td>講到第幾步、可以照做的寫法、活動的題目</td></tr>
+<tr><td><span class="chip" style="background:#E4F1F0">淺綠底，不加框</span></td><td>一整份要讀的材料</td><td>原文、指令、表格、範例</td></tr>
+</tbody></table>
+<ol class="rules"><li>一項只框一次。名詞加了框，旁邊的說明就不加。</li><li>黑框一律 4px，正在講的那一項用 6px 深綠框。</li><li>上下兩個框至少隔 24px，不然兩條線會黏在一起。</li></ol>
 <h3 style="margin-top:48px">瞇眼看，就知道哪裡最搶眼</h3>
 <p class="sub">把畫面弄模糊，還看得出來的那一塊就是最搶眼的地方。上一版最黑的是 1 和 3，可是正在講的是 2。</p>
 <div class="cmp">
@@ -976,6 +989,38 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 <li>一頁避免標示好幾個重點：<a href="https://primer.github.io/presentations/design-guidelines/text/">GitHub 的簡報規範</a></li>
 </ul>
 <p class="sub">分成 4 級、黑色和深綠不同頁，是照這些做法和朱騏自己的講義訂出來的規則。</p>
+</section>
+<section class="b" id="align"><div class="mod-h"><h2>對齊的標準</h2></div>
+<p class="sub">清單裡的每一句話長短不同。每一行都各自置中，開頭就會忽左忽右。讓開頭排在同一條線上，學員由上往下掃一眼就能讀完。</p>
+<div class="cmp">
+<figure><div class="pic ctr"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="h">開一場會，要做 <b class="k">5 件事</b></div>
+<div class="body">
+<div class="rows five"><div class="row"><p class="num">1</p><p class="lab">先定目標</p></div><div class="row"><p class="num">2</p><p class="lab">寄出會議通知和資料</p></div><div class="row"><p class="num">3</p><p class="lab">開會</p></div><div class="row"><p class="num">4</p><p class="lab">整理會議紀錄</p></div><div class="row"><p class="num">5</p><p class="lab">追蹤待辦</p></div></div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div></div><figcaption><b>每一行各自置中</b>：開頭的位置一直在變</figcaption></figure>
+<figure><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="h">開一場會，要做 <b class="k">5 件事</b></div>
+<div class="body">
+<div class="rows five"><div class="row"><p class="num">1</p><p class="lab">先定目標</p></div><div class="row"><p class="num">2</p><p class="lab">寄出會議通知和資料</p></div><div class="row"><p class="num">3</p><p class="lab">開會</p></div><div class="row"><p class="num">4</p><p class="lab">整理會議紀錄</p></div><div class="row"><p class="num">5</p><p class="lab">追蹤待辦</p></div></div>
+</div>
+<i class="guide" style="left:744px"></i><p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div></div><figcaption><b>現在</b>：開頭排在同一條線，整組放在正中間</figcaption></figure>
+</div>
+<ol class="rules"><li>單獨一、兩行的字置中，例如標題、提問、圖示下面的字。</li><li>上下排在一起的字，從同一條線開始，例如清單、表格的每一欄，和三行以上的句子。</li><li>框跟著最長的那一句縮放，左右留一樣寬，再把整組放到畫面正中間。</li><li>活動頁、封面和章節頁整頁靠左，標題和內容都從左邊開始。</li></ol>
+<h3 style="margin-top:48px">這些標準從哪裡來</h3>
+<ul class="src">
+<li>標題和短句可以置中。一整段字置中會變難讀，因為左右兩邊都不整齊：<a href="https://practicaltypography.com/centered-text.html">Practical Typography</a></li>
+<li>簡報裡的清單適合靠左，短句和標題適合置中，同一組字的對齊要一致：<a href="https://presentationload.com/blogs/blog/text-alignment-on-ppt-slides">PresentationLoad</a></li>
+<li>置中的文字，每一行開頭的位置都在變，掃讀會比較吃力：<a href="https://www.k-state.edu/webservices/cms/best-practices/text-flush-left.html">堪薩斯州立大學的網頁規範</a></li>
+<li>東西對齊之後，會出現一條看不見的線，把畫面上的東西連在一起：<a href="https://www.macworld.com/article/1142984/designtipsali.html">Macworld</a></li>
+</ul>
+<p class="sub">「框跟著最長的那一句縮放」來自朱騏自己的講義，他以前的清單框都縮得很窄。</p>
 </section>
 <section class="b" id="missing"><div class="mod-h"><h2>放不進去的概念</h2></div>
 <p class="sub">拿朱騏一份 103 頁的讀書會講義，一頁一頁對照上面的版型。有 62 頁找不到適合的版型，整理成下面 16 個提案，依出現的頁數排序。這些都還是草稿，要先選定才會變成正式版型。</p>
@@ -1057,9 +1102,9 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 </div>
 <div class="gist">
 <div class="gist-h">目的</div>
-<p class="gist-p">讓大家知道要談什麼、談多久。</p>
-<div class="gist-h">怎麼做</div>
-<p class="gist-p">一列寫一個議題，後面加上負責人和分鐘數。</p>
+<p class="gist-p">讓大家知道要談什麼、<br>談多久。</p>
+<div class="gist-h next">怎麼做</div>
+<p class="gist-p">一列寫一個議題，<br>後面加上負責人和<br>分鐘數。</p>
 </div>
 <div class="demo-i ph"><span>這一步的實際例子</span></div>
 </div>
@@ -1106,8 +1151,8 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 <div class="page">
 <div class="h">一場會議的準備，分成 <b class="k">3 層</b></div>
 <div class="body">
-<div class="pyr">
-<svg class="pyr-s" width="800" height="640" viewBox="0 0 800 640"><path d="M400 0 L525 200 L275 200 Z" fill="#007A78"/><path d="M267 212 L533 212 L658 412 L142 412 Z" fill="#B2DAD9"/><path d="M134 424 L666 424 L800 640 L0 640 Z" fill="#E4F1F0"/></svg>
+<div class="pyr" style="width:1440px">
+<svg class="pyr-s" width="800" height="640" viewBox="0 0 800 640"><path d="M400 0 L525 200 L275 200 Z" fill="#007A78"/><path d="M267 212 L533 212 L658 412 L142 412 Z" fill="#FFFFFF" stroke="#111111" stroke-width="4" stroke-linejoin="round"/><path d="M136 424 L664 424 L797 638 L3 638 Z" fill="#FFFFFF" stroke="#111111" stroke-width="4" stroke-linejoin="round"/></svg>
 <p class="pyr-n" style="top:112px;color:#FFFFFF">目標</p>
 <p class="pyr-n" style="top:276px">議程</p>
 <p class="pyr-n" style="top:496px">資料</p>
@@ -1168,7 +1213,7 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 <div class="h">每次開完會都檢查，<b class="k">下一次會更順</b></div>
 <div class="body">
 <div class="loop">
-<svg class="loop-s" width="1664" height="640" viewBox="0 0 1664 640" fill="none" stroke="#B2DAD9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M1116 78 C1250 78 1380 130 1392 216"/><path d="M1364 190 L1392 222 L1418 188"/><path d="M1392 424 C1380 510 1250 562 1122 562"/><path d="M1150 534 L1116 562 L1150 590"/><path d="M548 562 C414 562 284 510 272 424"/><path d="M246 452 L272 418 L300 450"/><path d="M272 216 C284 130 414 78 542 78"/><path d="M514 50 L548 78 L514 106"/></svg>
+<svg class="loop-s" width="1664" height="640" viewBox="0 0 1664 640" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M1116 78 C1250 78 1380 130 1392 216"/><path d="M1364 190 L1392 222 L1418 188"/><path d="M1392 424 C1380 510 1250 562 1122 562"/><path d="M1150 534 L1116 562 L1150 590"/><path d="M548 562 C414 562 284 510 272 424"/><path d="M246 452 L272 418 L300 450"/><path d="M272 216 C284 130 414 78 542 78"/><path d="M514 50 L548 78 L514 106"/></svg>
 <div class="loop-c" style="left:572px;top:0"><p class="loop-n">1</p><p class="loop-t">定好目標</p></div>
 <div class="loop-c" style="left:1144px;top:242px"><p class="loop-n">2</p><p class="loop-t">開會並記錄</p></div>
 <div class="loop-c" style="left:572px;top:484px"><p class="loop-n">3</p><p class="loop-t">追蹤待辦事項</p></div>
@@ -1184,8 +1229,8 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 <div class="page">
 <div class="h">一份完整的指令，有 <b class="k">5 個部分</b></div>
 <div class="body">
-<div class="tree">
-<svg class="tree-s" width="1664" height="640" viewBox="0 0 1664 640" fill="none" stroke="#B2DAD9" stroke-width="6"><path d="M400 320 C490 320 470 52 560 52"/><path d="M400 320 C490 320 470 186 560 186"/><path d="M400 320 C490 320 470 320 560 320"/><path d="M400 320 C490 320 470 454 560 454"/><path d="M400 320 C490 320 470 588 560 588"/></svg>
+<div class="tree" style="width:1184px">
+<svg class="tree-s" width="1664" height="640" viewBox="0 0 1664 640" fill="none" stroke="#111111" stroke-width="4"><path d="M400 320 C490 320 470 52 560 52"/><path d="M400 320 C490 320 470 186 560 186"/><path d="M400 320 C490 320 470 320 560 320"/><path d="M400 320 C490 320 470 454 560 454"/><path d="M400 320 C490 320 470 588 560 588"/></svg>
 <p class="tree-r">AI 指令</p>
 <p class="tree-b" style="top:0px">角色</p><p class="tree-d" style="top:0px">你希望 AI 扮演誰</p>
 <p class="tree-b" style="top:134px">任務</p><p class="tree-d" style="top:134px">要完成哪一件事</p>
@@ -1240,10 +1285,10 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 <div class="h">把模糊的待辦，<b class="k">改寫成做得到的事</b></div>
 <div class="body">
 <div class="fix">
-<div class="fix-r"><p class="fix-h off">改之前</p><div class="fix-g none"></div><p class="fix-h">改之後</p></div>
-<div class="fix-r"><p class="fix-a">活動的事再努力一下</p><x-shape class="fix-g" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape><p class="fix-b">小美週五前交初稿</p></div>
-<div class="fix-r"><p class="fix-a">遊覽車要處理</p><x-shape class="fix-g" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape><p class="fix-b">阿明明天問 3 家價錢</p></div>
-<div class="fix-r"><p class="fix-a">下次再討論</p><x-shape class="fix-g" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape><p class="fix-b">9 月 8 日決定地點</p></div>
+<p class="fix-h off">改之前</p><div class="fix-g none"></div><p class="fix-h">改之後</p>
+<p class="fix-a">活動的事再努力一下</p><x-shape class="fix-g" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape><p class="fix-b">小美週五前交初稿</p>
+<p class="fix-a">遊覽車要處理</p><x-shape class="fix-g" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape><p class="fix-b">阿明明天問 3 家價錢</p>
+<p class="fix-a">下次再討論</p><x-shape class="fix-g" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape><p class="fix-b">9 月 8 日決定地點</p>
 </div>
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
@@ -1270,7 +1315,7 @@ h1{font-size:36px}h2,.mod-h b{font-size:28px}.code-b{font-size:60px}.code{paddin
 </section>
 <section class="b" id="spec"><div class="mod-h"><h2>顏色和字級</h2></div>
 <p class="sub">畫面是 1920 × 1080。左右各留 128px，標題固定在同一個高度，內容都放在標題下面同一塊區域。</p>
-<div class="sw"><div><i style="background:#007A78"></i><b>深綠 teal</b><br>#007A78<br>外框、標題重點字、現在講的這一項</div><div><i style="background:#E4F1F0"></i><b>淺綠 tint</b><br>#E4F1F0<br>一般內容的底色</div><div><i style="background:#B2DAD9"></i><b>中綠 teal-soft</b><br>#B2DAD9<br>表格標題列、連接線、照片空位</div><div><i style="background:#F3C000"></i><b>黃 yellow</b><br>#F3C000<br>這一頁最要看的地方，只當底色，配黑字</div><div><i style="background:#111111"></i><b>黑 ink</b><br>#111111<br>文字、圖示，還有整組一樣重要時的編號</div><div><i style="background:#5F5F5F"></i><b>深灰 gray-text</b><br>#5F5F5F<br>副標、補充說明、頁尾</div><div><i style="background:#E6E6E6"></i><b>淺灰 off</b><br>#E6E6E6<br>退後的編號和框</div><div><i style="background:#767676"></i><b>中灰 off-text</b><br>#767676<br>退後的文字</div></div>
+<div class="sw"><div><i style="background:#007A78"></i><b>深綠 teal</b><br>#007A78<br>外框、標題重點字、現在講的這一項</div><div><i style="background:#E4F1F0"></i><b>淺綠 tint</b><br>#E4F1F0<br>整份材料的底色：原文、指令、表格、範例</div><div><i style="background:#B2DAD9"></i><b>中綠 teal-soft</b><br>#B2DAD9<br>表格標題列、課程大綱的連接線、照片空位</div><div><i style="background:#F3C000"></i><b>黃 yellow</b><br>#F3C000<br>這一頁最要看的地方，只當底色，配黑字</div><div><i style="background:#111111"></i><b>黑 ink</b><br>#111111<br>文字、圖示、外框、箭頭，還有整組一樣重要時的編號</div><div><i style="background:#5F5F5F"></i><b>深灰 gray-text</b><br>#5F5F5F<br>副標、補充說明、頁尾</div><div><i style="background:#E6E6E6"></i><b>淺灰 off</b><br>#E6E6E6<br>退後的編號和框</div><div><i style="background:#767676"></i><b>中灰 off-text</b><br>#767676<br>退後的文字</div></div>
 <h3 style="margin-top:48px">字級只有 7 種，放不下就拆頁</h3>
 <ul class="ty"><li><b>132</b><span style="font-size:55px">大字</span><small>封面、提問、換你練習</small></li><li><b>104</b><span style="font-size:44px">章節</span><small>章節頁、過場句</small></li><li><b>72</b><span style="font-size:30px">標題</span><small>每頁標題，一行寫完</small></li><li><b>52</b><span style="font-size:22px">內文</span><small>清單、卡片、表格</small></li><li><b>44</b><span style="font-size:18px">說明</span><small>卡片裡的第二行</small></li><li><b>36</b><span style="font-size:15px">標籤</span><small>時間、代號</small></li><li><b>24</b><span style="font-size:10px">頁尾</span><small>左下角課程名稱</small></li></ul>
 <p class="more">最近更新：2027-01-01</p>

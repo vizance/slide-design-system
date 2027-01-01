@@ -36,7 +36,7 @@ def fig(code, name, body, extra=""):
 M = {m["id"]: m for m in D["modules"]}
 n_var = sum(len(m["variants"]) for m in D["modules"])
 links = lambda cls: "".join((f"<p>{E(g['name'])}</p>" if cls else "") + "".join(f'<a{cls} href="#{i}"><b>{i}</b>{E(M[i]["name"])}</a>' for i in g["modules"]) for g in D["groups"])
-tail = [("standard", "搶眼的標準"), ("missing", "放不進去的概念"), ("spec", "顏色和字級")]
+tail = [("standard", "搶眼的標準"), ("align", "對齊的標準"), ("missing", "放不進去的概念"), ("spec", "顏色和字級")]
 
 mods = []
 for g in D["groups"]:
@@ -54,7 +54,9 @@ pages, fit = D["deck"]["pages"], D["deck"]["fit"]
 props = "\n".join(fig(x["id"], x["name"], f'<p>{E(x["why"])}</p>' + (f'<p class="hint2">講義第 {E(x["pages"])}{" 頁" if "頁" not in x["pages"] else ""}</p>' if x["pages"] else ""), f'<span class="n">{x["count"]} 頁</span>' if x["count"] else "") for x in D["proposals"])
 chip = lambda t, s: f'<span class="chip" style="{s}">{t}</span>'
 L2 = slide("M02.L2")
-SW = [("#007A78", "深綠 teal", "外框、標題重點字、現在講的這一項"), ("#E4F1F0", "淺綠 tint", "一般內容的底色"), ("#B2DAD9", "中綠 teal-soft", "表格標題列、連接線、照片空位"), ("#F3C000", "黃 yellow", "這一頁最要看的地方，只當底色，配黑字"), ("#111111", "黑 ink", "文字、圖示，還有整組一樣重要時的編號"), ("#5F5F5F", "深灰 gray-text", "副標、補充說明、頁尾"), ("#E6E6E6", "淺灰 off", "退後的編號和框"), ("#767676", "中灰 off-text", "退後的文字")]
+FIVE = re.sub(r'<div class="rows">.*?</div>\n</div>', '<div class="rows five">' + "".join(f'<div class="row"><p class="num">{i}</p><p class="lab">{t}</p></div>' for i, t in enumerate(["先定目標", "寄出會議通知和資料", "開會", "整理會議紀錄", "追蹤待辦"], 1)) + "</div>", slide("M02.L1"), flags=re.S).replace("一場好的會議，有", "開一場會，要做").replace("3 個條件", "5 件事")
+LINE = FIVE.replace('<p class="foot">', '<i class="guide" style="left:%spx"></i><p class="foot">')
+SW = [("#007A78", "深綠 teal", "外框、標題重點字、現在講的這一項"), ("#E4F1F0", "淺綠 tint", "整份材料的底色：原文、指令、表格、範例"), ("#B2DAD9", "中綠 teal-soft", "表格標題列、課程大綱的連接線、照片空位"), ("#F3C000", "黃 yellow", "這一頁最要看的地方，只當底色，配黑字"), ("#111111", "黑 ink", "文字、圖示、外框、箭頭，還有整組一樣重要時的編號"), ("#5F5F5F", "深灰 gray-text", "副標、補充說明、頁尾"), ("#E6E6E6", "淺灰 off", "退後的編號和框"), ("#767676", "中灰 off-text", "退後的文字")]
 TY = [(132, "大字", "封面、提問、換你練習"), (104, "章節", "章節頁、過場句"), (72, "標題", "每頁標題，一行寫完"), (52, "內文", "清單、卡片、表格"), (44, "說明", "卡片裡的第二行"), (36, "標籤", "時間、代號"), (24, "頁尾", "左下角課程名稱")]
 
 page = f'''<!doctype html>
@@ -91,10 +93,17 @@ page = f'''<!doctype html>
 <table class="lv"><thead><tr><th>等級</th><th>樣子</th><th>用在哪裡</th><th>數量</th></tr></thead><tbody>
 <tr><td>1. 主角</td><td>{chip("深綠底白字", "background:#007A78;color:#fff")}{chip("黃底黑字", "background:#F3C000")}</td><td>現在講的這一項，或這一頁最要看的地方</td><td>一頁最多 1 個</td></tr>
 <tr><td>2. 重點字</td><td>{chip("深綠色的字", "color:#007A78;padding-left:0")}</td><td>最關鍵的幾個字，或要學員填的地方</td><td>標題裡最多 1 段</td></tr>
-<tr><td>3. 一般</td><td>{chip("淺綠底黑字", "background:#E4F1F0")}{chip("整組同色的編號", "background:#111;color:#fff")}</td><td>一樣重要的內容。整組編號全黑或全深綠，不混在一起</td><td>不限，但要整組一樣</td></tr>
-<tr><td>4. 退後</td><td>{chip("淺灰底灰字", "background:#E6E6E6;color:#5F5F5F")}</td><td>講過的，或還沒講到的</td><td>其他全部</td></tr>
+<tr><td>3. 一般</td><td>{chip("白底黑框", "box-shadow:inset 0 0 0 3px #111")}{chip("整組同色的編號", "background:#111;color:#fff")}</td><td>一樣重要的內容。整組編號全黑或全深綠，不混在一起</td><td>不限，但要整組一樣</td></tr>
+<tr><td>4. 退後</td><td>{chip("灰框灰字", "box-shadow:inset 0 0 0 3px #E6E6E6;color:#767676")}</td><td>講過的，或還沒講到的</td><td>其他全部</td></tr>
 </tbody></table>
 <ol class="rules"><li>整組一樣重要時，全部用同一種樣子。</li><li>講到其中一項時，只有它有顏色，其他退成灰色。灰色的字還是要讀得到。</li><li>黑底和深綠底不放在同一頁。兩個都很重，學員會不知道先看哪個。</li><li>黃色一頁最多一塊。時間長條例外，黃色在那裡代表休息。</li></ol>
+<h3 style="margin-top:48px">框和底色，各代表一件事</h3>
+<table class="lv"><thead><tr><th>樣子</th><th>代表什麼</th><th>用在哪裡</th></tr></thead><tbody>
+<tr><td>{chip("黑框", "box-shadow:inset 0 0 0 3px #111")}</td><td>一項一項，都一樣重要</td><td>清單、步驟卡、重點卡、圖解</td></tr>
+<tr><td>{chip("深綠框", "box-shadow:inset 0 0 0 4px #007A78;color:#007A78")}</td><td>現在要看，或現在要做的那一項</td><td>講到第幾步、可以照做的寫法、活動的題目</td></tr>
+<tr><td>{chip("淺綠底，不加框", "background:#E4F1F0")}</td><td>一整份要讀的材料</td><td>原文、指令、表格、範例</td></tr>
+</tbody></table>
+<ol class="rules"><li>一項只框一次。名詞加了框，旁邊的說明就不加。</li><li>黑框一律 4px，正在講的那一項用 6px 深綠框。</li><li>上下兩個框至少隔 24px，不然兩條線會黏在一起。</li></ol>
 <h3 style="margin-top:48px">瞇眼看，就知道哪裡最搶眼</h3>
 <p class="sub">把畫面弄模糊，還看得出來的那一塊就是最搶眼的地方。上一版最黑的是 1 和 3，可是正在講的是 2。</p>
 <div class="cmp">
@@ -113,6 +122,22 @@ page = f'''<!doctype html>
 <li>一頁避免標示好幾個重點：<a href="https://primer.github.io/presentations/design-guidelines/text/">GitHub 的簡報規範</a></li>
 </ul>
 <p class="sub">分成 4 級、黑色和深綠不同頁，是照這些做法和朱騏自己的講義訂出來的規則。</p>
+</section>
+<section class="b" id="align"><div class="mod-h"><h2>對齊的標準</h2></div>
+<p class="sub">清單裡的每一句話長短不同。每一行都各自置中，開頭就會忽左忽右。讓開頭排在同一條線上，學員由上往下掃一眼就能讀完。</p>
+<div class="cmp">
+<figure><div class="pic ctr">{FIVE}</div><figcaption><b>每一行各自置中</b>：開頭的位置一直在變</figcaption></figure>
+<figure><div class="pic">{LINE % 744}</div><figcaption><b>現在</b>：開頭排在同一條線，整組放在正中間</figcaption></figure>
+</div>
+<ol class="rules"><li>單獨一、兩行的字置中，例如標題、提問、圖示下面的字。</li><li>上下排在一起的字，從同一條線開始，例如清單、表格的每一欄，和三行以上的句子。</li><li>框跟著最長的那一句縮放，左右留一樣寬，再把整組放到畫面正中間。</li><li>活動頁、封面和章節頁整頁靠左，標題和內容都從左邊開始。</li></ol>
+<h3 style="margin-top:48px">這些標準從哪裡來</h3>
+<ul class="src">
+<li>標題和短句可以置中。一整段字置中會變難讀，因為左右兩邊都不整齊：<a href="https://practicaltypography.com/centered-text.html">Practical Typography</a></li>
+<li>簡報裡的清單適合靠左，短句和標題適合置中，同一組字的對齊要一致：<a href="https://presentationload.com/blogs/blog/text-alignment-on-ppt-slides">PresentationLoad</a></li>
+<li>置中的文字，每一行開頭的位置都在變，掃讀會比較吃力：<a href="https://www.k-state.edu/webservices/cms/best-practices/text-flush-left.html">堪薩斯州立大學的網頁規範</a></li>
+<li>東西對齊之後，會出現一條看不見的線，把畫面上的東西連在一起：<a href="https://www.macworld.com/article/1142984/designtipsali.html">Macworld</a></li>
+</ul>
+<p class="sub">「框跟著最長的那一句縮放」來自朱騏自己的講義，他以前的清單框都縮得很窄。</p>
 </section>
 <section class="b" id="missing"><div class="mod-h"><h2>放不進去的概念</h2></div>
 <p class="sub">拿朱騏一份 {pages} 頁的讀書會講義，一頁一頁對照上面的版型。有 {pages - fit} 頁找不到適合的版型，整理成下面 {len(D["proposals"])} 個提案，依出現的頁數排序。這些都還是草稿，要先選定才會變成正式版型。</p>
