@@ -1,0 +1,5 @@
+[
+ {"id": "green", "name": "綠色", "for": "復盤與規劃", "topics": "年計畫、月復盤、多工專案管理", "title": "把計畫走完", "sub": "年計畫、季專案、月計畫", "main": "#007A78", "soft": "#B2DAD9", "tint": "#E4F1F0"},
+ {"id": "purple", "name": "紫色", "for": "AI", "topics": "AI 工具、AI 助理、寫指令", "title": "做出 AI 助理", "sub": "從每天重複做的事開始", "main": "#6C40C8", "soft": "#D6C9F0", "tint": "#F0ECFA"},
+ {"id": "blue", "name": "藍色", "for": "筆記與學習", "topics": "卡片盒筆記、閱讀、寫作、電子報", "title": "卡片盒筆記法", "sub": "把讀過的書變成自己的想法", "main": "#1656B8", "soft": "#BCD3F6", "tint": "#E6EFFC"}
+]
