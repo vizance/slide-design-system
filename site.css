@@ -39,9 +39,9 @@ main{max-width:1180px;padding:36px 48px 96px;outline:0}
 .swap button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid #DADADA;border-radius:8px;background:#fff;color:#111;font-family:inherit;font-size:15px;cursor:pointer}
 .swap button i{width:16px;height:16px;border-radius:8px}
 .swap button[aria-pressed=true]{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main);font-weight:700}
-/* 全部版型：一個模組一張縮圖 */
+/* 全部版型：一個類型一張縮圖 */
 #home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
-.set.n8,.home-end{grid-column:1/-1}.home-end{color:#5F5F5F}.set.n2{grid-column:span 2}
+.set.n7,.home-end{grid-column:1/-1}.home-end{color:#5F5F5F}.set.n2{grid-column:span 2}
 .set h2{font-size:22px;line-height:1.5;font-weight:700;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:12px}
 .n2 .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.n1 .tiles{grid-template-columns:minmax(0,1fr)}
@@ -51,13 +51,18 @@ main{max-width:1180px;padding:36px 48px 96px;outline:0}
 .how-c{margin-top:8px;font-size:30px;font-weight:700;line-height:1.5;color:var(--main)}
 .how dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:4px 0 8px}.how dt{font-weight:700}
 .how p:last-child{font-size:16px;line-height:1.6;color:#5F5F5F}
-/* 一個模組，或一條規則。直接打開網址時瀏覽器會自己捲動，留高一點才不會被頁首蓋住 */
+/* 一個類型，或一條規則。直接打開網址時瀏覽器會自己捲動，留高一點才不會被頁首蓋住 */
 .view{scroll-margin-top:400px}
 .view>h2{display:flex;align-items:baseline;gap:14px;font-size:34px;line-height:1.35;font-weight:700}.view>h2 small{font-size:18px;font-weight:400;color:#767676}
 .fit{margin:12px 0 32px}.fit div{display:grid;grid-template-columns:64px minmax(0,1fr)}.fit dt{color:#5F5F5F}
-.mod h3{margin:32px 0 12px;font-size:18px;line-height:1.5;font-weight:700}
+.mod h3{margin:40px 0 12px;font-size:22px;line-height:1.5;font-weight:700;scroll-margin-top:88px}.mod h3+.sub{margin:-8px 0 16px;color:#5F5F5F}
+/* 跳到「有幾步」那一段 */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.jump span{margin-right:8px;font-weight:700}
+.jump a{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #767676;border-radius:8px;color:#111;font-weight:700;text-decoration:none}
+.jump a:hover{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main);color:var(--main)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}
 .grid.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.four .v-t{font-size:17px}.four .v-t+p{font-size:16px}
 .pic{position:relative;border-radius:2px;box-shadow:0 0 0 1px #DADADA;overflow:hidden;background:#fff}
 .pic button{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:zoom-in}
 .v.hit{background:var(--tint);box-shadow:0 0 0 12px var(--tint)}
@@ -127,14 +132,14 @@ dialog::backdrop{background:rgba(17,17,17,.72)}
 .seek{flex-basis:100%;max-width:none}
 .swap{width:100%;margin:0}.swap button{flex:1 1 auto;justify-content:center;padding:0 6px;white-space:nowrap}
 .shell{display:block}.side{display:none}
-main{padding:24px 20px 72px}
+main{padding:24px 20px 72px}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .back{display:flex;align-items:center;min-height:44px;margin-bottom:8px;font-weight:700}.back::before{content:"←";margin-right:8px}
 .phone{display:block;grid-column:1/-1}.phone li{border-bottom:1px solid #E6E6E6}.phone a{display:flex;align-items:center;min-height:48px;color:#111;text-decoration:none}
 }
 @media(max-width:680px){
 #home{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.how{grid-column:1/-1}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
 .view>h2{font-size:28px}
-.grid,.grid.three,.cmp,.trio3,.dlg-d{grid-template-columns:minmax(0,1fr)}
+.grid,.grid.three,.grid.four,.cmp,.trio3,.dlg-d{grid-template-columns:minmax(0,1fr)}
 .sw{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lv,.lv tbody,.lv tr,.lv td{display:block}.lv thead{display:none}.lv tr{border-top:1px solid #E6E6E6;padding:14px 0}.lv td{border:0;padding:3px 0}
 .ty span{font-size:22px!important}

@@ -398,3 +398,64 @@ b{font-weight:700}
 .page.two .result{padding:40px}
 .page.two .td{line-height:128px}
 .page.two .td.head{line-height:112px}
+
+/* 橫排 4 步：卡片窄一點，圖示小一點 */
+.cards.four .card{width:368px;padding:52px 16px}
+.cards.four .card-i{width:128px;height:128px}
+.cards.four .card-d{font-size:36px}
+/* 橫排 5 步：編號用一條線串起來，說明放在編號下面 */
+.five-s{position:relative;width:1664px;display:flex;gap:16px}
+.five-l{position:absolute;left:160px;top:56px;width:1344px;height:8px;background:var(--ink)}
+.five-c{position:relative;width:320px;display:flex;flex-direction:column;align-items:center}
+.five-n{width:120px;height:120px;border-radius:60px;background:var(--ink);color:var(--paper);font-size:48px;font-weight:700;line-height:120px;text-align:center}
+.five-t{margin-top:36px;font-size:40px;font-weight:700;line-height:60px;text-align:center;white-space:nowrap}
+.five-d{margin-top:12px;font-size:36px;font-weight:500;line-height:54px;text-align:center;color:var(--gray-text);white-space:nowrap}
+.five-s.st .five-l{background:var(--off)}
+.five-c.now .five-n{background:var(--main)}
+.five-c.now .five-t{color:var(--main)}
+.five-c.off .five-n{background:var(--off);color:var(--off-text)}
+.five-c.off .five-t,.five-c.off .five-d{color:var(--off-text)}
+.five-k{width:120px;height:120px;border-radius:60px;background:var(--main);display:flex;align-items:center;justify-content:center}
+.five-s.ok .five-l{background:var(--main)}
+/* 直排步驟：左邊編號用線串起來，中間做什麼，右邊例子 */
+.down-s{display:flex;flex-direction:column}
+.down-r{display:flex;align-items:center;gap:36px}
+.down-n{width:104px;height:104px;border-radius:52px;background:var(--ink);color:var(--paper);font-size:48px;font-weight:700;line-height:104px;text-align:center}
+.down-t{font-size:48px;font-weight:700;line-height:104px;white-space:nowrap}
+.down-d{font-size:40px;font-weight:500;line-height:104px;color:var(--gray-text);white-space:nowrap}
+.down-l{margin-left:48px;width:8px;height:28px;background:var(--ink)}
+/* 6 步：兩排，照編號讀 */
+.six-s{display:flex;flex-direction:column;gap:40px}
+.six-r{display:flex;align-items:stretch;gap:15px}
+.six-k{width:512px;height:284px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:36px 40px;display:flex;flex-direction:column;gap:20px}
+.six-n{width:72px;height:72px;border-radius:36px;background:var(--ink);color:var(--paper);font-size:40px;font-weight:700;line-height:72px;text-align:center}
+.six-p{font-size:48px;font-weight:700;line-height:64px}
+/* 4 個重點：兩排兩欄，圖示在左 */
+.quad{width:1664px;display:flex;flex-wrap:wrap;gap:36px 48px}
+.quad-c{width:808px;height:284px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:0 48px;display:flex;align-items:center;gap:44px}
+.quad-i{flex-shrink:0}
+.quad-t{font-size:48px;font-weight:700;line-height:68px}
+.quad-d{margin-top:12px;font-size:40px;font-weight:500;line-height:58px;color:var(--gray-text);white-space:nowrap}
+/* 1 個重點，話比較長：用標題的大小，最多 4 行 */
+.say1{font-size:88px;font-weight:700;line-height:136px}
+/* 兩邊一樣重要的對照：都用黑框 */
+.side.eq{border-color:var(--ink)}
+.side-h.eq{background:var(--main-soft)}
+.side-h.eq .side-t{color:var(--ink)}
+/* 包圍圖：外面包住裡面，最裡面是主角 */
+.nest{position:relative;width:1664px;height:640px}
+.nest-b{position:absolute;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink)}
+.nest-b.core-b{background:var(--main);box-shadow:none}
+.nest-t{position:absolute;left:0;width:1664px;font-size:40px;font-weight:500;line-height:60px;text-align:center;color:var(--gray-text)}
+.nest-t b{color:var(--ink);font-size:48px}
+.nest-t.in{font-size:64px;font-weight:700;line-height:100px;color:var(--paper)}
+/* 填空句，開頭的字比較長 */
+.fills.k8 .fill-k{width:544px}
+.fills.k8 .fill-b,.fills.k8 .fill-v,.fills.k8 .fill-l{width:1088px}
+/* 清單，句子比較長時用 40px */
+.rows.sm .lab{font-size:40px;padding:0 56px}
+/* 一整份指令，不分欄，原文照放 */
+.duo-c.one{width:1664px;height:auto;padding:32px 56px}
+.duo-c.one .duo-h,.duo-c.one .duo-p{margin:0;line-height:56px}
+/* 六格卡，每格只有一個詞 */
+.six.bare .six-c{height:200px;padding-top:64px}

@@ -6,13 +6,15 @@ $$('.sl').forEach(e => ro.observe(e));
 
 // 左邊選，右邊看：網址的 # 決定右邊放哪一頁
 const views = $$('.view'), links = $$('.side a');
+const DATA = JSON.parse($('#data').textContent), FIND = DATA.find;
+const name = h => { try { h = decodeURIComponent(h); } catch (x) {} return DATA.old[h] || h; };   // 以前的編號換成現在的
 function go(h) {
-  const e = document.getElementById(h), view = e?.closest('.view') || $('#home'), fig = e?.closest('.v');
+  const e = document.getElementById(name(h)), view = e?.closest('.view') || $('#home'), fig = e?.closest('.v');
   views.forEach(v => v.hidden = v !== view);
-  links.forEach(a => a.hash === '#' + view.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  links.forEach(a => name(a.hash.slice(1)) === view.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('.back').hidden = view.id === 'home';
   $$('.v.hit').forEach(x => x.classList.remove('hit'));
-  if (fig) { fig.classList.add('hit'); fig.scrollIntoView({ block: 'center' }); } else scrollTo(0, 0);
+  if (fig) { fig.classList.add('hit'); fig.scrollIntoView({ block: 'center' }); } else if (e && e !== view) e.scrollIntoView(); else scrollTo(0, 0);
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
@@ -24,15 +26,15 @@ document.addEventListener('click', e => {
 addEventListener('popstate', () => go(location.hash.slice(1)));
 
 // 搜尋：編號和名稱優先，再看使用時機，最後看其他說明
-const FIND = JSON.parse($('#data').textContent), box = $('.seek input'), out = $('.seek-r');
+const box = $('.seek input'), out = $('.seek-r');
 const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 const clear = () => { box.value = ''; out.hidden = true; };
-const score = (f, words) => words.reduce((n, w) => { const k = f.findIndex(t => t.toLowerCase().includes(w)); return k < 0 ? -99 : n + 4 - k; }, 0);
+const score = (f, words) => words.reduce((n, w) => { const k = [f[0] + ' ' + f[4], ...f.slice(1, 4)].findIndex(t => t.toLowerCase().includes(w)); return k < 0 ? -99 : n + 4 - k; }, 0);
 const find = () => {
   const words = box.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) { out.hidden = true; return; }
   const hit = FIND.map(f => [f, score(f, words)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).map(x => x[0]);
-  out.innerHTML = hit.slice(0, 4).map(f => `<a href="#${f[0]}"><span><b>${f[0]}</b>${esc(f[1])}</span><small>${esc(f[2])}</small></a>`).join('')
+  out.innerHTML = hit.slice(0, 4).map(f => `<a href="#${f[0].replaceAll(' ', '')}"><span><b>${f[0]}</b>${esc(f[1])}</span><small>${esc(f[2])}</small></a>`).join('')
     + (hit.length > 4 ? `<p>還有 ${hit.length - 4} 個，多打幾個字會更準</p>` : hit.length ? '' : '<p>找不到，換一個詞試試看</p>');
   out.hidden = false;
 };

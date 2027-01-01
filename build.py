@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """把 modules.json、themes.json、slides/*.html、slides.css、site.css、site.js 組成 index.html。用法：python3 build.py"""
-import json, re, html, pathlib
+import collections, json, re, html, pathlib
 R = pathlib.Path(__file__).parent
 D = json.loads((R / "modules.json").read_text())
 TH = json.loads((R / "themes.json").read_text())
@@ -17,9 +17,11 @@ def scope(css):
         out.append(",".join(names) + "{" + body + "}")
     return "\n".join(out)
 
+key = lambda code: code.replace(" ", "")   # 檔名和網址用的編號：步驟 5A → 步驟5A
+
 def slide(code):
     """Slides 的原始碼 → 網頁看得到的縮圖"""
-    h = (R / "slides" / f"{code}.html").read_text().strip()
+    h = (R / "slides" / f"{key(code)}.html").read_text().strip()
     def poly(m):
         return 'style="clip-path:polygon(' + ",".join(f"{x}% {y}%" for x, y in re.findall(r"[ML](\S+) (\S+)", m.group(1))) + ')"'
     h = re.sub(r'outline="([^"]+)"', poly, h)
@@ -30,71 +32,89 @@ def slide(code):
     h = re.sub(r' (data-[a-z]+(="[^"]*")?|lang="[^"]*")', "", h).replace(" fragment", "")
     return f'<div class="sl" aria-hidden="true">{h}</div>'
 
-M = {m["id"]: m for m in D["modules"]}
-VS = lambda m: [v for c in m["clusters"] for v in c["variants"]]
-n_var = sum(len(VS(m)) for m in D["modules"])
+M = {m["name"]: m for m in D["types"]}
+VS = lambda m: [v for c in m["sets"] for v in c["items"]]
+n_var = sum(len(VS(m)) for m in M.values())
+num = lambda c: re.match(r"\d", c["name"])[0]   # 「5 步」→ 5
 
 # 左邊的選單：外層是大類，大類裡用空白隔成幾小群。一群最多 4 個，再多就會看不完
-def ends(g):
-    return [x for c in g["groups"] for x in ends(c)] if g.get("groups") else [g["modules"]]
-MENU = [(g["name"], ends(g)) for g in D["groups"]]
-BIG = {i: [n["name"] for n in (top, g)] for top in D["groups"] for g in (top.get("groups") or [top]) for i in g["modules"]}   # 搜尋「互動法」也找得到
+MENU = [(g["name"], g["sets"]) for g in D["groups"]]
+BIG = {i: n for n, cs in MENU for c in cs for i in c}   # 搜尋「互動法」也找得到
 RULES = [("theme", "配色總覽"), ("standard", "重點層級"), ("align", "版面位置"), ("spec", "字級級距")]
-for name, items in [(n, c) for n, cs in MENU for c in cs] + [(f'{m["id"]} {c["name"]}', c["variants"]) for m in D["modules"] for c in m["clusters"]]:
+for name, items in [(n, c) for n, cs in MENU for c in cs] + [(f'{m["name"]} {c["name"]}', c["items"]) for m in M.values() for c in m["sets"]]:
     if len(items) > 4: raise SystemExit(f"「{name}」有一群放了 {len(items)} 個，最多 4 個，請再分一群")
-if sorted(M) != sorted(i for _, cs in MENU for c in cs for i in c): raise SystemExit("有模組沒有分到大類，或分了兩次")
+if sorted(M) != sorted(i for _, cs in MENU for c in cs for i in c): raise SystemExit("有類型沒有分到大類，或分了兩次")
+for m in M.values():
+    for c in m["sets"]:
+        for v in c["items"]:
+            if m.get("count") and v["code"][0] != num(c): raise SystemExit(f'{m["name"]} {v["code"]} 放在「{c["name"]}」，編號的數字對不上')
+ALL = [f'{m["name"]} {v["code"]}' for m in M.values() for v in VS(m) + m.get("states", [])]
+if len(ALL) != len(set(ALL)): raise SystemExit("有編號重複了")
 
 item = lambda i, n, c="": f'<li><a href="#{i}">{E(n)}' + (f"<small>{c}</small>" if c else "") + "</a></li>"
 rule_items = "".join(item(*x) for x in RULES)
-side = '<ul><li><a href="#home">全部版型</a></li></ul>' + "".join(f"<h2>{E(n)}</h2>" + "".join("<ul>" + "".join(item(i, M[i]["name"], i) for i in c) + "</ul>" for c in cs) for n, cs in MENU) + f"<h2>設計規則</h2><ul>{rule_items}</ul>"
+side = '<ul><li><a href="#home">全部版型</a></li></ul>' + "".join(f"<h2>{E(n)}</h2>" + "".join("<ul>" + "".join(item(i, i) for i in c) + "</ul>" for c in cs) for n, cs in MENU) + f"<h2>設計規則</h2><ul>{rule_items}</ul>"
 
-def fig(code, v):
+def fig(m, v):
     """一個版型：圖、編號、什麼時候用。製作時注意的事，放大才看得到"""
-    draft = '<span class="n">提案</span>' if v.get("draft") else ""
-    return f'''<figure class="v" id="{code}"><div class="pic">{slide(code)}<button type="button" data-zoom aria-label="放大 {code} {E(v["name"])}"></button></div>
+    code = f'{m["name"]} {v["code"]}'; draft = '<span class="n">提案</span>' if v.get("draft") else ""
+    return f'''<figure class="v" id="{key(code)}"><div class="pic">{slide(code)}<button type="button" data-zoom aria-label="放大 {code} {E(v["name"])}"></button></div>
 <figcaption><p class="v-t"><b>{code}</b>{E(v["name"])}{draft}</p><p>{E(v["when"])}</p><p hidden>{E(v["tip"])}</p></figcaption></figure>'''
 
+NAMES = "|".join(M)
+def link(t):
+    """說明裡提到的「重點」和「重點 3A」變成連結"""
+    t = re.sub(rf"(?<!「)({NAMES}) (\d?[A-Z])( 進度| 回顧)?", lambda x: f'<a href="#{key(x[0])}">{x[0]}</a>', E(t))
+    return re.sub(rf"「({NAMES})」", r'「<a href="#\1">\1</a>」', t)
+
 def module(m):
-    """一個模組的全部版型放在同一頁。超過 4 個才分小標題"""
-    i, cs = m["id"], m["clusters"]; many = len(VS(m)) > 4
-    link = lambda t: re.sub(r"M\d\d(\.[A-Z]\d)?", lambda x: f'<a href="#{x[0]}">{x[0]}</a>', E(t))
-    figs = lambda vs: "\n".join(fig(f'{i}.{v["id"]}', v) for v in vs)
-    body = "".join(f'<h3>{E(c["name"])}</h3><div class="grid three">{figs(c["variants"])}</div>' for c in cs) if many else f'<div class="grid">{figs(VS(m))}</div>'
-    return f'''<section class="view mod" id="{i}"><h2>{E(m["name"])}<small>{i}</small></h2>
+    """一個類型的全部版型放在同一頁。要數的類型照「有幾個」分段，其他類型超過 4 個才分小標題"""
+    i, cs, count = m["name"], m["sets"], m.get("count")
+    figs = lambda vs: "\n".join(fig(m, v) for v in vs)
+    sub = lambda c: f'<h3 id="{i}{num(c)}">{E(c["name"])}</h3>' if count else f'<h3>{E(c["name"])}</h3>'
+    body = "".join(f'{sub(c)}<div class="grid {"four" if count or max(len(x["items"]) for x in cs) > 3 else "three"}">{figs(c["items"])}</div>' for c in cs) if count or len(VS(m)) > 4 else f'<div class="grid">{figs(VS(m))}</div>'
+    if m.get("states"): body += f'<h3 id="{i}進度">講到第幾個、講完回顧</h3><p class="sub">同一款版型換個樣子，每一款都可以這樣用。編號後面加「進度」或「回顧」。</p><div class="grid four">{figs(m["states"])}</div>'
+    jump = f'<nav class="jump" aria-label="跳到數量"><span>有幾{re.sub(r"[0-9 ]|以上", "", cs[0]["name"])}？</span>' + "".join(f'<a href="#{i}{num(c)}">{E(c["name"])}</a>' for c in cs) + (f'<a href="#{i}進度">進度、回顧</a>' if m.get("states") else "") + "</nav>" if count else ""
+    return f'''<section class="view mod" id="{i}"><h2>{E(i)}</h2>
 <dl class="fit"><div><dt>適合</dt><dd>{link(m["when"])}</dd></div><div><dt>不適合</dt><dd>{link(m["avoid"])}</dd></div></dl>
-{body}</section>'''
+{jump}{body}</section>'''
 
-FACE = {g["thumb"][:3]: g["thumb"] for g in D["groups"]}   # 縮圖：大類有指定就用那一張，沒有就用第一個版型
-tile = lambda i: f'<a class="tile" href="#{i}"><span class="pic">{slide(FACE.get(i) or i + "." + VS(M[i])[0]["id"])}</span><span class="tile-n">{E(M[i]["name"])}<small>{i}</small></span></a>'
+span = lambda m: f'{num(m["sets"][0])} 到 {num(m["sets"][-1])} {re.sub(r"[0-9 ]|以上", "", m["sets"][0]["name"])}' if m.get("count") else ""
+tile = lambda i: f'<a class="tile" href="#{i}"><span class="pic">{slide(f"""{i} {M[i]["thumb"]}""")}</span><span class="tile-n">{i}<small>{span(M[i])}</small></span></a>'
 home = "".join(f'<section class="set n{sum(map(len, cs))}"><h2>{E(n)}</h2><div class="tiles">{"".join(tile(i) for c in cs for i in c)}</div></section>' for n, cs in MENU)
-mods = "\n".join(module(m) for m in D["modules"])
+mods = "\n".join(module(m) for m in M.values())
 
-# 搜尋用的資料：編號、名稱、使用時機、其他說明
+# 搜尋用的資料：編號、名稱、使用時機、其他說明、也算編號的寫法（沒空格的、舊的）。最前面放類型和「5 步」這種，讓人先到那一頁
 say = {}
 for t, c in D["intents"]: say.setdefault(c, []).append(t)
-find = [[f'{m["id"]}.{v["id"]}', v["name"], v["when"], " ".join([m["name"], m["en"], c["name"], *BIG[m["id"]], v["tip"], *say.get(f'{m["id"]}.{v["id"]}', [])])] for m in D["modules"] for c in m["clusters"] for v in c["variants"]]
-data = json.dumps(find, ensure_ascii=False).replace("</", "<\\/")
+if set(say) - set(ALL): raise SystemExit(f"intents 裡有找不到的編號：{set(say) - set(ALL)}")
+find = [[i, "全部版型", m["what"], "", ""] for i, m in M.items()]
+find += [[f"{i} {num(c)}", c["name"], "、".join(v["name"] for v in c["items"]), "", key(f'{i}{num(c)} {c["name"]}') + " " + key(c["name"])] for i, m in M.items() if m.get("count") for c in m["sets"]]
+find += [[f'{i} {v["code"]}', v["name"], v["when"], " ".join([c["name"], BIG[i], v["tip"], *say.get(f'{i} {v["code"]}', [])]), f'{i}{key(v["code"])} {key(c["name"])} {v.get("old", "")}'] for i, m in M.items() for c in m["sets"] + [{"name": "", "items": m.get("states", [])}] for v in c["items"]]
+old = {v["old"]: key(f'{i} {v["code"]}') for i, m in M.items() for v in VS(m) + m.get("states", []) if "old" in v}   # 以前的網址 #M02.L2 也要到得了
+for a in sorted({k[:3] for k in old}): old[a] = collections.Counter(re.match(NAMES, x)[0] for k, x in old.items() if k[:4] == a + ".").most_common(1)[0][0]
+data = json.dumps({"find": find, "old": old}, ensure_ascii=False).replace("</", "<\\/")
 
 swap = '<div class="swap" role="group" aria-label="切換配色">' + "".join(f'<button type="button" data-c="{t["id"]}" aria-pressed="false"><i style="background:{t["main"]}"></i>{E(t["for"])}</button>' for t in TH) + "</div>"
 fold = lambda t, body: f'<details class="fold"><summary>{t}</summary>{body}</details>'
 demo = lambda t, c: slide(c).replace("這裡放課程名稱", t["title"]).replace("副標題或上課時間", t["sub"]).replace("課程名稱｜", t["title"] + "｜")
-trio = "".join(f'<div class="trio-c" data-theme="{t["id"]}"><h3><i></i>{E(t["for"])}<small>{t["name"]}</small></h3><p>{E(t["topics"])}</p>' + "".join(f'<figure><div class="pic">{demo(t, c)}</div></figure>' for c in ("M11.T1", "M02.L2")) + "</div>" for t in TH)
+trio = "".join(f'<div class="trio-c" data-theme="{t["id"]}"><h3><i></i>{E(t["for"])}<small>{t["name"]}</small></h3><p>{E(t["topics"])}</p>' + "".join(f'<figure><div class="pic">{demo(t, c)}</div></figure>' for c in ("轉場 A", "重點 3B 進度")) + "</div>" for t in TH)
 chip = lambda t, s: f'<span class="chip" style="{s}">{t}</span>'
-L2 = slide("M02.L2")
-FIVE = re.sub(r'<div class="rows">.*?</div>\n</div>', '<div class="rows five">' + "".join(f'<div class="row"><p class="num">{i}</p><p class="lab">{t}</p></div>' for i, t in enumerate(["先定目標", "寄出會議通知和資料", "開會", "整理會議紀錄", "追蹤待辦"], 1)) + "</div>", slide("M02.L1"), flags=re.S).replace("一場好的會議，有", "開一場會，要做").replace("3 個條件", "5 件事")
+L2 = slide("重點 3B 進度")
+FIVE = re.sub(r'<div class="rows">.*?</div>\n</div>', '<div class="rows five">' + "".join(f'<div class="row"><p class="num">{i}</p><p class="lab">{t}</p></div>' for i, t in enumerate(["先定目標", "寄出會議通知和資料", "開會", "整理會議紀錄", "追蹤待辦"], 1)) + "</div>", slide("重點 3B"), flags=re.S).replace("一場好的會議，有", "開一場會，要做").replace("3 個條件", "5 件事")
 LINE = FIVE.replace('<p class="foot">', '<i class="guide" style="left:%spx"></i><p class="foot">')
 SW = [("var(--main)", "主色 main", "綠、紫、藍其中一種。外框、標題重點字、現在講的這一項"), ("var(--tint)", "淺色 tint", "整份材料的底色：原文、指令、表格、範例"), ("var(--main-soft)", "中間色 main-soft", "表格標題列、課程大綱的連接線、照片空位"), ("#F3C000", "黃 yellow", "這一頁最要看的地方，只當底色，配黑字"), ("#D47C00", "橘黃 time", "只有課程大綱的時間。黃色的字在白底上看不清楚，所以深一點"), ("#111111", "黑 ink", "文字、圖示、外框、箭頭，還有整組一樣重要時的編號"), ("#5F5F5F", "深灰 gray-text", "副標、補充說明、頁尾"), ("#E6E6E6", "淺灰 off", "退後的編號和框，還有大字下面的補充泡泡"), ("#767676", "中灰 off-text", "退後的文字")]
 SW = '<div class="sw">' + "".join(f'<div><i style="background:{c}"></i><b>{n}</b><br>{"跟著配色換" if "var" in c else c}<br>{E(u)}</div>' for c, n, u in SW) + "</div>"
 HEX = '<table class="lv hex"><thead><tr><th>主題</th><th>主色</th><th>中間色</th><th>淺色</th></tr></thead><tbody>' + "".join(f'<tr data-theme="{t["id"]}"><td>{E(t["for"])}</td>' + "".join(f'<td><i class="dot" style="background:{t[k]}"></i>{t[k]}</td>' for k in ("main", "soft", "tint")) + "</tr>" for t in TH) + "</tbody></table>"
 TY = [(132, "大字", "封面、提問、換你練習"), (104, "章節", "章節頁、過場句"), (88, "標題", "每頁最上面的結論，一行最多 18 個字"), (64, "主角", "內容裡最大的字，例如圖解中間的色塊、要輸入的指令"), (48, "內文", "清單、卡片、表格"), (40, "說明", "卡片裡的第二行"), (36, "標籤", "時間、代號"), (32, "小字", "只有課程大綱的兩行說明"), (24, "頁尾", "左下角課程名稱")]
-OLD = slide("M02.L1")
+OLD = slide("重點 3B")
 # 標題的三種位置：各放一頁真的版型，左邊標出標題和內容的範圍
 TWO = re.sub(r'<div class="row"><p class="num">3</p>.*?</div>', "", OLD, flags=re.S).replace("3 個條件", "2 個條件").replace("page mid", "page low")
 MARK = lambda h, a, b, c, d: h.replace('<p class="foot">', f'<i class="zone-a" style="top:{a - 24}px;height:{b - a}px"></i><i class="zone-b" style="top:{c - 24}px;height:{d - c}px"></i><p class="foot">')
 SPOTS = [(MARK(FIVE.replace("page mid", "page"), 96, 208, 284, 900), "內容多", "標題的框從 96 開始", "內容高過 540"), (MARK(OLD, 152, 264, 382, 814), "內容中等", "從 152 開始", "內容 301 到 540"), (MARK(TWO, 208, 320, 474, 750), "內容少", "從 208 開始", "內容 300 以下")]
 SPOTS = '<div class="trio3">' + "".join(f'<figure><div class="pic">{h}</div><figcaption><b>{n}</b>：{a}<br><small>{b}</small></figcaption></figure>' for h, n, a, b in SPOTS) + "</div>"
-FAR = slide("M03.C2")
-HOW = '<section class="set how"><h2>編號怎麼看</h2><p class="how-c">M02.L1</p><dl><dt>M02</dt><dd>哪一種方式，這是清單</dd><dt>L1</dt><dd>清單的第 1 種樣子</dd></dl><p>討論時直接講編號就好，例如「這一頁用 M02.L1」。</p></section>'
+FAR = slide("重點 2A")
+HOW = '<section class="set how"><h2>編號怎麼看</h2><p class="how-c">步驟 5A</p><dl><dt>步驟</dt><dd>這一頁在做什麼</dd><dt>5</dt><dd>有 5 步</dd><dt>A</dt><dd>5 步的第 1 款</dd></dl><p>「指令 A」這種沒有數字的，不用數有幾個。以前的編號也搜尋得到，例如 M02.L2。</p></section>'
 
 page = f'''<!doctype html>
 <html lang="zh-Hant" data-theme="green">
@@ -103,7 +123,7 @@ page = f'''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>朱騏簡報設計系統</title>
-<meta name="description" content="{n_var} 個簡報版型，附編號、使用時機和樣式。">
+<meta name="description" content="{n_var} 款簡報版型，附編號、使用時機和樣式。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23007A78'/%3E%3Crect x='7' y='9' width='18' height='14' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
@@ -117,7 +137,7 @@ page = f'''<!doctype html>
 <body>
 <a class="skip" href="#main">跳到內容</a>
 <header class="top"><h1><a href="#home">朱騏簡報設計系統</a></h1>
-<div class="seek"><input type="search" aria-label="搜尋版型" placeholder="搜尋編號或用途，例如 M02.L2" autocomplete="off"><div class="seek-r" hidden></div></div>
+<div class="seek"><input type="search" aria-label="搜尋版型" placeholder="搜尋編號或用途，例如 步驟 5A" autocomplete="off"><div class="seek-r" hidden></div></div>
 {swap}</header>
 <div class="shell">
 <nav class="side" aria-label="版型和設計規則">{side}</nav>
@@ -125,7 +145,7 @@ page = f'''<!doctype html>
 <a class="back" href="#home">全部版型</a>
 <div class="view" id="home">{home}{HOW}
 <section class="set phone"><h2>設計規則</h2><ul>{rule_items}</ul></section>
-<p class="home-end">一共 {n_var} 個版型。最近更新：{D["updated"]}</p></div>
+<p class="home-end">一共 {n_var} 款版型。最近更新：{D["updated"]}</p></div>
 {mods}
 <section class="view rule" id="theme"><h2>配色總覽</h2><p class="lead">版型都一樣，只有主色跟著課程主題換。最上面的按鈕可以把整個網頁換成另一種顏色。</p>
 <div class="trio3">{trio}</div>
@@ -184,7 +204,7 @@ page = f'''<!doctype html>
 <figure><div class="pic ctr">{FIVE}</div><figcaption><b>每一行各自置中</b>：開頭的位置一直在變</figcaption></figure>
 <figure><div class="pic">{LINE % 762}</div><figcaption><b>現在</b>：開頭排在同一條線，整組放在正中間</figcaption></figure>
 </div>
-<ol class="rules"><li>單獨一、兩行的字置中，例如標題、提問、圖示下面的字。</li><li>大字配小字時，兩個都靠左，從同一條線開始，整組再放到畫面正中間，例如 <a href="#M09.Q1">M09.Q1</a>。</li><li>上下排在一起的字，從同一條線開始，例如清單、表格的每一欄，和三行以上的句子。</li><li>框跟著最長的那一句縮放，左右留一樣寬，再把整組放到畫面正中間。</li><li>活動頁、封面和章節頁整頁靠左，標題和內容都從左邊開始。</li></ol></details>
+<ol class="rules"><li>單獨一、兩行的字置中，例如標題、提問、圖示下面的字。</li><li>大字配小字時，兩個都靠左，從同一條線開始，整組再放到畫面正中間，例如 <a href="#提問A">提問 A</a>。</li><li>上下排在一起的字，從同一條線開始，例如清單、表格的每一欄，和三行以上的句子。</li><li>框跟著最長的那一句縮放，左右留一樣寬，再把整組放到畫面正中間。</li><li>活動頁、封面和章節頁整頁靠左，標題和內容都從左邊開始。</li></ol></details>
 <details class="fold"><summary>這些標準從哪裡來</summary>
 <ul class="src">
 <li>16:9 的簡報，四周留白大約是畫面寬的 1/20，也就是 5%：<a href="https://blog.infodiagram.com/2022/07/design-ppt-tips-slide-margins-white-space.html">infoDiagram</a></li>
@@ -223,4 +243,4 @@ page = f'''<!doctype html>
 </html>
 '''
 (R / "index.html").write_text(page)
-print(f"index.html：{len(M)} 個模組、{n_var} 種版型、{len(TH)} 套配色，{len(page.encode()) // 1024} KB")
+print(f"index.html：{len(M)} 個類型、{n_var} 款版型、{len(TH)} 套配色，{len(page.encode()) // 1024} KB")

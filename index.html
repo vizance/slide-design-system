@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>朱騏簡報設計系統</title>
-<meta name="description" content="47 個簡報版型，附編號、使用時機和樣式。">
+<meta name="description" content="62 款簡報版型，附編號、使用時機和樣式。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23007A78'/%3E%3Crect x='7' y='9' width='18' height='14' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
@@ -51,9 +51,9 @@ main{max-width:1180px;padding:36px 48px 96px;outline:0}
 .swap button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid #DADADA;border-radius:8px;background:#fff;color:#111;font-family:inherit;font-size:15px;cursor:pointer}
 .swap button i{width:16px;height:16px;border-radius:8px}
 .swap button[aria-pressed=true]{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main);font-weight:700}
-/* 全部版型：一個模組一張縮圖 */
+/* 全部版型：一個類型一張縮圖 */
 #home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
-.set.n8,.home-end{grid-column:1/-1}.home-end{color:#5F5F5F}.set.n2{grid-column:span 2}
+.set.n7,.home-end{grid-column:1/-1}.home-end{color:#5F5F5F}.set.n2{grid-column:span 2}
 .set h2{font-size:22px;line-height:1.5;font-weight:700;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:12px}
 .n2 .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.n1 .tiles{grid-template-columns:minmax(0,1fr)}
@@ -63,13 +63,18 @@ main{max-width:1180px;padding:36px 48px 96px;outline:0}
 .how-c{margin-top:8px;font-size:30px;font-weight:700;line-height:1.5;color:var(--main)}
 .how dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:4px 0 8px}.how dt{font-weight:700}
 .how p:last-child{font-size:16px;line-height:1.6;color:#5F5F5F}
-/* 一個模組，或一條規則。直接打開網址時瀏覽器會自己捲動，留高一點才不會被頁首蓋住 */
+/* 一個類型，或一條規則。直接打開網址時瀏覽器會自己捲動，留高一點才不會被頁首蓋住 */
 .view{scroll-margin-top:400px}
 .view>h2{display:flex;align-items:baseline;gap:14px;font-size:34px;line-height:1.35;font-weight:700}.view>h2 small{font-size:18px;font-weight:400;color:#767676}
 .fit{margin:12px 0 32px}.fit div{display:grid;grid-template-columns:64px minmax(0,1fr)}.fit dt{color:#5F5F5F}
-.mod h3{margin:32px 0 12px;font-size:18px;line-height:1.5;font-weight:700}
+.mod h3{margin:40px 0 12px;font-size:22px;line-height:1.5;font-weight:700;scroll-margin-top:88px}.mod h3+.sub{margin:-8px 0 16px;color:#5F5F5F}
+/* 跳到「有幾步」那一段 */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.jump span{margin-right:8px;font-weight:700}
+.jump a{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #767676;border-radius:8px;color:#111;font-weight:700;text-decoration:none}
+.jump a:hover{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main);color:var(--main)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}
 .grid.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.four .v-t{font-size:17px}.four .v-t+p{font-size:16px}
 .pic{position:relative;border-radius:2px;box-shadow:0 0 0 1px #DADADA;overflow:hidden;background:#fff}
 .pic button{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:zoom-in}
 .v.hit{background:var(--tint);box-shadow:0 0 0 12px var(--tint)}
@@ -139,14 +144,14 @@ dialog::backdrop{background:rgba(17,17,17,.72)}
 .seek{flex-basis:100%;max-width:none}
 .swap{width:100%;margin:0}.swap button{flex:1 1 auto;justify-content:center;padding:0 6px;white-space:nowrap}
 .shell{display:block}.side{display:none}
-main{padding:24px 20px 72px}
+main{padding:24px 20px 72px}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .back{display:flex;align-items:center;min-height:44px;margin-bottom:8px;font-weight:700}.back::before{content:"←";margin-right:8px}
 .phone{display:block;grid-column:1/-1}.phone li{border-bottom:1px solid #E6E6E6}.phone a{display:flex;align-items:center;min-height:48px;color:#111;text-decoration:none}
 }
 @media(max-width:680px){
 #home{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.how{grid-column:1/-1}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
 .view>h2{font-size:28px}
-.grid,.grid.three,.cmp,.trio3,.dlg-d{grid-template-columns:minmax(0,1fr)}
+.grid,.grid.three,.grid.four,.cmp,.trio3,.dlg-d{grid-template-columns:minmax(0,1fr)}
 .sw{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lv,.lv tbody,.lv tr,.lv td{display:block}.lv thead{display:none}.lv tr{border-top:1px solid #E6E6E6;padding:14px 0}.lv td{border:0;padding:3px 0}
 .ty span{font-size:22px!important}
@@ -459,6 +464,54 @@ main{padding:24px 20px 72px}
 .sl .page.two .result{padding:40px}
 .sl .page.two .td{line-height:128px}
 .sl .page.two .td.head{line-height:112px}
+.sl .cards.four .card{width:368px;padding:52px 16px}
+.sl .cards.four .card-i{width:128px;height:128px}
+.sl .cards.four .card-d{font-size:36px}
+.sl .five-s{position:relative;width:1664px;display:flex;gap:16px}
+.sl .five-l{position:absolute;left:160px;top:56px;width:1344px;height:8px;background:var(--ink)}
+.sl .five-c{position:relative;width:320px;display:flex;flex-direction:column;align-items:center}
+.sl .five-n{width:120px;height:120px;border-radius:60px;background:var(--ink);color:var(--paper);font-size:48px;font-weight:700;line-height:120px;text-align:center}
+.sl .five-t{margin-top:36px;font-size:40px;font-weight:700;line-height:60px;text-align:center;white-space:nowrap}
+.sl .five-d{margin-top:12px;font-size:36px;font-weight:500;line-height:54px;text-align:center;color:var(--gray-text);white-space:nowrap}
+.sl .five-s.st .five-l{background:var(--off)}
+.sl .five-c.now .five-n{background:var(--main)}
+.sl .five-c.now .five-t{color:var(--main)}
+.sl .five-c.off .five-n{background:var(--off);color:var(--off-text)}
+.sl .five-c.off .five-t,.sl .five-c.off .five-d{color:var(--off-text)}
+.sl .five-k{width:120px;height:120px;border-radius:60px;background:var(--main);display:flex;align-items:center;justify-content:center}
+.sl .five-s.ok .five-l{background:var(--main)}
+.sl .down-s{display:flex;flex-direction:column}
+.sl .down-r{display:flex;align-items:center;gap:36px}
+.sl .down-n{width:104px;height:104px;border-radius:52px;background:var(--ink);color:var(--paper);font-size:48px;font-weight:700;line-height:104px;text-align:center}
+.sl .down-t{font-size:48px;font-weight:700;line-height:104px;white-space:nowrap}
+.sl .down-d{font-size:40px;font-weight:500;line-height:104px;color:var(--gray-text);white-space:nowrap}
+.sl .down-l{margin-left:48px;width:8px;height:28px;background:var(--ink)}
+.sl .six-s{display:flex;flex-direction:column;gap:40px}
+.sl .six-r{display:flex;align-items:stretch;gap:15px}
+.sl .six-k{width:512px;height:284px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:36px 40px;display:flex;flex-direction:column;gap:20px}
+.sl .six-n{width:72px;height:72px;border-radius:36px;background:var(--ink);color:var(--paper);font-size:40px;font-weight:700;line-height:72px;text-align:center}
+.sl .six-p{font-size:48px;font-weight:700;line-height:64px}
+.sl .quad{width:1664px;display:flex;flex-wrap:wrap;gap:36px 48px}
+.sl .quad-c{width:808px;height:284px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:0 48px;display:flex;align-items:center;gap:44px}
+.sl .quad-i{flex-shrink:0}
+.sl .quad-t{font-size:48px;font-weight:700;line-height:68px}
+.sl .quad-d{margin-top:12px;font-size:40px;font-weight:500;line-height:58px;color:var(--gray-text);white-space:nowrap}
+.sl .say1{font-size:88px;font-weight:700;line-height:136px}
+.sl .side.eq{border-color:var(--ink)}
+.sl .side-h.eq{background:var(--main-soft)}
+.sl .side-h.eq .side-t{color:var(--ink)}
+.sl .nest{position:relative;width:1664px;height:640px}
+.sl .nest-b{position:absolute;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink)}
+.sl .nest-b.core-b{background:var(--main);box-shadow:none}
+.sl .nest-t{position:absolute;left:0;width:1664px;font-size:40px;font-weight:500;line-height:60px;text-align:center;color:var(--gray-text)}
+.sl .nest-t b{color:var(--ink);font-size:48px}
+.sl .nest-t.in{font-size:64px;font-weight:700;line-height:100px;color:var(--paper)}
+.sl .fills.k8 .fill-k{width:544px}
+.sl .fills.k8 .fill-b,.sl .fills.k8 .fill-v,.sl .fills.k8 .fill-l{width:1088px}
+.sl .rows.sm .lab{font-size:40px;padding:0 56px}
+.sl .duo-c.one{width:1664px;height:auto;padding:32px 56px}
+.sl .duo-c.one .duo-h,.sl .duo-c.one .duo-p{margin:0;line-height:56px}
+.sl .six.bare .six-c{height:200px;padding-top:64px}
 [data-theme=green]{--main:#007A78;--main-soft:#B2DAD9;--tint:#E4F1F0}[data-theme=purple]{--main:#6C40C8;--main-soft:#D6C9F0;--tint:#F0ECFA}[data-theme=blue]{--main:#1656B8;--main-soft:#BCD3F6;--tint:#E6EFFC}
 </style>
 <script>(()=>{const k=["green", "purple", "blue"],q=new URLSearchParams(location.search).get('c');let c=q;if(!k.includes(c))try{c=localStorage.getItem('c')}catch(e){}document.documentElement.dataset.theme=k.includes(c)?c:k[0]})()</script>
@@ -466,13 +519,13 @@ main{padding:24px 20px 72px}
 <body>
 <a class="skip" href="#main">跳到內容</a>
 <header class="top"><h1><a href="#home">朱騏簡報設計系統</a></h1>
-<div class="seek"><input type="search" aria-label="搜尋版型" placeholder="搜尋編號或用途，例如 M02.L2" autocomplete="off"><div class="seek-r" hidden></div></div>
+<div class="seek"><input type="search" aria-label="搜尋版型" placeholder="搜尋編號或用途，例如 步驟 5A" autocomplete="off"><div class="seek-r" hidden></div></div>
 <div class="swap" role="group" aria-label="切換配色"><button type="button" data-c="green" aria-pressed="false"><i style="background:#007A78"></i>復盤與規劃</button><button type="button" data-c="purple" aria-pressed="false"><i style="background:#6C40C8"></i>AI</button><button type="button" data-c="blue" aria-pressed="false"><i style="background:#1656B8"></i>筆記與學習</button></div></header>
 <div class="shell">
-<nav class="side" aria-label="版型和設計規則"><ul><li><a href="#home">全部版型</a></li></ul><h2>講述法</h2><ul><li><a href="#M01">步驟<small>M01</small></a></li><li><a href="#M02">清單<small>M02</small></a></li><li><a href="#M03">重點卡<small>M03</small></a></li></ul><ul><li><a href="#M04">對照<small>M04</small></a></li><li><a href="#M05">圖解<small>M05</small></a></li></ul><ul><li><a href="#M06">材料<small>M06</small></a></li><li><a href="#M07">人物<small>M07</small></a></li><li><a href="#M08">指令<small>M08</small></a></li></ul><h2>互動法</h2><ul><li><a href="#M09">提問<small>M09</small></a></li><li><a href="#M10">活動<small>M10</small></a></li></ul><h2>開場、換段、收尾</h2><ul><li><a href="#M11">轉場<small>M11</small></a></li></ul><h2>設計規則</h2><ul><li><a href="#theme">配色總覽</a></li><li><a href="#standard">重點層級</a></li><li><a href="#align">版面位置</a></li><li><a href="#spec">字級級距</a></li></ul></nav>
+<nav class="side" aria-label="版型和設計規則"><ul><li><a href="#home">全部版型</a></li></ul><h2>講述法</h2><ul><li><a href="#步驟">步驟</a></li><li><a href="#重點">重點</a></li><li><a href="#對照">對照</a></li><li><a href="#關係">關係</a></li></ul><ul><li><a href="#材料">材料</a></li><li><a href="#人物">人物</a></li><li><a href="#指令">指令</a></li></ul><h2>互動法</h2><ul><li><a href="#提問">提問</a></li><li><a href="#活動">活動</a></li></ul><h2>開場、換段、收尾</h2><ul><li><a href="#轉場">轉場</a></li></ul><h2>設計規則</h2><ul><li><a href="#theme">配色總覽</a></li><li><a href="#standard">重點層級</a></li><li><a href="#align">版面位置</a></li><li><a href="#spec">字級級距</a></li></ul></nav>
 <main id="main" tabindex="-1">
 <a class="back" href="#home">全部版型</a>
-<div class="view" id="home"><section class="set n8"><h2>講述法</h2><div class="tiles"><a class="tile" href="#M01"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="view" id="home"><section class="set n7"><h2>講述法</h2><div class="tiles"><a class="tile" href="#步驟"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page mid">
 <div class="h">開會前，先做好<b class="k">這 3 個步驟</b></div>
 <div class="body">
@@ -486,7 +539,7 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div></span><span class="tile-n">步驟<small>M01</small></span></a><a class="tile" href="#M02"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div></span><span class="tile-n">步驟<small>1 到 6 步</small></span></a><a class="tile" href="#重點"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page mid">
 <div class="h">一場好的會議，有 <b class="k">3 個條件</b></div>
 <div class="body">
@@ -498,19 +551,7 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div></span><span class="tile-n">清單<small>M02</small></span></a><a class="tile" href="#M03"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
-<div class="page mid">
-<div class="h">寄出紀錄之前，<b class="k">再確認 3 件事</b></div>
-<div class="body">
-<div class="cards free">
-<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4" /> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg><div class="card-t">決定了什麼</div></div>
-<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <polyline points="16 11 18 13 22 9" /></svg><div class="card-t">誰負責</div></div>
-<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg><div class="card-t">什麼時候<br>要完成</div></div>
-</div>
-</div>
-<p class="foot">課程名稱｜© 知騏然有限公司</p>
-</div>
-</div></div></span><span class="tile-n">重點卡<small>M03</small></span></a><a class="tile" href="#M04"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div></span><span class="tile-n">重點<small>1 到 6 個</small></span></a><a class="tile" href="#對照"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page mid">
 <div class="h">寫待辦事項，要寫到<b class="k">看得出誰要做什麼</b></div>
 <div class="body">
@@ -521,7 +562,7 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div></span><span class="tile-n">對照<small>M04</small></span></a><a class="tile" href="#M05"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div></span><span class="tile-n">對照<small>2 到 3 邊</small></span></a><a class="tile" href="#關係"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page mid">
 <div class="h">把逐字稿交給 AI，<b class="k">整理成紀錄</b></div>
 <div class="body">
@@ -535,7 +576,7 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div></span><span class="tile-n">圖解<small>M05</small></span></a><a class="tile" href="#M06"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div></span><span class="tile-n">關係<small></small></span></a><a class="tile" href="#材料"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">先看一下這份<b class="k">會議紀錄</b></div>
 <div class="body">
@@ -552,7 +593,7 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div></span><span class="tile-n">材料<small>M06</small></span></a><a class="tile" href="#M07"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div></span><span class="tile-n">材料<small></small></span></a><a class="tile" href="#人物"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="body full">
 <div class="quote">
@@ -562,7 +603,7 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div></span><span class="tile-n">人物<small>M07</small></span></a><a class="tile" href="#M08"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div></span><span class="tile-n">人物<small></small></span></a><a class="tile" href="#指令"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">先用一句<b class="k">最簡單的指令</b>試試看</div>
 <div class="body">
@@ -572,7 +613,7 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div></span><span class="tile-n">指令<small>M08</small></span></a></div></section><section class="set n2"><h2>互動法</h2><div class="tiles"><a class="tile" href="#M09"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div></span><span class="tile-n">指令<small></small></span></a></div></section><section class="set n2"><h2>互動法</h2><div class="tiles"><a class="tile" href="#提問"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="body full">
 <div class="ask">
@@ -585,7 +626,7 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div></span><span class="tile-n">提問<small>M09</small></span></a><a class="tile" href="#M10"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div></span><span class="tile-n">提問<small></small></span></a><a class="tile" href="#活動"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="act">
 <div class="pill"><p class="pill-a">個人練習</p><p class="pill-b">4 mins</p></div>
@@ -600,7 +641,7 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div></span><span class="tile-n">活動<small>M10</small></span></a></div></section><section class="set n1"><h2>開場、換段、收尾</h2><div class="tiles"><a class="tile" href="#M11"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div></span><span class="tile-n">活動<small></small></span></a></div></section><section class="set n1"><h2>開場、換段、收尾</h2><div class="tiles"><a class="tile" href="#轉場"><span class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">課程大綱</div>
 <x-shape class="track" kind="rounded"></x-shape>
@@ -613,60 +654,12 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div></span><span class="tile-n">轉場<small>M11</small></span></a></div></section><section class="set how"><h2>編號怎麼看</h2><p class="how-c">M02.L1</p><dl><dt>M02</dt><dd>哪一種方式，這是清單</dd><dt>L1</dt><dd>清單的第 1 種樣子</dd></dl><p>討論時直接講編號就好，例如「這一頁用 M02.L1」。</p></section>
+</div></div></span><span class="tile-n">轉場<small></small></span></a></div></section><section class="set how"><h2>編號怎麼看</h2><p class="how-c">步驟 5A</p><dl><dt>步驟</dt><dd>這一頁在做什麼</dd><dt>5</dt><dd>有 5 步</dd><dt>A</dt><dd>5 步的第 1 款</dd></dl><p>「指令 A」這種沒有數字的，不用數有幾個。以前的編號也搜尋得到，例如 M02.L2。</p></section>
 <section class="set phone"><h2>設計規則</h2><ul><li><a href="#theme">配色總覽</a></li><li><a href="#standard">重點層級</a></li><li><a href="#align">版面位置</a></li><li><a href="#spec">字級級距</a></li></ul></section>
-<p class="home-end">一共 47 個版型。最近更新：2027-01-01 16:05</p></div>
-<section class="view mod" id="M01"><h2>步驟<small>M01</small></h2>
-<dl class="fit"><div><dt>適合</dt><dd>學員要照順序做，才會做對。</dd></div><div><dt>不適合</dt><dd>幾件事沒有先後順序，改用 <a href="#M03">M03</a> 重點卡。</dd></div></dl>
-<div class="grid"><figure class="v" id="M01.S1"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
-<div class="page mid">
-<div class="h">開會前，先做好<b class="k">這 3 個步驟</b></div>
-<div class="body">
-<div class="cards">
-<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg><div class="card-t">先定目標</div><p class="card-d">這場會議結束時<br>要決定什麼</p></div>
-<x-shape class="go" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
-<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12h-8" /> <path d="M21 6H8" /> <path d="M21 18h-8" /> <path d="M3 6v4c0 1.1.9 2 2 2h3" /> <path d="M3 10v6c0 1.1.9 2 2 2h3" /></svg><div class="card-t">列出議程</div><p class="card-d">先談最需要<br>大家一起決定的事</p></div>
-<x-shape class="go" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
-<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3a2 2 0 0 1-2-2V2" /> <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z" /> <path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8" /></svg><div class="card-t">寄出資料</div><p class="card-d">讓大家<br>先看過再來</p></div>
-</div>
-</div>
-<p class="foot">課程名稱｜© 知騏然有限公司</p>
-</div>
-</div></div><button type="button" data-zoom aria-label="放大 M01.S1 步驟卡"></button></div>
-<figcaption><p class="v-t"><b>M01.S1</b>步驟卡</p><p>第一次介紹整個流程，讓學員知道總共有幾步。</p><p hidden>放 2 到 3 步，卡片中間用三角箭頭。超過 3 步就拆成兩頁。</p></figcaption></figure>
-<figure class="v" id="M01.S4"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
-<div class="page">
-<div class="h">我們先來看<b class="k">會議前</b>要做什麼</div>
-<div class="body">
-<div class="flow">
-<div class="flow-r now"><p class="flow-t">會議前</p><p class="flow-d">寫好目標和議程，先寄給大家</p></div>
-<x-shape class="flow-a off" kind="rect" style="clip-path:polygon(0% 0%,100% 0%,50% 100%)"></x-shape>
-<div class="flow-r off"><p class="flow-t">會議中</p><p class="flow-d">記下決定、負責人和期限</p></div>
-<x-shape class="flow-a off" kind="rect" style="clip-path:polygon(0% 0%,100% 0%,50% 100%)"></x-shape>
-<div class="flow-r off"><p class="flow-t">會議後</p><p class="flow-d">當天寄出紀錄，追蹤待辦事項</p></div>
-</div>
-</div>
-<p class="foot">課程名稱｜© 知騏然有限公司</p>
-</div>
-</div></div><button type="button" data-zoom aria-label="放大 M01.S4 直式流程"></button></div>
-<figcaption><p class="v-t"><b>M01.S4</b>直式流程</p><p>每一步都有名稱和一句說明，橫的放不下。</p><p hidden>由上往下排，最多 3 步。每句說明都要一行寫完。</p></figcaption></figure>
-<figure class="v" id="M01.S2"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
-<div class="page mid">
-<div class="h">第二步，<b class="k">列出議程</b></div>
-<div class="body">
-<div class="cards">
-<div class="card off"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg><div class="card-t">先定目標</div><p class="card-d">這場會議結束時<br>要決定什麼</p></div>
-<x-shape class="go off" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
-<div class="card now"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12h-8" /> <path d="M21 6H8" /> <path d="M21 18h-8" /> <path d="M3 6v4c0 1.1.9 2 2 2h3" /> <path d="M3 10v6c0 1.1.9 2 2 2h3" /></svg><div class="card-t">列出議程</div><p class="card-d">先談最需要<br>大家一起決定的事</p></div>
-<x-shape class="go off" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
-<div class="card off"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3a2 2 0 0 1-2-2V2" /> <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z" /> <path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8" /></svg><div class="card-t">寄出資料</div><p class="card-d">讓大家<br>先看過再來</p></div>
-</div>
-</div>
-<p class="foot">課程名稱｜© 知騏然有限公司</p>
-</div>
-</div></div><button type="button" data-zoom aria-label="放大 M01.S2 步驟進度"></button></div>
-<figcaption><p class="v-t"><b>M01.S2</b>步驟進度</p><p>開始細講其中一步。</p><p hidden>複製上一張，正在講的卡片加主色框，其他卡片退成灰色。</p></figcaption></figure>
-<figure class="v" id="M01.S3"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<p class="home-end">一共 62 款版型。最近更新：2027-01-01 18:33</p></div>
+<section class="view mod" id="步驟"><h2>步驟</h2>
+<dl class="fit"><div><dt>適合</dt><dd>學員要照順序做，才會做對。</dd></div><div><dt>不適合</dt><dd>幾件事沒有先後順序，改用「<a href="#重點">重點</a>」。</dd></div></dl>
+<nav class="jump" aria-label="跳到數量"><span>有幾步？</span><a href="#步驟1">1 步</a><a href="#步驟2">2 步</a><a href="#步驟3">3 步</a><a href="#步驟4">4 步</a><a href="#步驟5">5 步</a><a href="#步驟6">6 步</a><a href="#步驟進度">進度、回顧</a></nav><h3 id="步驟1">1 步</h3><div class="grid four"><figure class="v" id="步驟1A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">第二步，用一張表<b class="k">列出議程</b></div>
 <div class="body">
@@ -689,11 +682,283 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M01.S3 步驟實例"></button></div>
-<figcaption><p class="v-t"><b>M01.S3</b>步驟實例</p><p>一頁講完一步，還要看到實際例子。</p><p hidden>左邊是走到第幾步，中間寫重點，右邊放真實例子。</p></figcaption></figure></div></section>
-<section class="view mod" id="M02"><h2>清單<small>M02</small></h2>
-<dl class="fit"><div><dt>適合</dt><dd>有 3 到 5 個短句，要讓學員看到總共有幾項。</dd></div><div><dt>不適合</dt><dd>每一項都配得到圖，改用 <a href="#M03">M03</a> 重點卡，避免整份都是編號清單。</dd></div></dl>
-<h3>整組總覽</h3><div class="grid three"><figure class="v" id="M02.L1"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 步驟 1A 步驟實例"></button></div>
+<figcaption><p class="v-t"><b>步驟 1A</b>步驟實例</p><p>一頁講完一步，還要看到實際例子。</p><p hidden>左邊是走到第幾步，中間寫重點，右邊放真實例子。</p></figcaption></figure></div><h3 id="步驟2">2 步</h3><div class="grid four"><figure class="v" id="步驟2A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page mid">
+<div class="h">會議結束後，還要做 <b class="k">2 件事</b></div>
+<div class="body">
+<div class="cards">
+<div class="card wide"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg><div class="card-t">寄出會議紀錄</div><p class="card-d">當天就寄給每一個人</p></div>
+<x-shape class="go" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
+<div class="card wide"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg><div class="card-t">追蹤待辦事項</div><p class="card-d">一週後再問一次進度</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 步驟 2A 步驟卡"></button></div>
+<figcaption><p class="v-t"><b>步驟 2A</b>步驟卡</p><p>整件事只有 2 步，每一步畫得出圖示。</p><p hidden>卡片比 3 步的寬，中間用三角箭頭。</p></figcaption></figure></div><h3 id="步驟3">3 步</h3><div class="grid four"><figure class="v" id="步驟3A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page mid">
+<div class="h">開會前，先做好<b class="k">這 3 個步驟</b></div>
+<div class="body">
+<div class="cards">
+<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg><div class="card-t">先定目標</div><p class="card-d">這場會議結束時<br>要決定什麼</p></div>
+<x-shape class="go" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
+<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12h-8" /> <path d="M21 6H8" /> <path d="M21 18h-8" /> <path d="M3 6v4c0 1.1.9 2 2 2h3" /> <path d="M3 10v6c0 1.1.9 2 2 2h3" /></svg><div class="card-t">列出議程</div><p class="card-d">先談最需要<br>大家一起決定的事</p></div>
+<x-shape class="go" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
+<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3a2 2 0 0 1-2-2V2" /> <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z" /> <path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8" /></svg><div class="card-t">寄出資料</div><p class="card-d">讓大家<br>先看過再來</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 步驟 3A 步驟卡"></button></div>
+<figcaption><p class="v-t"><b>步驟 3A</b>步驟卡</p><p>第一次介紹整個流程，每一步畫得出圖示。</p><p hidden>卡片中間用三角箭頭，標題最多兩行。</p></figcaption></figure>
+<figure class="v" id="步驟3B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="h">我們先來看<b class="k">會議前</b>要做什麼</div>
+<div class="body">
+<div class="flow">
+<div class="flow-r now"><p class="flow-t">會議前</p><p class="flow-d">寫好目標和議程，先寄給大家</p></div>
+<x-shape class="flow-a off" kind="rect" style="clip-path:polygon(0% 0%,100% 0%,50% 100%)"></x-shape>
+<div class="flow-r off"><p class="flow-t">會議中</p><p class="flow-d">記下決定、負責人和期限</p></div>
+<x-shape class="flow-a off" kind="rect" style="clip-path:polygon(0% 0%,100% 0%,50% 100%)"></x-shape>
+<div class="flow-r off"><p class="flow-t">會議後</p><p class="flow-d">當天寄出紀錄，追蹤待辦事項</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 步驟 3B 直式流程"></button></div>
+<figcaption><p class="v-t"><b>步驟 3B</b>直式流程</p><p>每一步都有名稱和一句說明，橫的放不下。</p><p hidden>由上往下排，最多 3 步。每句說明都要一行寫完。</p></figcaption></figure></div><h3 id="步驟4">4 步</h3><div class="grid four"><figure class="v" id="步驟4A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page mid">
+<div class="h">一場好的會議，分成 <b class="k">4 步</b></div>
+<div class="body">
+<div class="cards four">
+<div class="card"><svg class="card-i" width="128" height="128" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg><div class="card-t">先定目標</div><p class="card-d">要決定什麼事</p></div>
+<x-shape class="go" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
+<div class="card"><svg class="card-i" width="128" height="128" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" /></svg><div class="card-t">排好議程</div><p class="card-d">最重要的先談</p></div>
+<x-shape class="go" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
+<div class="card"><svg class="card-i" width="128" height="128" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg><div class="card-t">照時間談</div><p class="card-d">一件 15 分鐘</p></div>
+<x-shape class="go" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
+<div class="card"><svg class="card-i" width="128" height="128" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></svg><div class="card-t">追蹤待辦</div><p class="card-d">一週後再看一次</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 步驟 4A 四步橫排"></button></div>
+<figcaption><p class="v-t"><b>步驟 4A</b>四步橫排</p><p>4 步的流程，每一步畫得出圖示。</p><p hidden>卡片比較窄，做什麼一行最多 7 個字，補充一行最多 8 個字。</p></figcaption></figure>
+<figure class="v" id="步驟4B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page mid">
+<div class="h">會議紀錄，照 <b class="k">4 步</b> 寫完</div>
+<div class="body">
+<div class="down-s">
+<div class="down-r"><p class="down-n">1</p><p class="down-t" style="width:204px">寫決定</p><p class="down-d">例如：新網站三月上線</p></div>
+<div class="down-l"></div>
+<div class="down-r"><p class="down-n">2</p><p class="down-t" style="width:204px">寫原因</p><p class="down-d">例如：要趕上四月的展覽</p></div>
+<div class="down-l"></div>
+<div class="down-r"><p class="down-n">3</p><p class="down-t" style="width:204px">寫負責人</p><p class="down-d">例如：小陳負責確認內容</p></div>
+<div class="down-l"></div>
+<div class="down-r"><p class="down-n">4</p><p class="down-t" style="width:204px">寫期限</p><p class="down-d">例如：二月二十日之前完成</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 步驟 4B 直排配例子"></button></div>
+<figcaption><p class="v-t"><b>步驟 4B</b>直排配例子</p><p>4 步的流程，每一步都要配一個例子。</p><p hidden>左邊寫做什麼，右邊寫例子。例子從同一條線開始，一行寫完。</p></figcaption></figure></div><h3 id="步驟5">5 步</h3><div class="grid four"><figure class="v" id="步驟5A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page low">
+<div class="h">開一場會，要走完<b class="k">這 5 步</b></div>
+<div class="body">
+<div class="five-s">
+<div class="five-l"></div>
+<div class="five-c"><p class="five-n">1</p><div class="five-t">定目標</div><p class="five-d">要決定什麼</p></div>
+<div class="five-c"><p class="five-n">2</p><div class="five-t">找對的人</div><p class="five-d">能做決定的人</p></div>
+<div class="five-c"><p class="five-n">3</p><div class="five-t">寄出資料</div><p class="five-d">兩天前寄出</p></div>
+<div class="five-c"><p class="five-n">4</p><div class="five-t">開會討論</div><p class="five-d">照議程走</p></div>
+<div class="five-c"><p class="five-n">5</p><div class="five-t">追蹤待辦</div><p class="five-d">一週後看一次</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 步驟 5A 五步橫排"></button></div>
+<figcaption><p class="v-t"><b>步驟 5A</b>五步橫排</p><p>5 步的流程，先讓人看到全部。</p><p hidden>名稱和補充一行最多 8 個字。每一段開頭都可以放一次，當成進度。</p></figcaption></figure>
+<figure class="v" id="步驟5B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="h">開一場會，<b class="k">5 步</b> 各要做什麼？</div>
+<div class="body">
+<div class="down-s">
+<div class="down-r"><p class="down-n">1</p><p class="down-t" style="width:204px">定目標</p><p class="down-d">寫下這場會議要決定什麼</p></div>
+<div class="down-l"></div>
+<div class="down-r"><p class="down-n">2</p><p class="down-t" style="width:204px">找對的人</p><p class="down-d">只找能做決定的人</p></div>
+<div class="down-l"></div>
+<div class="down-r"><p class="down-n">3</p><p class="down-t" style="width:204px">寄出資料</p><p class="down-d">開會兩天前寄給大家</p></div>
+<div class="down-l"></div>
+<div class="down-r"><p class="down-n">4</p><p class="down-t" style="width:204px">開會討論</p><p class="down-d">照議程走，時間到就換下一題</p></div>
+<div class="down-l"></div>
+<div class="down-r"><p class="down-n">5</p><p class="down-t" style="width:204px">追蹤待辦</p><p class="down-d">一週後再問一次進度</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 步驟 5B 直排配例子"></button></div>
+<figcaption><p class="v-t"><b>步驟 5B</b>直排配例子</p><p>5 步的流程，每一步都要配一個例子。</p><p hidden>左邊寫做什麼，右邊寫例子。例子從同一條線開始，一行寫完。</p></figcaption></figure></div><h3 id="步驟6">6 步</h3><div class="grid four"><figure class="v" id="步驟6A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="h">用行事曆約一場會議，要按 <b class="k">6 下</b></div>
+<div class="body">
+<div class="six-s">
+<div class="six-r">
+<div class="six-k"><p class="six-n">1</p><p class="six-p">打開行事曆，<br>點選開會的日期</p></div>
+<x-shape class="go" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
+<div class="six-k"><p class="six-n">2</p><p class="six-p">寫下會議名稱</p></div>
+<x-shape class="go" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
+<div class="six-k"><p class="six-n">3</p><p class="six-p">加入要參加的人</p></div>
+</div>
+<div class="six-r">
+<div class="six-k"><p class="six-n">4</p><p class="six-p">選好會議室</p></div>
+<x-shape class="go" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
+<div class="six-k"><p class="six-n">5</p><p class="six-p">附上要先看的資料</p></div>
+<x-shape class="go" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
+<div class="six-k"><p class="six-n">6</p><p class="six-p">按下寄出邀請</p></div>
+</div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 步驟 6A 六步兩排"></button></div>
+<figcaption><p class="v-t"><b>步驟 6A</b>六步兩排</p><p>6 步的操作流程，一頁看完。</p><p hidden>由左到右、由上到下讀。每一步最多兩行，一行 9 個字。</p></figcaption></figure></div><h3 id="步驟進度">講到第幾個、講完回顧</h3><p class="sub">同一款版型換個樣子，每一款都可以這樣用。編號後面加「進度」或「回顧」。</p><div class="grid four"><figure class="v" id="步驟3A進度"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page mid">
+<div class="h">第二步，<b class="k">列出議程</b></div>
+<div class="body">
+<div class="cards">
+<div class="card off"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg><div class="card-t">先定目標</div><p class="card-d">這場會議結束時<br>要決定什麼</p></div>
+<x-shape class="go off" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
+<div class="card now"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12h-8" /> <path d="M21 6H8" /> <path d="M21 18h-8" /> <path d="M3 6v4c0 1.1.9 2 2 2h3" /> <path d="M3 10v6c0 1.1.9 2 2 2h3" /></svg><div class="card-t">列出議程</div><p class="card-d">先談最需要<br>大家一起決定的事</p></div>
+<x-shape class="go off" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape>
+<div class="card off"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3a2 2 0 0 1-2-2V2" /> <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z" /> <path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8" /></svg><div class="card-t">寄出資料</div><p class="card-d">讓大家<br>先看過再來</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 步驟 3A 進度 步驟進度"></button></div>
+<figcaption><p class="v-t"><b>步驟 3A 進度</b>步驟進度</p><p>開始細講其中一步。</p><p hidden>複製上一張，正在講的卡片加主色框，其他卡片退成灰色。</p></figcaption></figure>
+<figure class="v" id="步驟5A進度"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page low">
+<div class="h">第三步，<b class="k">寄出資料</b></div>
+<div class="body">
+<div class="five-s st">
+<div class="five-l"></div>
+<div class="five-c off"><p class="five-n">1</p><div class="five-t">定目標</div><p class="five-d">要決定什麼</p></div>
+<div class="five-c off"><p class="five-n">2</p><div class="five-t">找對的人</div><p class="five-d">能做決定的人</p></div>
+<div class="five-c now"><p class="five-n">3</p><div class="five-t">寄出資料</div><p class="five-d">兩天前寄出</p></div>
+<div class="five-c off"><p class="five-n">4</p><div class="five-t">開會討論</div><p class="five-d">照議程走</p></div>
+<div class="five-c off"><p class="five-n">5</p><div class="five-t">追蹤待辦</div><p class="five-d">一週後看一次</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 步驟 5A 進度 五步進度"></button></div>
+<figcaption><p class="v-t"><b>步驟 5A 進度</b>五步進度</p><p>每一段開頭放一次，讓人知道現在在第幾步。</p><p hidden>正在講的那一步用主色，其他退成灰色。</p></figcaption></figure>
+<figure class="v" id="步驟5A回顧"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page low">
+<div class="h"><b class="k">這 5 步</b>，你都做到了嗎？</div>
+<div class="body">
+<div class="five-s ok">
+<div class="five-l"></div>
+<div class="five-c"><div class="five-k"><svg class="mk-i" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><div class="five-t">定目標</div><p class="five-d">要決定什麼</p></div>
+<div class="five-c"><div class="five-k"><svg class="mk-i" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><div class="five-t">找對的人</div><p class="five-d">能做決定的人</p></div>
+<div class="five-c"><div class="five-k"><svg class="mk-i" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><div class="five-t">寄出資料</div><p class="five-d">兩天前寄出</p></div>
+<div class="five-c"><div class="five-k"><svg class="mk-i" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><div class="five-t">開會討論</div><p class="five-d">照議程走</p></div>
+<div class="five-c"><div class="five-k"><svg class="mk-i" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><div class="five-t">追蹤待辦</div><p class="five-d">一週後看一次</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 步驟 5A 回顧 五步回顧"></button></div>
+<figcaption><p class="v-t"><b>步驟 5A 回顧</b>五步回顧</p><p>全部講完，再複習一次。</p><p hidden>編號換成打勾，名稱要和前面的總覽一模一樣。</p></figcaption></figure></div></section>
+<section class="view mod" id="重點"><h2>重點</h2>
+<dl class="fit"><div><dt>適合</dt><dd>幾件事沒有先後順序，每一件都一樣重要。</dd></div><div><dt>不適合</dt><dd>有先後順序，改用「<a href="#步驟">步驟</a>」。要比較差別，改用「<a href="#對照">對照</a>」。</dd></div></dl>
+<nav class="jump" aria-label="跳到數量"><span>有幾個？</span><a href="#重點1">1 個</a><a href="#重點2">2 個</a><a href="#重點3">3 個</a><a href="#重點4">4 個</a><a href="#重點5">5 個</a><a href="#重點6">6 個</a><a href="#重點進度">進度、回顧</a></nav><h3 id="重點1">1 個</h3><div class="grid four"><figure class="v" id="重點1A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="body full">
+<p class="big">沒有目標的會議，<br><span class="k">不要開</span></p>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 1A 大字"></button></div>
+<figcaption><p class="v-t"><b>重點 1A</b>大字</p><p>整頁只講一句話，而且很短。</p><p hidden>一行最多 12 個字，最多 3 行。要補充一句話時，放進大字下面的灰色泡泡。</p></figcaption></figure>
+<figure class="v" id="重點1B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="body full">
+<div class="ask">
+<p class="say1">會議最花時間的地方，<br>常常是大家到了現場，<br>才<span class="k">第一次看到資料</span>。</p>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 1B 一段話"></button></div>
+<figcaption><p class="v-t"><b>重點 1B</b>一段話</p><p>整頁只講一句話，但是比較長。</p><p hidden>一行最多 18 個字，最多 4 行。只把最關鍵的幾個字標成主色。</p></figcaption></figure></div><h3 id="重點2">2 個</h3><div class="grid four"><figure class="v" id="重點2A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page mid">
+<div class="h">散會之後，你手上會有<b class="k">這 2 樣東西</b></div>
+<div class="body">
+<div class="figs two">
+<div class="fig"><div class="disc"><svg class="fig-i" width="210" height="210" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="m9 15 2 2 4-4" /></svg></div><p class="fig-t">一份大家看得懂的紀錄</p></div>
+<div class="fig"><div class="disc"><svg class="fig-i" width="210" height="210" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg></div><p class="fig-t">一張有人負責的待辦清單</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 2A 大圖示"></button></div>
+<figcaption><p class="v-t"><b>重點 2A</b>大圖示</p><p>只有 2 樣東西，要學員記住。</p><p hidden>圖示放大，下面只寫一句話。兩個圖示中間隔 120px，不要拉到畫面兩邊。</p></figcaption></figure>
+<figure class="v" id="重點2B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page mid">
+<div class="h">會議開太久，通常有 <b class="k">2 個原因</b></div>
+<div class="body">
+<div class="cards free">
+<div class="card wide"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg><div class="card-t">沒有先寫目標</div><p class="card-d">大家不知道要決定什麼</p></div>
+<div class="card wide"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" /> <path d="M22 16v-1a3 3 0 0 0-3-3h-4" /> <circle cx="16" cy="5" r="3" /> <circle cx="8" cy="11" r="3" /></svg><div class="card-t">找太多人</div><p class="card-d">每個人都要輪流說一次</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 2B 圖示卡"></button></div>
+<figcaption><p class="v-t"><b>重點 2B</b>圖示卡</p><p>2 個重點，每個還要配一句說明。</p><p hidden>卡片比 3 個的寬，說明最多兩行。</p></figcaption></figure>
+<figure class="v" id="重點2C"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page low">
+<div class="h">散會之前，再問 <b class="k">2 句話</b></div>
+<div class="body">
+<div class="rows">
+<div class="row"><p class="num">1</p><p class="lab">剛剛決定了哪幾件事？</p></div>
+<div class="row"><p class="num">2</p><p class="lab">每件事由誰負責、什麼時候完成？</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 2C 編號清單"></button></div>
+<figcaption><p class="v-t"><b>重點 2C</b>編號清單</p><p>2 句話，畫不出圖示。</p><p hidden>全部用黑色編號和黑框。字從同一條線開始。</p></figcaption></figure>
+<figure class="v" id="重點2D"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page low">
+<div class="h">開會常聽到的 <b class="k">2 個詞</b></div>
+<div class="body">
+<div class="terms">
+<p class="num now">1</p><p class="lab">議程</p><p class="def">今天要談哪幾件事，每件談多久</p>
+<p class="num now">2</p><p class="lab">決議</p><p class="def">大家同意要怎麼做</p>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 2D 名詞說明"></button></div>
+<figcaption><p class="v-t"><b>重點 2D</b>名詞說明</p><p>2 個名詞，各配一句白話。</p><p hidden>只有名詞加框，說明不加框。</p></figcaption></figure></div><h3 id="重點3">3 個</h3><div class="grid four"><figure class="v" id="重點3A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page mid">
+<div class="h">寄出紀錄之前，<b class="k">再確認 3 件事</b></div>
+<div class="body">
+<div class="cards free">
+<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4" /> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg><div class="card-t">決定了什麼</div></div>
+<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <polyline points="16 11 18 13 22 9" /></svg><div class="card-t">誰負責</div></div>
+<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg><div class="card-t">什麼時候<br>要完成</div></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 3A 圖示卡"></button></div>
+<figcaption><p class="v-t"><b>重點 3A</b>圖示卡</p><p>3 個重點，每個一句話就講完。</p><p hidden>卡片一樣寬、一樣高，高度跟著字最多的那一張。圖示對齊同一條線。</p></figcaption></figure>
+<figure class="v" id="重點3B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page mid">
 <div class="h">一場好的會議，有 <b class="k">3 個條件</b></div>
 <div class="body">
@@ -705,35 +970,96 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M02.L1 編號清單"></button></div>
-<figcaption><p class="v-t"><b>M02.L1</b>編號清單</p><p>還沒開始講，先讓學員看到全部。</p><p hidden>每一項一樣重要，所以全部用黑色編號和黑框。字從同一條線開始，框跟著最長的那一句。5 項時加上 five，每列會矮一點。</p></figcaption></figure>
-<figure class="v" id="M02.L3"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 重點 3B 編號清單"></button></div>
+<figcaption><p class="v-t"><b>重點 3B</b>編號清單</p><p>還沒開始講，先讓學員看到全部。</p><p hidden>每一項一樣重要，所以全部用黑色編號和黑框。字從同一條線開始，框跟著最長的那一句。</p></figcaption></figure>
+<figure class="v" id="重點3C"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page mid">
-<div class="h">開會之前，再確認一次<b class="k">這 3 個條件</b></div>
+<div class="h">會議紀錄，只寫 <b class="k">3 種內容</b></div>
 <div class="body">
-<div class="rows">
-<div class="row"><div class="done"><svg class="mk-i" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><p class="lab">有清楚的目標</p></div>
-<div class="row"><div class="done"><svg class="mk-i" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><p class="lab">有準備好的資料</p></div>
-<div class="row"><div class="done"><svg class="mk-i" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><p class="lab">有人負責記錄</p></div>
+<div class="terms">
+<p class="num now">1</p><p class="lab">摘要</p><p class="def">這場會議談了哪幾件事</p>
+<p class="num now">2</p><p class="lab">決議</p><p class="def">大家同意要怎麼做</p>
+<p class="num now">3</p><p class="lab">待辦事項</p><p class="def">誰在什麼時候之前做完</p>
 </div>
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M02.L3 打勾回顧"></button></div>
-<figcaption><p class="v-t"><b>M02.L3</b>打勾回顧</p><p>單元結束，把講過的條件再確認一次。</p><p hidden>項目要和前面的總覽一模一樣。</p></figcaption></figure></div><h3>逐項進度</h3><div class="grid three"><figure class="v" id="M02.L2"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
-<div class="page mid">
-<div class="h">第二個條件，是<b class="k">有準備好的資料</b></div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 3C 名詞說明"></button></div>
+<figcaption><p class="v-t"><b>重點 3C</b>名詞說明</p><p>3 個名詞，各配一句白話。</p><p hidden>只有名詞加框，說明不加框。每句說明都要一行寫完。</p></figcaption></figure>
+<figure class="v" id="重點3D"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="h">寫待辦事項時，記得寫出<b class="k">期限</b></div>
 <div class="body">
-<div class="rows">
-<div class="row"><p class="num off">1</p><p class="lab off">有清楚的目標</p></div>
-<div class="row"><p class="num now">2</p><p class="lab now">有準備好的資料</p></div>
-<div class="row"><p class="num off">3</p><p class="lab off">有人負責記錄</p></div>
+<div class="says">
+<div class="say"><p class="say-t">小美會<b>在週五下班前</b>，把活動初稿寄給大家。</p></div>
+<div class="say"><p class="say-t">阿明先統計人數，<b>9 月 8 日前</b>交給主管。</p></div>
+<div class="say"><p class="say-t">行政部負責問遊覽車的價錢，<br><b>下次開會時</b>回報。</p></div>
 </div>
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M02.L2 進度清單"></button></div>
-<figcaption><p class="v-t"><b>M02.L2</b>進度清單</p><p>同一張清單要分好幾頁講，每講一項就回來一次。</p><p hidden>整張清單只有一項有顏色，其他退成灰色。</p></figcaption></figure></div><h3>名詞例句</h3><div class="grid three"><figure class="v" id="M02.L4"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 重點 3D 例句清單"></button></div>
+<figcaption><p class="v-t"><b>重點 3D</b>例句清單</p><p>連續唸幾個例子給學員聽。</p><p hidden>最多 3 句，每句只標出要注意的那幾個字。</p></figcaption></figure></div><h3 id="重點4">4 個</h3><div class="grid four"><figure class="v" id="重點4A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="h">寄出邀請之前，檢查 <b class="k">4 件事</b></div>
+<div class="body">
+<div class="rows">
+<div class="row"><p class="num">1</p><p class="lab">會議的目標寫好了嗎？</p></div>
+<div class="row"><p class="num">2</p><p class="lab">每件事要談幾分鐘？</p></div>
+<div class="row"><p class="num">3</p><p class="lab">要先看的資料附上了嗎？</p></div>
+<div class="row"><p class="num">4</p><p class="lab">誰負責寫會議紀錄？</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 4A 編號清單"></button></div>
+<figcaption><p class="v-t"><b>重點 4A</b>編號清單</p><p>4 句話，先讓人看到全部。</p><p hidden>全部用黑色編號和黑框。字從同一條線開始。</p></figcaption></figure>
+<figure class="v" id="重點4B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="h">好的會議，有 <b class="k">4 個特徵</b></div>
+<div class="body">
+<div class="quad">
+<div class="quad-c"><svg class="quad-i" width="144" height="144" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg><div><div class="quad-t">目標清楚</div><p class="quad-d">一句話就說得出<br>今天要決定什麼</p></div></div>
+<div class="quad-c"><svg class="quad-i" width="144" height="144" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg><div><div class="quad-t">時間固定</div><p class="quad-d">準時開始，也準時結束</p></div></div>
+<div class="quad-c"><svg class="quad-i" width="144" height="144" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" /> <path d="M22 16v-1a3 3 0 0 0-3-3h-4" /> <circle cx="16" cy="5" r="3" /> <circle cx="8" cy="11" r="3" /></svg><div><div class="quad-t">人數剛好</div><p class="quad-d">每個人都和這件事有關</p></div></div>
+<div class="quad-c"><svg class="quad-i" width="144" height="144" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg><div><div class="quad-t">留下紀錄</div><p class="quad-d">沒有來的人也看得懂</p></div></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 4B 四格卡"></button></div>
+<figcaption><p class="v-t"><b>重點 4B</b>四格卡</p><p>4 個重點，每個畫得出圖示，還有一句說明。</p><p hidden>兩排兩欄，圖示在左邊。說明最多兩行，一行 12 個字。</p></figcaption></figure>
+<figure class="v" id="重點4C"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page mid">
+<div class="h">開會時，會有 <b class="k">4 種角色</b></div>
+<div class="body">
+<div class="terms">
+<p class="num now">1</p><p class="lab">主持人</p><p class="def">控制時間，讓每個人都說到話</p>
+<p class="num now">2</p><p class="lab">記錄者</p><p class="def">寫下決議和待辦事項</p>
+<p class="num now">3</p><p class="lab">決策者</p><p class="def">最後決定要怎麼做</p>
+<p class="num now">4</p><p class="lab">參加者</p><p class="def">先看完資料，帶著想法來</p>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 4C 名詞說明"></button></div>
+<figcaption><p class="v-t"><b>重點 4C</b>名詞說明</p><p>4 個名詞，各配一句白話。</p><p hidden>只有名詞加框，說明不加框。每句說明都要一行寫完。</p></figcaption></figure></div><h3 id="重點5">5 個</h3><div class="grid four"><figure class="v" id="重點5A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="h">開會前一天，檢查 <b class="k">5 件事</b></div>
+<div class="body">
+<div class="rows five">
+<div class="row"><p class="num">1</p><p class="lab">會議的目標寫好了嗎？</p></div>
+<div class="row"><p class="num">2</p><p class="lab">每個人都收到資料了嗎？</p></div>
+<div class="row"><p class="num">3</p><p class="lab">每件事要談幾分鐘？</p></div>
+<div class="row"><p class="num">4</p><p class="lab">誰負責寫會議紀錄？</p></div>
+<div class="row"><p class="num">5</p><p class="lab">會議室訂好了嗎？</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 5A 編號清單"></button></div>
+<figcaption><p class="v-t"><b>重點 5A</b>編號清單</p><p>5 句話，先讓人看到全部。</p><p hidden>外層加上 five，每列會矮一點。超過 5 句就拆成兩頁。</p></figcaption></figure>
+<figure class="v" id="重點5B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">用 <b class="k">SMART</b> 原則寫目標</div>
 <div class="body">
@@ -747,52 +1073,8 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M02.L4 名詞說明"></button></div>
-<figcaption><p class="v-t"><b>M02.L4</b>名詞說明</p><p>一次介紹一組名詞。左邊放名詞，右邊放一句白話。</p><p hidden>最多 5 列，每句說明都要一行寫完。只有名詞加框，說明不加框。</p></figcaption></figure>
-<figure class="v" id="M02.L5"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
-<div class="page">
-<div class="h">寫待辦事項時，記得寫出<b class="k">期限</b></div>
-<div class="body">
-<div class="says">
-<div class="say"><p class="say-t">小美會<b>在週五下班前</b>，把活動初稿寄給大家。</p></div>
-<div class="say"><p class="say-t">阿明先統計人數，<b>9 月 8 日前</b>交給主管。</p></div>
-<div class="say"><p class="say-t">行政部負責問遊覽車的價錢，<br><b>下次開會時</b>回報。</p></div>
-</div>
-</div>
-<p class="foot">課程名稱｜© 知騏然有限公司</p>
-</div>
-</div></div><button type="button" data-zoom aria-label="放大 M02.L5 例句清單"></button></div>
-<figcaption><p class="v-t"><b>M02.L5</b>例句清單</p><p>連續唸幾個例子給學員聽。</p><p hidden>最多 3 句，每句只標出要注意的那幾個字。</p></figcaption></figure></div></section>
-<section class="view mod" id="M03"><h2>重點卡<small>M03</small></h2>
-<dl class="fit"><div><dt>適合</dt><dd>有 2 到 3 個重點，沒有先後順序，也畫得出圖示。</dd></div><div><dt>不適合</dt><dd>文字超過兩行，或重點超過 3 個，改用 <a href="#M02">M02</a> 清單。</dd></div></dl>
-<div class="grid"><figure class="v" id="M03.C1"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
-<div class="page mid">
-<div class="h">寄出紀錄之前，<b class="k">再確認 3 件事</b></div>
-<div class="body">
-<div class="cards free">
-<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4" /> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg><div class="card-t">決定了什麼</div></div>
-<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <polyline points="16 11 18 13 22 9" /></svg><div class="card-t">誰負責</div></div>
-<div class="card"><svg class="card-i" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg><div class="card-t">什麼時候<br>要完成</div></div>
-</div>
-</div>
-<p class="foot">課程名稱｜© 知騏然有限公司</p>
-</div>
-</div></div><button type="button" data-zoom aria-label="放大 M03.C1 圖示卡"></button></div>
-<figcaption><p class="v-t"><b>M03.C1</b>圖示卡</p><p>3 個重點，每個一句話就講完。</p><p hidden>卡片一樣寬、一樣高，高度跟著字最多的那一張。圖示對齊同一條線。</p></figcaption></figure>
-<figure class="v" id="M03.C2"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
-<div class="page mid">
-<div class="h">散會之後，你手上會有<b class="k">這 2 樣東西</b></div>
-<div class="body">
-<div class="figs two">
-<div class="fig"><div class="disc"><svg class="fig-i" width="210" height="210" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="m9 15 2 2 4-4" /></svg></div><p class="fig-t">一份大家看得懂的紀錄</p></div>
-<div class="fig"><div class="disc"><svg class="fig-i" width="210" height="210" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg></div><p class="fig-t">一張有人負責的待辦清單</p></div>
-</div>
-</div>
-<p class="foot">課程名稱｜© 知騏然有限公司</p>
-</div>
-</div></div><button type="button" data-zoom aria-label="放大 M03.C2 大圖示"></button></div>
-<figcaption><p class="v-t"><b>M03.C2</b>大圖示</p><p>只有 2 樣東西，要學員記住。</p><p hidden>圖示放大，下面只寫一句話。兩個圖示中間隔 120px，不要拉到畫面兩邊。</p></figcaption></figure>
-<figure class="v" id="M03.C3"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 重點 5B 名詞說明"></button></div>
+<figcaption><p class="v-t"><b>重點 5B</b>名詞說明</p><p>5 個名詞，各配一句白話。</p><p hidden>每句說明都要一行寫完。只有名詞加框，說明不加框。</p></figcaption></figure></div><h3 id="重點6">6 個</h3><div class="grid four"><figure class="v" id="重點6A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">一場好的會議，有 <b class="k">6 個特徵</b></div>
 <div class="body">
@@ -807,11 +1089,38 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M03.C3 六格卡"></button></div>
-<figcaption><p class="v-t"><b>M03.C3</b>六格卡</p><p>剛好有 6 個平行的理由或特徵。</p><p hidden>每格放一個詞，加一句短說明，不放圖示。</p></figcaption></figure></div></section>
-<section class="view mod" id="M04"><h2>對照<small>M04</small></h2>
-<dl class="fit"><div><dt>適合</dt><dd>要讓學員分辨做對和做錯，或以前和現在。</dd></div><div><dt>不適合</dt><dd>要比 3 種以上，改用 <a href="#M06.E3">M06.E3</a> 表格。</dd></div></dl>
-<div class="grid"><figure class="v" id="M04.V1"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 重點 6A 六格卡"></button></div>
+<figcaption><p class="v-t"><b>重點 6A</b>六格卡</p><p>剛好有 6 個平行的理由或特徵。</p><p hidden>每格放一個詞，加一句短說明，不放圖示。沒有說明時，格子會矮一點。</p></figcaption></figure></div><h3 id="重點進度">講到第幾個、講完回顧</h3><p class="sub">同一款版型換個樣子，每一款都可以這樣用。編號後面加「進度」或「回顧」。</p><div class="grid four"><figure class="v" id="重點3B進度"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page mid">
+<div class="h">第二個條件，是<b class="k">有準備好的資料</b></div>
+<div class="body">
+<div class="rows">
+<div class="row"><p class="num off">1</p><p class="lab off">有清楚的目標</p></div>
+<div class="row"><p class="num now">2</p><p class="lab now">有準備好的資料</p></div>
+<div class="row"><p class="num off">3</p><p class="lab off">有人負責記錄</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 3B 進度 進度清單"></button></div>
+<figcaption><p class="v-t"><b>重點 3B 進度</b>進度清單</p><p>同一張清單要分好幾頁講，每講一項就回來一次。</p><p hidden>整張清單只有一項有顏色，其他退成灰色。幾項的清單都能用。</p></figcaption></figure>
+<figure class="v" id="重點3B回顧"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page mid">
+<div class="h">開會之前，再確認一次<b class="k">這 3 個條件</b></div>
+<div class="body">
+<div class="rows">
+<div class="row"><div class="done"><svg class="mk-i" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><p class="lab">有清楚的目標</p></div>
+<div class="row"><div class="done"><svg class="mk-i" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><p class="lab">有準備好的資料</p></div>
+<div class="row"><div class="done"><svg class="mk-i" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><p class="lab">有人負責記錄</p></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 重點 3B 回顧 打勾回顧"></button></div>
+<figcaption><p class="v-t"><b>重點 3B 回顧</b>打勾回顧</p><p>單元結束，把講過的條件再確認一次。</p><p hidden>項目要和前面的總覽一模一樣。</p></figcaption></figure></div></section>
+<section class="view mod" id="對照"><h2>對照</h2>
+<dl class="fit"><div><dt>適合</dt><dd>要分辨做對和做錯、以前和現在，或兩種不同的做法。</dd></div><div><dt>不適合</dt><dd>只是幾件事排在一起，不用比較，改用「<a href="#重點">重點</a>」。</dd></div></dl>
+<nav class="jump" aria-label="跳到數量"><span>有幾邊？</span><a href="#對照2">2 邊</a><a href="#對照3">3 邊以上</a></nav><h3 id="對照2">2 邊</h3><div class="grid four"><figure class="v" id="對照2A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page mid">
 <div class="h">寫待辦事項，要寫到<b class="k">看得出誰要做什麼</b></div>
 <div class="body">
@@ -822,9 +1131,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M04.V1 左右對照"></button></div>
-<figcaption><p class="v-t"><b>M04.V1</b>左右對照</p><p>可以這樣做和不要這樣做，放在同一頁比。</p><p hidden>要學員照做的那一邊用主色框，另一邊用灰框加打叉。</p></figcaption></figure>
-<figure class="v" id="M04.V2"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 對照 2A 左右對照"></button></div>
+<figcaption><p class="v-t"><b>對照 2A</b>左右對照</p><p>可以這樣做和不要這樣做，放在同一頁比。</p><p hidden>要學員照做的那一邊用主色框，另一邊用灰框加打叉。</p></figcaption></figure>
+<figure class="v" id="對照2B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">把一場長會議，<b class="k">拆成幾個小段</b></div>
 <div class="body">
@@ -836,9 +1145,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M04.V2 前後長條"></button></div>
-<figcaption><p class="v-t"><b>M04.V2</b>前後長條</p><p>比較以前和現在，時間怎麼分配。</p><p hidden>長條要照真實比例畫。太窄的色塊不放字，用下方圖例說明。</p></figcaption></figure>
-<figure class="v" id="M04.V3"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 對照 2B 前後長條"></button></div>
+<figcaption><p class="v-t"><b>對照 2B</b>前後長條</p><p>比較以前和現在，時間怎麼分配。</p><p hidden>長條要照真實比例畫。太窄的色塊不放字，用下方圖例說明。</p></figcaption></figure>
+<figure class="v" id="對照2C"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">把模糊的待辦，<b class="k">改寫成做得到的事</b></div>
 <div class="body">
@@ -851,11 +1160,38 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M04.V3 改寫對照"></button></div>
-<figcaption><p class="v-t"><b>M04.V3</b>改寫對照</p><p>一句一句示範怎麼改。</p><p hidden>左邊是原本的，右邊是改好的，最多 3 組。</p></figcaption></figure></div></section>
-<section class="view mod" id="M05"><h2>圖解<small>M05</small></h2>
-<dl class="fit"><div><dt>適合</dt><dd>用講的講不清楚，畫出來就懂。</dd></div><div><dt>不適合</dt><dd>只是幾件事並排，沒有關係，改用 <a href="#M03">M03</a> 重點卡。</dd></div></dl>
-<h3>流程圖</h3><div class="grid three"><figure class="v" id="M05.G1"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 對照 2C 改寫對照"></button></div>
+<figcaption><p class="v-t"><b>對照 2C</b>改寫對照</p><p>一句一句示範怎麼改。</p><p hidden>左邊是原本的，右邊是改好的，最多 3 組。</p></figcaption></figure>
+<figure class="v" id="對照2D"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page mid">
+<div class="h">線上開會和當面開會，<b class="k">適合不同的事</b></div>
+<div class="body">
+<div class="pair">
+<div class="side eq"><div class="side-h eq"><div class="side-t">線上開會</div></div><div class="side-b"><p class="side-p">適合說明進度，<br>大家不用花時間移動。</p></div></div>
+<div class="side eq"><div class="side-h eq"><div class="side-t">當面開會</div></div><div class="side-b"><p class="side-p">適合一起做決定，<br>有疑問馬上就能問。</p></div></div>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 對照 2D 兩邊並列"></button></div>
+<figcaption><p class="v-t"><b>對照 2D</b>兩邊並列</p><p>兩種做法、兩個人或兩個時期，沒有誰對誰錯。</p><p hidden>兩邊用一樣的黑框和標題底色，不打勾也不打叉。</p></figcaption></figure></div><h3 id="對照3">3 邊以上</h3><div class="grid four"><figure class="v" id="對照3A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="h">整理成表格，就看得出<b class="k">哪一格是空的</b></div>
+<div class="body">
+<div class="tb">
+<p class="td head">事情</p><p class="td head">負責人</p><p class="td head">期限</p>
+<p class="td">行程初稿</p><p class="td">小美</p><p class="td">9 月 5 日前</p>
+<p class="td">統計人數</p><p class="td">阿明</p><p class="td">9 月 8 日前</p>
+<p class="td">遊覽車</p><p class="td fill">還沒有人</p><p class="td none">沒有給期限</p>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 對照 3A 表格"></button></div>
+<figcaption><p class="v-t"><b>對照 3A</b>表格</p><p>要比 3 種以上，或要找出哪一格有問題。</p><p hidden>只有一格用黃底，按一下才出現。欄寬跟著最長的字，每一欄從同一條線開始。</p></figcaption></figure></div></section>
+<section class="view mod" id="關係"><h2>關係</h2>
+<dl class="fit"><div><dt>適合</dt><dd>用講的講不清楚，畫出來就懂。</dd></div><div><dt>不適合</dt><dd>只是幾件事並排，沒有關係，改用「<a href="#重點">重點</a>」。</dd></div></dl>
+<h3>流程圖</h3><div class="grid four"><figure class="v" id="關係A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page mid">
 <div class="h">把逐字稿交給 AI，<b class="k">整理成紀錄</b></div>
 <div class="body">
@@ -869,9 +1205,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M05.G1 進出流程"></button></div>
-<figcaption><p class="v-t"><b>M05.G1</b>進出流程</p><p>說明放進什麼、中間做什麼、出來什麼。</p><p hidden>中間的主色色塊只寫一個動作。</p></figcaption></figure>
-<figure class="v" id="M05.G4"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 關係 A 進出流程"></button></div>
+<figcaption><p class="v-t"><b>關係 A</b>進出流程</p><p>說明放進什麼、中間做什麼、出來什麼。</p><p hidden>中間的主色色塊只寫一個動作。</p></figcaption></figure>
+<figure class="v" id="關係B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">每次開完會都檢查，<b class="k">下一次會更順</b></div>
 <div class="body">
@@ -885,8 +1221,8 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M05.G4 循環圖"></button></div>
-<figcaption><p class="v-t"><b>M05.G4</b>循環圖</p><p>做完最後一步，會回到第一步。</p><p hidden>放 4 步，照順時針排。</p></figcaption></figure></div><h3>層級圖</h3><div class="grid three"><figure class="v" id="M05.G2"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 關係 B 循環圖"></button></div>
+<figcaption><p class="v-t"><b>關係 B</b>循環圖</p><p>做完最後一步，會回到第一步。</p><p hidden>放 4 步，照順時針排。</p></figcaption></figure></div><h3>層級圖</h3><div class="grid four"><figure class="v" id="關係C"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">開會的事很多，先縮成<b class="k">「寫紀錄」</b></div>
 <div class="body">
@@ -902,9 +1238,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M05.G2 範圍縮小"></button></div>
-<figcaption><p class="v-t"><b>M05.G2</b>範圍縮小</p><p>題目太大，示範怎麼挑出一小塊來做。</p><p hidden>留下的那一格用主色，箭頭要對準它。</p></figcaption></figure>
-<figure class="v" id="M05.G3"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 關係 C 範圍縮小"></button></div>
+<figcaption><p class="v-t"><b>關係 C</b>範圍縮小</p><p>題目太大，示範怎麼挑出一小塊來做。</p><p hidden>留下的那一格用主色，箭頭要對準它。</p></figcaption></figure>
+<figure class="v" id="關係D"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">一場會議的準備，分成 <b class="k">3 層</b></div>
 <div class="body">
@@ -923,9 +1259,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M05.G3 金字塔"></button></div>
-<figcaption><p class="v-t"><b>M05.G3</b>金字塔</p><p>東西有上下層，下面撐住上面。</p><p hidden>最多 3 層，只有要強調的那一層用主色。</p></figcaption></figure>
-<figure class="v" id="M05.G5"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 關係 D 金字塔"></button></div>
+<figcaption><p class="v-t"><b>關係 D</b>金字塔</p><p>東西有上下層，下面撐住上面。</p><p hidden>最多 3 層，只有要強調的那一層用主色。</p></figcaption></figure>
+<figure class="v" id="關係E"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">一份完整的指令，有 <b class="k">5 個部分</b></div>
 <div class="body">
@@ -941,8 +1277,27 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M05.G5 樹狀圖"></button></div>
-<figcaption><p class="v-t"><b>M05.G5</b>樹狀圖</p><p>一個東西拆成好幾個部分。</p><p hidden>最多 5 個部分，每個部分後面接一句短說明。</p></figcaption></figure></div><h3>概念圖</h3><div class="grid three"><figure class="v" id="M05.G6"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 關係 E 樹狀圖"></button></div>
+<figcaption><p class="v-t"><b>關係 E</b>樹狀圖</p><p>一個東西拆成好幾個部分。</p><p hidden>最多 5 個部分，每個部分後面接一句短說明。</p></figcaption></figure>
+<figure class="v" id="關係F"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="page">
+<div class="h">會議開不好，原因可能<b class="k">在更外面一層</b></div>
+<div class="body">
+<div class="nest">
+<div class="nest-b" style="left:0px;top:0px;width:1664px;height:640px"></div>
+<p class="nest-t" style="top:28px"><b>公司習慣</b>　遇到事情就先約一場會議</p>
+<div class="nest-b" style="left:120px;top:116px;width:1424px;height:496px"></div>
+<p class="nest-t" style="top:144px"><b>團隊分工</b>　不清楚這件事由誰決定</p>
+<div class="nest-b" style="left:240px;top:232px;width:1184px;height:352px"></div>
+<p class="nest-t" style="top:260px"><b>這場會議</b>　沒有先寫目標和議程</p>
+<div class="nest-b core-b" style="left:520px;top:360px;width:624px;height:180px"></div>
+<p class="nest-t in" style="top:400px">散會時沒有結論</p>
+</div>
+</div>
+<p class="foot">課程名稱｜© 知騏然有限公司</p>
+</div>
+</div></div><button type="button" data-zoom aria-label="放大 關係 F 包圍圖"></button></div>
+<figcaption><p class="v-t"><b>關係 F</b>包圍圖</p><p>外面的東西會影響裡面的，一層包一層。</p><p hidden>最多 3 層，最裡面的主角用主色。</p></figcaption></figure></div><h3>概念圖</h3><div class="grid four"><figure class="v" id="關係G"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">散會之後，<b class="k">先處理有負責人的事</b></div>
 <div class="body">
@@ -957,11 +1312,11 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M05.G6 概念圖"></button></div>
-<figcaption><p class="v-t"><b>M05.G6</b>概念圖</p><p>現成的圖畫不出這個關係，例如分岔、合流、接力。</p><p hidden>白底黑線，只有一個主色的主角。</p></figcaption></figure></div></section>
-<section class="view mod" id="M06"><h2>材料<small>M06</small></h2>
-<dl class="fit"><div><dt>適合</dt><dd>接下來要指著內容講，學員得先看過原文。</dd></div><div><dt>不適合</dt><dd>只是要講結論，學員不需要看原文，改用 <a href="#M02">M02</a> 清單。</dd></div></dl>
-<h3>文字表格</h3><div class="grid three"><figure class="v" id="M06.E1"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 關係 G 概念圖"></button></div>
+<figcaption><p class="v-t"><b>關係 G</b>概念圖</p><p>現成的圖畫不出這個關係，例如分岔、合流、接力。</p><p hidden>白底黑線，只有一個主色的主角。</p></figcaption></figure></div></section>
+<section class="view mod" id="材料"><h2>材料</h2>
+<dl class="fit"><div><dt>適合</dt><dd>接下來要指著內容講，學員得先看過原文。</dd></div><div><dt>不適合</dt><dd>只是要講結論，學員不需要看原文，改用「<a href="#重點">重點</a>」。</dd></div></dl>
+<div class="grid"><figure class="v" id="材料A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">先看一下這份<b class="k">會議紀錄</b></div>
 <div class="body">
@@ -978,9 +1333,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M06.E1 原文"></button></div>
-<figcaption><p class="v-t"><b>M06.E1</b>原文</p><p>先讓學員看完整份資料，還不講重點。</p><p hidden>每一行前面加代號，後面才能指著講。</p></figcaption></figure>
-<figure class="v" id="M06.E2"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 材料 A 原文"></button></div>
+<figcaption><p class="v-t"><b>材料 A</b>原文</p><p>先讓學員看完整份資料，還不講重點。</p><p hidden>每一行前面加代號，後面才能指著講。</p></figcaption></figure>
+<figure class="v" id="材料B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">遊覽車還沒訂，但<b class="k">沒有決定由誰去問</b></div>
 <div class="body">
@@ -1004,23 +1359,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M06.E2 圈選原文"></button></div>
-<figcaption><p class="v-t"><b>M06.E2</b>圈選原文</p><p>接在原文後面，指出正在講的那幾行。</p><p hidden>一頁只圈一處。左邊放原文，右邊寫一句說明。</p></figcaption></figure>
-<figure class="v" id="M06.E3"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
-<div class="page">
-<div class="h">整理成表格，就看得出<b class="k">哪一格是空的</b></div>
-<div class="body">
-<div class="tb">
-<p class="td head">事情</p><p class="td head">負責人</p><p class="td head">期限</p>
-<p class="td">行程初稿</p><p class="td">小美</p><p class="td">9 月 5 日前</p>
-<p class="td">統計人數</p><p class="td">阿明</p><p class="td">9 月 8 日前</p>
-<p class="td">遊覽車</p><p class="td fill">還沒有人</p><p class="td none">沒有給期限</p>
-</div>
-</div>
-<p class="foot">課程名稱｜© 知騏然有限公司</p>
-</div>
-</div></div><button type="button" data-zoom aria-label="放大 M06.E3 表格"></button></div>
-<figcaption><p class="v-t"><b>M06.E3</b>表格</p><p>整理好的成果，或要學員找出哪一格有問題。</p><p hidden>只有一格用黃底，按一下才出現。欄寬跟著最長的字，每一欄從同一條線開始。</p></figcaption></figure></div><h3>圖片截圖</h3><div class="grid three"><figure class="v" id="M06.E4"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 材料 B 圈選原文"></button></div>
+<figcaption><p class="v-t"><b>材料 B</b>圈選原文</p><p>接在原文後面，指出正在講的那幾行。</p><p hidden>一頁只圈一處。左邊放原文，右邊寫一句說明。</p></figcaption></figure>
+<figure class="v" id="材料C"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">這份紀錄，<b class="k">左邊</b>寫的是摘要</div>
 <div class="body">
@@ -1035,9 +1376,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M06.E4 圖片標示"></button></div>
-<figcaption><p class="v-t"><b>M06.E4</b>圖片標示</p><p>指著圖片的某一塊講。</p><p hidden>正在講的那一塊保持原樣，其他地方蓋上灰色。</p></figcaption></figure>
-<figure class="v" id="M06.E5"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 材料 C 圖片標示"></button></div>
+<figcaption><p class="v-t"><b>材料 C</b>圖片標示</p><p>指著圖片的某一塊講。</p><p hidden>正在講的那一塊保持原樣，其他地方蓋上灰色。</p></figcaption></figure>
+<figure class="v" id="材料D"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">看看一份<b class="k">真實的成品</b>長什麼樣子</div>
 <div class="body">
@@ -1045,11 +1386,11 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M06.E5 整頁圖片"></button></div>
-<figcaption><p class="v-t"><b>M06.E5</b>整頁圖片</p><p>手寫稿、書頁或網頁截圖，直接放大給學員看。</p><p hidden>整張圖都要看得到，不要裁掉邊。</p></figcaption></figure></div></section>
-<section class="view mod" id="M07"><h2>人物<small>M07</small></h2>
+</div></div><button type="button" data-zoom aria-label="放大 材料 D 整頁圖片"></button></div>
+<figcaption><p class="v-t"><b>材料 D</b>整頁圖片</p><p>手寫稿、書頁或網頁截圖，直接放大給學員看。</p><p hidden>整張圖都要看得到，不要裁掉邊。</p></figcaption></figure></div></section>
+<section class="view mod" id="人物"><h2>人物</h2>
 <dl class="fit"><div><dt>適合</dt><dd>想讓學員覺得「我也是這樣」，或需要有份量的人來說。</dd></div><div><dt>不適合</dt><dd>查不到原話的出處，就不要用引言。</dd></div></dl>
-<div class="grid"><figure class="v" id="M07.P1"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="grid"><figure class="v" id="人物A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="body full">
 <div class="quote">
@@ -1059,9 +1400,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M07.P1 引言"></button></div>
-<figcaption><p class="v-t"><b>M07.P1</b>引言</p><p>引用別人說過的一句話。</p><p hidden>放人物照片、姓名和身分，話最多三行。</p></figcaption></figure>
-<figure class="v" id="M07.P3"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 人物 A 引言"></button></div>
+<figcaption><p class="v-t"><b>人物 A</b>引言</p><p>引用別人說過的一句話。</p><p hidden>放人物照片、姓名和身分，話最多三行。</p></figcaption></figure>
+<figure class="v" id="人物B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">這個方法，是<b class="k">這個人</b>提出來的</div>
 <div class="body">
@@ -1076,9 +1417,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M07.P3 人物說明"></button></div>
-<figcaption><p class="v-t"><b>M07.P3</b>人物說明</p><p>介紹作者、專家或案例主角。</p><p hidden>左邊放照片，右邊放 2 到 3 段話。只有一句話時，改用 M07.P1 引言。</p></figcaption></figure>
-<figure class="v" id="M07.P2"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 人物 B 人物說明"></button></div>
+<figcaption><p class="v-t"><b>人物 B</b>人物說明</p><p>介紹作者、專家或案例主角。</p><p hidden>左邊放照片，右邊放 2 到 3 段話。只有一句話時，改用人物 A。</p></figcaption></figure>
+<figure class="v" id="人物C"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">同一場會議，<b class="k">每個人記的都不一樣</b></div>
 <div class="body">
@@ -1090,11 +1431,11 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M07.P2 對話泡泡"></button></div>
-<figcaption><p class="v-t"><b>M07.P2</b>對話泡泡</p><p>列出幾個人的說法，帶出學員的處境。</p><p hidden>一次出現一句，要強調的那一句用主色。</p></figcaption></figure></div></section>
-<section class="view mod" id="M08"><h2>指令<small>M08</small></h2>
+</div></div><button type="button" data-zoom aria-label="放大 人物 C 對話泡泡"></button></div>
+<figcaption><p class="v-t"><b>人物 C</b>對話泡泡</p><p>列出幾個人的說法，帶出學員的處境。</p><p hidden>一次出現一句，要強調的那一句用主色。</p></figcaption></figure></div></section>
+<section class="view mod" id="指令"><h2>指令</h2>
 <dl class="fit"><div><dt>適合</dt><dd>要切到工具示範，或要學員照著打。</dd></div><div><dt>不適合</dt><dd>指令太長，投影片上看不清楚，請學員看學習單。</dd></div></dl>
-<div class="grid"><figure class="v" id="M08.D1"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+<div class="grid"><figure class="v" id="指令A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">先用一句<b class="k">最簡單的指令</b>試試看</div>
 <div class="body">
@@ -1104,9 +1445,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M08.D1 指令示範"></button></div>
-<figcaption><p class="v-t"><b>M08.D1</b>指令示範</p><p>切到工具現場示範之前。</p><p hidden>上面放真實截圖，下面放要輸入的那句話，一個字都不改。</p></figcaption></figure>
-<figure class="v" id="M08.D2"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 指令 A 指令示範"></button></div>
+<figcaption><p class="v-t"><b>指令 A</b>指令示範</p><p>切到工具現場示範之前。</p><p hidden>上面放真實截圖，下面放要輸入的那句話，一個字都不改。沒有截圖時，只放那句話。</p></figcaption></figure>
+<figure class="v" id="指令B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page mid">
 <div class="h">看起來很整齊，可是 <b class="k">AI 不知道這 2 件事</b></div>
 <div class="body">
@@ -1118,9 +1459,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M08.D2 缺漏標示"></button></div>
-<figcaption><p class="v-t"><b>M08.D2</b>缺漏標示</p><p>示範完，指出這句指令漏掉的要求。</p><p hidden>虛線框代表還沒寫進去的東西。</p></figcaption></figure>
-<figure class="v" id="M08.D3"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 指令 B 缺漏標示"></button></div>
+<figcaption><p class="v-t"><b>指令 B</b>缺漏標示</p><p>示範完，指出這句指令漏掉的要求。</p><p hidden>虛線框代表還沒寫進去的東西。</p></figcaption></figure>
+<figure class="v" id="指令C"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">把<b class="k">你的資料</b>填進這段指令</div>
 <div class="body">
@@ -1131,9 +1472,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M08.D3 填空指令"></button></div>
-<figcaption><p class="v-t"><b>M08.D3</b>填空指令</p><p>給學員一段可以套用的指令。</p><p hidden>先看填空版，按一下再出現填好的例子。兩段字從同一條線開始。</p></figcaption></figure>
-<figure class="v" id="M08.D4"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 指令 C 填空指令"></button></div>
+<figcaption><p class="v-t"><b>指令 C</b>填空指令</p><p>給學員一段可以套用的指令。</p><p hidden>先看填空版，按一下再出現填好的例子。兩段字從同一條線開始。</p></figcaption></figure>
+<figure class="v" id="指令D"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">把整段要求，寫成<b class="k">一份完整的指令</b></div>
 <div class="body">
@@ -1151,11 +1492,11 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M08.D4 長指令"></button></div>
-<figcaption><p class="v-t"><b>M08.D4</b>長指令</p><p>要讓學員看到一段完整的長指令。</p><p hidden>分兩欄放，小標題用主色。字會比較小，請學員同時看學習單。</p></figcaption></figure></div></section>
-<section class="view mod" id="M09"><h2>提問<small>M09</small></h2>
-<dl class="fit"><div><dt>適合</dt><dd>換主題之前，或想讓學員先想自己的情況。</dd></div><div><dt>不適合</dt><dd>要學員寫下來，改用 <a href="#M10">M10</a> 活動。</dd></div></dl>
-<div class="grid"><figure class="v" id="M09.Q1"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 指令 D 長指令"></button></div>
+<figcaption><p class="v-t"><b>指令 D</b>長指令</p><p>要讓學員看到一段完整的長指令。</p><p hidden>短句多就分兩欄，長句多就不分欄。小標題用主色。字會比較小，請學員同時看學習單。</p></figcaption></figure></div></section>
+<section class="view mod" id="提問"><h2>提問</h2>
+<dl class="fit"><div><dt>適合</dt><dd>換主題之前，或想讓學員先想自己的情況。</dd></div><div><dt>不適合</dt><dd>要學員寫下來，改用「<a href="#活動">活動</a>」。整頁只有一句話、不是問題，改用<a href="#重點1A">重點 1A</a>。</dd></div></dl>
+<div class="grid"><figure class="v" id="提問A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="body full">
 <div class="ask">
@@ -1168,9 +1509,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M09.Q1 大字提問"></button></div>
-<figcaption><p class="v-t"><b>M09.Q1</b>大字提問</p><p>全班一起想一個問題。</p><p hidden>一頁只問一題，最關鍵的那幾個字用主色。要補充一句話時，放進大字下面的灰色泡泡。</p></figcaption></figure>
-<figure class="v" id="M09.Q2"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 提問 A 大字提問"></button></div>
+<figcaption><p class="v-t"><b>提問 A</b>大字提問</p><p>全班一起想一個問題。</p><p hidden>一頁只問一題，最關鍵的那幾個字用主色。要補充一句話時，放進大字下面的灰色泡泡。</p></figcaption></figure>
+<figure class="v" id="提問B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="body full">
 <div class="ask">
@@ -1180,11 +1521,11 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M09.Q2 編號提問"></button></div>
-<figcaption><p class="v-t"><b>M09.Q2</b>編號提問</p><p>一次要回答好幾個問題，例如課後答疑。</p><p hidden>標籤只寫「第一個問題」這種順序。問題一定放在大字裡。</p></figcaption></figure></div></section>
-<section class="view mod" id="M10"><h2>活動<small>M10</small></h2>
-<dl class="fit"><div><dt>適合</dt><dd>講完一個概念，馬上讓學員用自己的例子練習。</dd></div><div><dt>不適合</dt><dd>只是問一個問題，不用動手，改用 <a href="#M09">M09</a> 提問。</dd></div></dl>
-<h3>示範填空</h3><div class="grid three"><figure class="v" id="M10.A4"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 提問 B 編號提問"></button></div>
+<figcaption><p class="v-t"><b>提問 B</b>編號提問</p><p>一次要回答好幾個問題，例如課後答疑。</p><p hidden>標籤只寫「第一個問題」這種順序。問題一定放在大字裡。</p></figcaption></figure></div></section>
+<section class="view mod" id="活動"><h2>活動</h2>
+<dl class="fit"><div><dt>適合</dt><dd>講完一個概念，馬上讓學員用自己的例子練習。</dd></div><div><dt>不適合</dt><dd>只是問一個問題，不用動手，改用「<a href="#提問">提問</a>」。</dd></div></dl>
+<h3>示範填空</h3><div class="grid three"><figure class="v" id="活動A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page mid">
 <div class="h">選一件重複做的事，<b class="k">用一句話寫出來</b></div>
 <div class="body">
@@ -1195,8 +1536,8 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M10.A4 填空句"></button></div>
-<figcaption><p class="v-t"><b>M10.A4</b>填空句</p><p>練習之前，先示範怎麼寫完一句話。</p><p hidden>先看到空格，按一下才出現答案。</p></figcaption></figure></div><h3>個人練習</h3><div class="grid three"><figure class="v" id="M10.A2"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 活動 A 填空句"></button></div>
+<figcaption><p class="v-t"><b>活動 A</b>填空句</p><p>練習之前，先示範怎麼寫完一句話。</p><p hidden>先看到空格，按一下才出現答案。</p></figcaption></figure></div><h3>個人練習</h3><div class="grid three"><figure class="v" id="活動B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="act">
 <div class="pill"><p class="pill-a">個人練習</p><p class="pill-b">4 mins</p></div>
@@ -1211,9 +1552,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M10.A2 換你練習"></button></div>
-<figcaption><p class="v-t"><b>M10.A2</b>換你練習</p><p>學員用自己的工作練習剛學到的東西。</p><p hidden>最多 3 題。最下面留一句，給一時想不到的人。</p></figcaption></figure>
-<figure class="v" id="M10.A6"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 活動 B 換你練習"></button></div>
+<figcaption><p class="v-t"><b>活動 B</b>換你練習</p><p>學員用自己的工作練習剛學到的東西。</p><p hidden>最多 3 題。最下面留一句，給一時想不到的人。</p></figcaption></figure>
+<figure class="v" id="活動C"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="act">
 <div class="pill"><p class="pill-a">個人練習</p><p class="pill-b">2 mins</p></div>
@@ -1226,9 +1567,9 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M10.A6 提示範例"></button></div>
-<figcaption><p class="v-t"><b>M10.A6</b>提示範例</p><p>練習時容易卡住，學員需要抬頭看範例。</p><p hidden>左邊放提示，右邊放範例，練習時一直留在畫面上。</p></figcaption></figure>
-<figure class="v" id="M10.A5"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 活動 C 提示範例"></button></div>
+<figcaption><p class="v-t"><b>活動 C</b>提示範例</p><p>練習時容易卡住，學員需要抬頭看範例。</p><p hidden>左邊放提示，右邊放範例，練習時一直留在畫面上。</p></figcaption></figure>
+<figure class="v" id="活動D"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="sheet-h">寫學習單</div>
 <div class="body tall">
@@ -1245,8 +1586,8 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M10.A5 寫學習單"></button></div>
-<figcaption><p class="v-t"><b>M10.A5</b>寫學習單</p><p>停下來，讓學員填紙本。</p><p hidden>直接畫出學習單的那一格，學員才找得到要寫在哪裡。</p></figcaption></figure></div><h3>同學分享</h3><div class="grid three"><figure class="v" id="M10.A1"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 活動 D 寫學習單"></button></div>
+<figcaption><p class="v-t"><b>活動 D</b>寫學習單</p><p>停下來，讓學員填紙本。</p><p hidden>直接畫出學習單的那一格，學員才找得到要寫在哪裡。</p></figcaption></figure></div><h3>同學分享</h3><div class="grid three"><figure class="v" id="活動E"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="act">
 <div class="pills"><div class="pill"><p class="pill-a">個人思考</p><p class="pill-b">2 mins</p></div><x-shape class="tri" kind="rect" style="clip-path:polygon(0% 0%,100% 50%,0% 100%)"></x-shape><div class="pill"><p class="pill-a">跟同學分享</p><p class="pill-b">3 mins</p></div></div>
@@ -1263,8 +1604,8 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M10.A1 兩段式活動"></button></div>
-<figcaption><p class="v-t"><b>M10.A1</b>兩段式活動</p><p>先自己想，再和同學分享，例如破冰。</p><p hidden>膠囊寫出兩段各幾分鐘，示範答案按一下才出現。</p></figcaption></figure></div><h3>工具實作</h3><div class="grid three"><figure class="v" id="M10.A3"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 活動 E 兩段式活動"></button></div>
+<figcaption><p class="v-t"><b>活動 E</b>兩段式活動</p><p>先自己想，再和同學分享，例如破冰。</p><p hidden>膠囊寫出兩段各幾分鐘，示範答案按一下才出現。</p></figcaption></figure></div><h3>工具實作</h3><div class="grid three"><figure class="v" id="活動F"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="act">
 <div class="pill"><p class="pill-a">個人練習</p><p class="pill-b">10 mins</p></div>
@@ -1280,19 +1621,19 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M10.A3 照步驟練習"></button></div>
-<figcaption><p class="v-t"><b>M10.A3</b>照步驟練習</p><p>學員要打開工具，跟著操作。</p><p hidden>一行一個動作，最多 5 步。</p></figcaption></figure></div></section>
-<section class="view mod" id="M11"><h2>轉場<small>M11</small></h2>
-<dl class="fit"><div><dt>適合</dt><dd>開場、換段和收尾。</dd></div><div><dt>不適合</dt><dd>單元裡面的小段落，用 <a href="#M02.L2">M02.L2</a> 進度清單就夠了。</dd></div></dl>
-<h3>開場</h3><div class="grid three"><figure class="v" id="M11.T1"><div class="pic"><div class="sl" aria-hidden="true"><div class="s cover">
+</div></div><button type="button" data-zoom aria-label="放大 活動 F 照步驟練習"></button></div>
+<figcaption><p class="v-t"><b>活動 F</b>照步驟練習</p><p>學員要打開工具，跟著操作。</p><p hidden>一行一個動作，最多 5 步。</p></figcaption></figure></div></section>
+<section class="view mod" id="轉場"><h2>轉場</h2>
+<dl class="fit"><div><dt>適合</dt><dd>開場、換段和收尾。</dd></div><div><dt>不適合</dt><dd>單元裡面的小段落，用<a href="#重點3B進度">重點 3B 進度</a>就夠了。</dd></div></dl>
+<h3>開場</h3><div class="grid three"><figure class="v" id="轉場A"><div class="pic"><div class="sl" aria-hidden="true"><div class="s cover">
 <div class="cover-b">
 <div class="cover-t">這裡放課程名稱</div>
 <p class="cover-s">副標題或上課時間</p>
 </div>
 <p class="by">講師：朱騏</p>
-</div></div><button type="button" data-zoom aria-label="放大 M11.T1 封面"></button></div>
-<figcaption><p class="v-t"><b>M11.T1</b>封面</p><p>整份簡報的第一頁。</p><p hidden>副標放在主色的色塊裡，只放一行，最多 14 個字。</p></figcaption></figure>
-<figure class="v" id="M11.T2"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 轉場 A 封面"></button></div>
+<figcaption><p class="v-t"><b>轉場 A</b>封面</p><p>整份簡報的第一頁。</p><p hidden>副標放在主色的色塊裡，只放一行，最多 14 個字。</p></figcaption></figure>
+<figure class="v" id="轉場B"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">課程大綱</div>
 <x-shape class="track" kind="rounded"></x-shape>
@@ -1305,8 +1646,8 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M11.T2 課程大綱"></button></div>
-<figcaption><p class="v-t"><b>M11.T2</b>課程大綱</p><p>開場說明整堂課怎麼走。換段時也可以再放一次。</p><p hidden>放 3 到 5 段，超過就拆成兩張。每一段放一張真實照片。名稱用「動詞＋名詞」，每一段字數一樣，例如都寫 4 個字。下面一行問句，一行「動詞＋數量」，也盡量一樣長。時間用橘黃色。黃色方塊是分鐘數，灰色是休息。再放一次時，其他單元退成灰色。</p></figcaption></figure></div><h3>換段</h3><div class="grid three"><figure class="v" id="M11.T3"><div class="pic"><div class="sl" aria-hidden="true"><div class="s chap">
+</div></div><button type="button" data-zoom aria-label="放大 轉場 B 課程大綱"></button></div>
+<figcaption><p class="v-t"><b>轉場 B</b>課程大綱</p><p>開場說明整堂課怎麼走。換段時也可以再放一次。</p><p hidden>放 3 到 5 段，超過就拆成兩張。每一段放一張真實照片。名稱用「動詞＋名詞」，每一段字數一樣，例如都寫 4 個字。下面一行問句，一行「動詞＋數量」，也盡量一樣長。時間用橘黃色。黃色方塊是分鐘數，灰色是休息。再放一次時，其他單元退成灰色。</p></figcaption></figure></div><h3>換段</h3><div class="grid three"><figure class="v" id="轉場C"><div class="pic"><div class="sl" aria-hidden="true"><div class="s chap">
 <div class="photo ph"><span>講師或課堂照片</span></div>
 <div class="panel">
 <p class="panel-n">1</p>
@@ -1314,14 +1655,14 @@ main{padding:24px 20px 72px}
 <p class="panel-d">這個單元要完成的事，寫一句話</p>
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
-</div></div><button type="button" data-zoom aria-label="放大 M11.T3 章節頁"></button></div>
-<figcaption><p class="v-t"><b>M11.T3</b>章節頁</p><p>新單元開始。</p><p hidden>右邊放講師或課堂照片，標題最多兩行。</p></figcaption></figure>
-<figure class="v" id="M11.T4"><div class="pic"><div class="sl" aria-hidden="true"><div class="s chap">
+</div></div><button type="button" data-zoom aria-label="放大 轉場 C 章節頁"></button></div>
+<figcaption><p class="v-t"><b>轉場 C</b>章節頁</p><p>新單元開始。</p><p hidden>右邊放講師或課堂照片，標題最多兩行。</p></figcaption></figure>
+<figure class="v" id="轉場D"><div class="pic"><div class="sl" aria-hidden="true"><div class="s chap">
 <div class="board"><div class="board-t">目標定好了，<br>接下來看 <b class="y">怎麼記下重點</b></div></div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
-</div></div><button type="button" data-zoom aria-label="放大 M11.T4 過場句"></button></div>
-<figcaption><p class="v-t"><b>M11.T4</b>過場句</p><p>單元講完，用一句話帶到下一段。</p><p hidden>整頁只有一句話。</p></figcaption></figure>
-<figure class="v" id="M11.T6"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 轉場 D 過場句"></button></div>
+<figcaption><p class="v-t"><b>轉場 D</b>過場句</p><p>單元講完，用一句話帶到下一段。</p><p hidden>整頁只有一句話。</p></figcaption></figure>
+<figure class="v" id="轉場E"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page mid">
 <div class="h">一場好的會議，有 <b class="k">3 個條件</b></div>
 <div class="body">
@@ -1334,8 +1675,8 @@ main{padding:24px 20px 72px}
 <div class="spot"><p class="spot-t now">會議前</p><p class="spot-t">會議中</p><p class="spot-t">會議後</p></div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M11.T6 側邊位置標"></button></div>
-<figcaption><p class="v-t"><b>M11.T6</b>側邊位置標</p><p>想讓學員隨時知道現在在哪一段。</p><p hidden>現在這一段用主色，和左邊的外框連成一塊，其他段落只留灰字。可以加在任何內頁上。</p></figcaption></figure></div><h3>收尾</h3><div class="grid three"><figure class="v" id="M11.T5"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
+</div></div><button type="button" data-zoom aria-label="放大 轉場 E 側邊位置標"></button></div>
+<figcaption><p class="v-t"><b>轉場 E</b>側邊位置標</p><p>想讓學員隨時知道現在在哪一段。</p><p hidden>現在這一段用主色，和左邊的外框連成一塊，其他段落只留灰字。可以加在任何內頁上。</p></figcaption></figure></div><h3>收尾</h3><div class="grid three"><figure class="v" id="轉場F"><div class="pic"><div class="sl" aria-hidden="true"><div class="s ">
 <div class="page">
 <div class="h">掃描 QR Code，<b class="k">填寫課後問卷</b></div>
 <div class="body">
@@ -1350,8 +1691,8 @@ main{padding:24px 20px 72px}
 </div>
 <p class="foot">課程名稱｜© 知騏然有限公司</p>
 </div>
-</div></div><button type="button" data-zoom aria-label="放大 M11.T5 QR Code 頁"></button></div>
-<figcaption><p class="v-t"><b>M11.T5</b>QR Code 頁</p><p>課後填問卷、領講義或問問題。</p><p hidden>右邊寫掃描之後要做的事，最多 3 件。</p></figcaption></figure></div></section>
+</div></div><button type="button" data-zoom aria-label="放大 轉場 F QR Code 頁"></button></div>
+<figcaption><p class="v-t"><b>轉場 F</b>QR Code 頁</p><p>課後填問卷、領講義或問問題。</p><p hidden>右邊寫掃描之後要做的事，最多 3 件。</p></figcaption></figure></div></section>
 <section class="view rule" id="theme"><h2>配色總覽</h2><p class="lead">版型都一樣，只有主色跟著課程主題換。最上面的按鈕可以把整個網頁換成另一種顏色。</p>
 <div class="trio3"><div class="trio-c" data-theme="green"><h3><i></i>復盤與規劃<small>綠色</small></h3><p>年計畫、月復盤、多工專案管理</p><figure><div class="pic"><div class="sl" aria-hidden="true"><div class="s cover">
 <div class="cover-b">
@@ -1581,7 +1922,7 @@ main{padding:24px 20px 72px}
 </div>
 </div></div></div><figcaption><b>現在</b>：開頭排在同一條線，整組放在正中間</figcaption></figure>
 </div>
-<ol class="rules"><li>單獨一、兩行的字置中，例如標題、提問、圖示下面的字。</li><li>大字配小字時，兩個都靠左，從同一條線開始，整組再放到畫面正中間，例如 <a href="#M09.Q1">M09.Q1</a>。</li><li>上下排在一起的字，從同一條線開始，例如清單、表格的每一欄，和三行以上的句子。</li><li>框跟著最長的那一句縮放，左右留一樣寬，再把整組放到畫面正中間。</li><li>活動頁、封面和章節頁整頁靠左，標題和內容都從左邊開始。</li></ol></details>
+<ol class="rules"><li>單獨一、兩行的字置中，例如標題、提問、圖示下面的字。</li><li>大字配小字時，兩個都靠左，從同一條線開始，整組再放到畫面正中間，例如 <a href="#提問A">提問 A</a>。</li><li>上下排在一起的字，從同一條線開始，例如清單、表格的每一欄，和三行以上的句子。</li><li>框跟著最長的那一句縮放，左右留一樣寬，再把整組放到畫面正中間。</li><li>活動頁、封面和章節頁整頁靠左，標題和內容都從左邊開始。</li></ol></details>
 <details class="fold"><summary>這些標準從哪裡來</summary>
 <ul class="src">
 <li>16:9 的簡報，四周留白大約是畫面寬的 1/20，也就是 5%：<a href="https://blog.infodiagram.com/2022/07/design-ppt-tips-slide-margins-white-space.html">infoDiagram</a></li>
@@ -1637,7 +1978,7 @@ main{padding:24px 20px 72px}
 </main>
 </div>
 <dialog aria-label="放大版型"><div class="dlg-b"><p class="v-t"></p><button type="button">關閉</button></div><div class="dlg-s"></div><div class="dlg-d"><div><b>什麼時候用</b><p></p></div><div><b>製作時注意</b><p></p></div></div></dialog>
-<script type="application/json" id="data">[["M01.S1", "步驟卡", "第一次介紹整個流程，讓學員知道總共有幾步。", "步驟 Step 流程總覽 講述法 條列 放 2 到 3 步，卡片中間用三角箭頭。超過 3 步就拆成兩頁。 介紹一個流程有哪幾步"], ["M01.S4", "直式流程", "每一步都有名稱和一句說明，橫的放不下。", "步驟 Step 流程總覽 講述法 條列 由上往下排，最多 3 步。每句說明都要一行寫完。"], ["M01.S2", "步驟進度", "開始細講其中一步。", "步驟 Step 單步說明 講述法 條列 複製上一張，正在講的卡片加主色框，其他卡片退成灰色。"], ["M01.S3", "步驟實例", "一頁講完一步，還要看到實際例子。", "步驟 Step 單步說明 講述法 條列 左邊是走到第幾步，中間寫重點，右邊放真實例子。"], ["M02.L1", "編號清單", "還沒開始講，先讓學員看到全部。", "清單 List 整組總覽 講述法 條列 每一項一樣重要，所以全部用黑色編號和黑框。字從同一條線開始，框跟著最長的那一句。5 項時加上 five，每列會矮一點。"], ["M02.L3", "打勾回顧", "單元結束，把講過的條件再確認一次。", "清單 List 整組總覽 講述法 條列 項目要和前面的總覽一模一樣。"], ["M02.L2", "進度清單", "同一張清單要分好幾頁講，每講一項就回來一次。", "清單 List 逐項進度 講述法 條列 整張清單只有一項有顏色，其他退成灰色。 告訴學員現在講到第幾項"], ["M02.L4", "名詞說明", "一次介紹一組名詞。左邊放名詞，右邊放一句白話。", "清單 List 名詞例句 講述法 條列 最多 5 列，每句說明都要一行寫完。只有名詞加框，說明不加框。 解釋一組名詞"], ["M02.L5", "例句清單", "連續唸幾個例子給學員聽。", "清單 List 名詞例句 講述法 條列 最多 3 句，每句只標出要注意的那幾個字。"], ["M03.C1", "圖示卡", "3 個重點，每個一句話就講完。", "重點卡 Card 圖示卡片 講述法 條列 卡片一樣寬、一樣高，高度跟著字最多的那一張。圖示對齊同一條線。 讓學員記住 2、3 個重點"], ["M03.C2", "大圖示", "只有 2 樣東西，要學員記住。", "重點卡 Card 圖示卡片 講述法 條列 圖示放大，下面只寫一句話。兩個圖示中間隔 120px，不要拉到畫面兩邊。"], ["M03.C3", "六格卡", "剛好有 6 個平行的理由或特徵。", "重點卡 Card 文字卡片 講述法 條列 每格放一個詞，加一句短說明，不放圖示。"], ["M04.V1", "左右對照", "可以這樣做和不要這樣做，放在同一頁比。", "對照 Versus 對錯對照 講述法 關係 要學員照做的那一邊用主色框，另一邊用灰框加打叉。 比較做對和做錯"], ["M04.V2", "前後長條", "比較以前和現在，時間怎麼分配。", "對照 Versus 前後對照 講述法 關係 長條要照真實比例畫。太窄的色塊不放字，用下方圖例說明。"], ["M04.V3", "改寫對照", "一句一句示範怎麼改。", "對照 Versus 前後對照 講述法 關係 左邊是原本的，右邊是改好的，最多 3 組。"], ["M05.G1", "進出流程", "說明放進什麼、中間做什麼、出來什麼。", "圖解 Graph 流程圖 講述法 關係 中間的主色色塊只寫一個動作。 說明東西怎麼變成另一個東西"], ["M05.G4", "循環圖", "做完最後一步，會回到第一步。", "圖解 Graph 流程圖 講述法 關係 放 4 步，照順時針排。"], ["M05.G2", "範圍縮小", "題目太大，示範怎麼挑出一小塊來做。", "圖解 Graph 層級圖 講述法 關係 留下的那一格用主色，箭頭要對準它。 把太大的題目縮小"], ["M05.G3", "金字塔", "東西有上下層，下面撐住上面。", "圖解 Graph 層級圖 講述法 關係 最多 3 層，只有要強調的那一層用主色。"], ["M05.G5", "樹狀圖", "一個東西拆成好幾個部分。", "圖解 Graph 層級圖 講述法 關係 最多 5 個部分，每個部分後面接一句短說明。"], ["M05.G6", "概念圖", "現成的圖畫不出這個關係，例如分岔、合流、接力。", "圖解 Graph 概念圖 講述法 關係 白底黑線，只有一個主色的主角。"], ["M06.E1", "原文", "先讓學員看完整份資料，還不講重點。", "材料 Evidence 文字表格 講述法 實例 每一行前面加代號，後面才能指著講。 先讓學員看完整份資料"], ["M06.E2", "圈選原文", "接在原文後面，指出正在講的那幾行。", "材料 Evidence 文字表格 講述法 實例 一頁只圈一處。左邊放原文，右邊寫一句說明。 指出資料裡的某幾行"], ["M06.E3", "表格", "整理好的成果，或要學員找出哪一格有問題。", "材料 Evidence 文字表格 講述法 實例 只有一格用黃底，按一下才出現。欄寬跟著最長的字，每一欄從同一條線開始。"], ["M06.E4", "圖片標示", "指著圖片的某一塊講。", "材料 Evidence 圖片截圖 講述法 實例 正在講的那一塊保持原樣，其他地方蓋上灰色。 指出圖片的某一塊"], ["M06.E5", "整頁圖片", "手寫稿、書頁或網頁截圖，直接放大給學員看。", "材料 Evidence 圖片截圖 講述法 實例 整張圖都要看得到，不要裁掉邊。 把一張照片或截圖放大看"], ["M07.P1", "引言", "引用別人說過的一句話。", "人物 People 單人介紹 講述法 實例 放人物照片、姓名和身分，話最多三行。"], ["M07.P3", "人物說明", "介紹作者、專家或案例主角。", "人物 People 單人介紹 講述法 實例 左邊放照片，右邊放 2 到 3 段話。只有一句話時，改用 M07.P1 引言。 介紹作者或案例主角"], ["M07.P2", "對話泡泡", "列出幾個人的說法，帶出學員的處境。", "人物 People 多人對話 講述法 實例 一次出現一句，要強調的那一句用主色。"], ["M08.D1", "指令示範", "切到工具現場示範之前。", "指令 Demo 現場示範 講述法 實例 上面放真實截圖，下面放要輸入的那句話，一個字都不改。 示範要對 AI 說什麼"], ["M08.D2", "缺漏標示", "示範完，指出這句指令漏掉的要求。", "指令 Demo 現場示範 講述法 實例 虛線框代表還沒寫進去的東西。"], ["M08.D3", "填空指令", "給學員一段可以套用的指令。", "指令 Demo 學員套用 講述法 實例 先看填空版，按一下再出現填好的例子。兩段字從同一條線開始。"], ["M08.D4", "長指令", "要讓學員看到一段完整的長指令。", "指令 Demo 學員套用 講述法 實例 分兩欄放，小標題用主色。字會比較小，請學員同時看學習單。"], ["M09.Q1", "大字提問", "全班一起想一個問題。", "提問 Question 全班提問 互動法 互動法 一頁只問一題，最關鍵的那幾個字用主色。要補充一句話時，放進大字下面的灰色泡泡。 丟一個問題，停下來等"], ["M09.Q2", "編號提問", "一次要回答好幾個問題，例如課後答疑。", "提問 Question 全班提問 互動法 互動法 標籤只寫「第一個問題」這種順序。問題一定放在大字裡。"], ["M10.A4", "填空句", "練習之前，先示範怎麼寫完一句話。", "活動 Activity 示範填空 互動法 互動法 先看到空格，按一下才出現答案。"], ["M10.A2", "換你練習", "學員用自己的工作練習剛學到的東西。", "活動 Activity 個人練習 互動法 互動法 最多 3 題。最下面留一句，給一時想不到的人。 讓學員自己練習"], ["M10.A6", "提示範例", "練習時容易卡住，學員需要抬頭看範例。", "活動 Activity 個人練習 互動法 互動法 左邊放提示，右邊放範例，練習時一直留在畫面上。 練習時把範例留在畫面上"], ["M10.A5", "寫學習單", "停下來，讓學員填紙本。", "活動 Activity 個人練習 互動法 互動法 直接畫出學習單的那一格，學員才找得到要寫在哪裡。"], ["M10.A1", "兩段式活動", "先自己想，再和同學分享，例如破冰。", "活動 Activity 同學分享 互動法 互動法 膠囊寫出兩段各幾分鐘，示範答案按一下才出現。"], ["M10.A3", "照步驟練習", "學員要打開工具，跟著操作。", "活動 Activity 工具實作 互動法 互動法 一行一個動作，最多 5 步。 讓學員跟著操作工具"], ["M11.T1", "封面", "整份簡報的第一頁。", "轉場 Transition 開場 開場、換段、收尾 開場、換段、收尾 副標放在主色的色塊裡，只放一行，最多 14 個字。"], ["M11.T2", "課程大綱", "開場說明整堂課怎麼走。換段時也可以再放一次。", "轉場 Transition 開場 開場、換段、收尾 開場、換段、收尾 放 3 到 5 段，超過就拆成兩張。每一段放一張真實照片。名稱用「動詞＋名詞」，每一段字數一樣，例如都寫 4 個字。下面一行問句，一行「動詞＋數量」，也盡量一樣長。時間用橘黃色。黃色方塊是分鐘數，灰色是休息。再放一次時，其他單元退成灰色。 開場介紹整堂課怎麼走"], ["M11.T3", "章節頁", "新單元開始。", "轉場 Transition 換段 開場、換段、收尾 開場、換段、收尾 右邊放講師或課堂照片，標題最多兩行。 換到下一個單元"], ["M11.T4", "過場句", "單元講完，用一句話帶到下一段。", "轉場 Transition 換段 開場、換段、收尾 開場、換段、收尾 整頁只有一句話。"], ["M11.T6", "側邊位置標", "想讓學員隨時知道現在在哪一段。", "轉場 Transition 換段 開場、換段、收尾 開場、換段、收尾 現在這一段用主色，和左邊的外框連成一塊，其他段落只留灰字。可以加在任何內頁上。"], ["M11.T5", "QR Code 頁", "課後填問卷、領講義或問問題。", "轉場 Transition 收尾 開場、換段、收尾 開場、換段、收尾 右邊寫掃描之後要做的事，最多 3 件。 請學員掃 QR Code 填問卷"]]</script>
+<script type="application/json" id="data">{"find": [["步驟", "全部版型", "把有先後順序的事拆開，一步一步講。", "", ""], ["重點", "全部版型", "幾件一樣重要的事，讓人看到總共有幾個。", "", ""], ["對照", "全部版型", "把兩邊放在一起比，差別自己會跑出來。", "", ""], ["關係", "全部版型", "把東西和東西之間的關係畫出來。", "", ""], ["材料", "全部版型", "把真實的文件、圖片放上來，讓學員自己看。", "", ""], ["人物", "全部版型", "用一個人說的話，帶出觀點或處境。", "", ""], ["指令", "全部版型", "讓學員看到要對 AI 輸入什麼。", "", ""], ["提問", "全部版型", "把問題丟給學員，然後停下來等。", "", ""], ["活動", "全部版型", "學員動手的時間。寫清楚要做什麼、做多久。", "", ""], ["轉場", "全部版型", "讓學員知道課程走到哪裡了。", "", ""], ["步驟 1", "1 步", "步驟實例", "", "步驟11步 1步"], ["步驟 2", "2 步", "步驟卡", "", "步驟22步 2步"], ["步驟 3", "3 步", "步驟卡、直式流程", "", "步驟33步 3步"], ["步驟 4", "4 步", "四步橫排、直排配例子", "", "步驟44步 4步"], ["步驟 5", "5 步", "五步橫排、直排配例子", "", "步驟55步 5步"], ["步驟 6", "6 步", "六步兩排", "", "步驟66步 6步"], ["重點 1", "1 個", "大字、一段話", "", "重點11個 1個"], ["重點 2", "2 個", "大圖示、圖示卡、編號清單、名詞說明", "", "重點22個 2個"], ["重點 3", "3 個", "圖示卡、編號清單、名詞說明、例句清單", "", "重點33個 3個"], ["重點 4", "4 個", "編號清單、四格卡、名詞說明", "", "重點44個 4個"], ["重點 5", "5 個", "編號清單、名詞說明", "", "重點55個 5個"], ["重點 6", "6 個", "六格卡", "", "重點66個 6個"], ["對照 2", "2 邊", "左右對照、前後長條、改寫對照、兩邊並列", "", "對照22邊 2邊"], ["對照 3", "3 邊以上", "表格", "", "對照33邊以上 3邊以上"], ["步驟 1A", "步驟實例", "一頁講完一步，還要看到實際例子。", "1 步 講述法 左邊是走到第幾步，中間寫重點，右邊放真實例子。", "步驟1A 1步 M01.S3"], ["步驟 2A", "步驟卡", "整件事只有 2 步，每一步畫得出圖示。", "2 步 講述法 卡片比 3 步的寬，中間用三角箭頭。", "步驟2A 2步 "], ["步驟 3A", "步驟卡", "第一次介紹整個流程，每一步畫得出圖示。", "3 步 講述法 卡片中間用三角箭頭，標題最多兩行。 介紹一個流程有哪幾步", "步驟3A 3步 M01.S1"], ["步驟 3B", "直式流程", "每一步都有名稱和一句說明，橫的放不下。", "3 步 講述法 由上往下排，最多 3 步。每句說明都要一行寫完。", "步驟3B 3步 M01.S4"], ["步驟 4A", "四步橫排", "4 步的流程，每一步畫得出圖示。", "4 步 講述法 卡片比較窄，做什麼一行最多 7 個字，補充一行最多 8 個字。", "步驟4A 4步 "], ["步驟 4B", "直排配例子", "4 步的流程，每一步都要配一個例子。", "4 步 講述法 左邊寫做什麼，右邊寫例子。例子從同一條線開始，一行寫完。", "步驟4B 4步 "], ["步驟 5A", "五步橫排", "5 步的流程，先讓人看到全部。", "5 步 講述法 名稱和補充一行最多 8 個字。每一段開頭都可以放一次，當成進度。", "步驟5A 5步 "], ["步驟 5B", "直排配例子", "5 步的流程，每一步都要配一個例子。", "5 步 講述法 左邊寫做什麼，右邊寫例子。例子從同一條線開始，一行寫完。", "步驟5B 5步 "], ["步驟 6A", "六步兩排", "6 步的操作流程，一頁看完。", "6 步 講述法 由左到右、由上到下讀。每一步最多兩行，一行 9 個字。", "步驟6A 6步 "], ["步驟 3A 進度", "步驟進度", "開始細講其中一步。", " 講述法 複製上一張，正在講的卡片加主色框，其他卡片退成灰色。", "步驟3A進度  M01.S2"], ["步驟 5A 進度", "五步進度", "每一段開頭放一次，讓人知道現在在第幾步。", " 講述法 正在講的那一步用主色，其他退成灰色。", "步驟5A進度  "], ["步驟 5A 回顧", "五步回顧", "全部講完，再複習一次。", " 講述法 編號換成打勾，名稱要和前面的總覽一模一樣。 複習整個流程", "步驟5A回顧  "], ["重點 1A", "大字", "整頁只講一句話，而且很短。", "1 個 講述法 一行最多 12 個字，最多 3 行。要補充一句話時，放進大字下面的灰色泡泡。", "重點1A 1個 "], ["重點 1B", "一段話", "整頁只講一句話，但是比較長。", "1 個 講述法 一行最多 18 個字，最多 4 行。只把最關鍵的幾個字標成主色。", "重點1B 1個 "], ["重點 2A", "大圖示", "只有 2 樣東西，要學員記住。", "2 個 講述法 圖示放大，下面只寫一句話。兩個圖示中間隔 120px，不要拉到畫面兩邊。", "重點2A 2個 M03.C2"], ["重點 2B", "圖示卡", "2 個重點，每個還要配一句說明。", "2 個 講述法 卡片比 3 個的寬，說明最多兩行。", "重點2B 2個 "], ["重點 2C", "編號清單", "2 句話，畫不出圖示。", "2 個 講述法 全部用黑色編號和黑框。字從同一條線開始。", "重點2C 2個 "], ["重點 2D", "名詞說明", "2 個名詞，各配一句白話。", "2 個 講述法 只有名詞加框，說明不加框。", "重點2D 2個 "], ["重點 3A", "圖示卡", "3 個重點，每個一句話就講完。", "3 個 講述法 卡片一樣寬、一樣高，高度跟著字最多的那一張。圖示對齊同一條線。 讓學員記住 3 個重點", "重點3A 3個 M03.C1"], ["重點 3B", "編號清單", "還沒開始講，先讓學員看到全部。", "3 個 講述法 每一項一樣重要，所以全部用黑色編號和黑框。字從同一條線開始，框跟著最長的那一句。", "重點3B 3個 M02.L1"], ["重點 3C", "名詞說明", "3 個名詞，各配一句白話。", "3 個 講述法 只有名詞加框，說明不加框。每句說明都要一行寫完。", "重點3C 3個 "], ["重點 3D", "例句清單", "連續唸幾個例子給學員聽。", "3 個 講述法 最多 3 句，每句只標出要注意的那幾個字。", "重點3D 3個 M02.L5"], ["重點 4A", "編號清單", "4 句話，先讓人看到全部。", "4 個 講述法 全部用黑色編號和黑框。字從同一條線開始。", "重點4A 4個 "], ["重點 4B", "四格卡", "4 個重點，每個畫得出圖示，還有一句說明。", "4 個 講述法 兩排兩欄，圖示在左邊。說明最多兩行，一行 12 個字。", "重點4B 4個 "], ["重點 4C", "名詞說明", "4 個名詞，各配一句白話。", "4 個 講述法 只有名詞加框，說明不加框。每句說明都要一行寫完。", "重點4C 4個 "], ["重點 5A", "編號清單", "5 句話，先讓人看到全部。", "5 個 講述法 外層加上 five，每列會矮一點。超過 5 句就拆成兩頁。", "重點5A 5個 "], ["重點 5B", "名詞說明", "5 個名詞，各配一句白話。", "5 個 講述法 每句說明都要一行寫完。只有名詞加框，說明不加框。 解釋一組名詞", "重點5B 5個 M02.L4"], ["重點 6A", "六格卡", "剛好有 6 個平行的理由或特徵。", "6 個 講述法 每格放一個詞，加一句短說明，不放圖示。沒有說明時，格子會矮一點。", "重點6A 6個 M03.C3"], ["重點 3B 進度", "進度清單", "同一張清單要分好幾頁講，每講一項就回來一次。", " 講述法 整張清單只有一項有顏色，其他退成灰色。幾項的清單都能用。 告訴學員現在講到第幾項", "重點3B進度  M02.L2"], ["重點 3B 回顧", "打勾回顧", "單元結束，把講過的條件再確認一次。", " 講述法 項目要和前面的總覽一模一樣。", "重點3B回顧  M02.L3"], ["對照 2A", "左右對照", "可以這樣做和不要這樣做，放在同一頁比。", "2 邊 講述法 要學員照做的那一邊用主色框，另一邊用灰框加打叉。 比較做對和做錯", "對照2A 2邊 M04.V1"], ["對照 2B", "前後長條", "比較以前和現在，時間怎麼分配。", "2 邊 講述法 長條要照真實比例畫。太窄的色塊不放字，用下方圖例說明。", "對照2B 2邊 M04.V2"], ["對照 2C", "改寫對照", "一句一句示範怎麼改。", "2 邊 講述法 左邊是原本的，右邊是改好的，最多 3 組。", "對照2C 2邊 M04.V3"], ["對照 2D", "兩邊並列", "兩種做法、兩個人或兩個時期，沒有誰對誰錯。", "2 邊 講述法 兩邊用一樣的黑框和標題底色，不打勾也不打叉。 比較兩種不同的做法", "對照2D 2邊 "], ["對照 3A", "表格", "要比 3 種以上，或要找出哪一格有問題。", "3 邊以上 講述法 只有一格用黃底，按一下才出現。欄寬跟著最長的字，每一欄從同一條線開始。", "對照3A 3邊以上 M06.E3"], ["關係 A", "進出流程", "說明放進什麼、中間做什麼、出來什麼。", "流程圖 講述法 中間的主色色塊只寫一個動作。 說明東西怎麼變成另一個東西", "關係A 流程圖 M05.G1"], ["關係 B", "循環圖", "做完最後一步，會回到第一步。", "流程圖 講述法 放 4 步，照順時針排。", "關係B 流程圖 M05.G4"], ["關係 C", "範圍縮小", "題目太大，示範怎麼挑出一小塊來做。", "層級圖 講述法 留下的那一格用主色，箭頭要對準它。 把太大的題目縮小", "關係C 層級圖 M05.G2"], ["關係 D", "金字塔", "東西有上下層，下面撐住上面。", "層級圖 講述法 最多 3 層，只有要強調的那一層用主色。", "關係D 層級圖 M05.G3"], ["關係 E", "樹狀圖", "一個東西拆成好幾個部分。", "層級圖 講述法 最多 5 個部分，每個部分後面接一句短說明。", "關係E 層級圖 M05.G5"], ["關係 F", "包圍圖", "外面的東西會影響裡面的，一層包一層。", "層級圖 講述法 最多 3 層，最裡面的主角用主色。 說明外面怎麼影響裡面", "關係F 層級圖 "], ["關係 G", "概念圖", "現成的圖畫不出這個關係，例如分岔、合流、接力。", "概念圖 講述法 白底黑線，只有一個主色的主角。", "關係G 概念圖 M05.G6"], ["材料 A", "原文", "先讓學員看完整份資料，還不講重點。", "文字 講述法 每一行前面加代號，後面才能指著講。 先讓學員看完整份資料", "材料A 文字 M06.E1"], ["材料 B", "圈選原文", "接在原文後面，指出正在講的那幾行。", "文字 講述法 一頁只圈一處。左邊放原文，右邊寫一句說明。 指出資料裡的某幾行", "材料B 文字 M06.E2"], ["材料 C", "圖片標示", "指著圖片的某一塊講。", "圖片截圖 講述法 正在講的那一塊保持原樣，其他地方蓋上灰色。 指出圖片的某一塊", "材料C 圖片截圖 M06.E4"], ["材料 D", "整頁圖片", "手寫稿、書頁或網頁截圖，直接放大給學員看。", "圖片截圖 講述法 整張圖都要看得到，不要裁掉邊。 把一張照片或截圖放大看", "材料D 圖片截圖 M06.E5"], ["人物 A", "引言", "引用別人說過的一句話。", "單人介紹 講述法 放人物照片、姓名和身分，話最多三行。", "人物A 單人介紹 M07.P1"], ["人物 B", "人物說明", "介紹作者、專家或案例主角。", "單人介紹 講述法 左邊放照片，右邊放 2 到 3 段話。只有一句話時，改用人物 A。 介紹作者或案例主角", "人物B 單人介紹 M07.P3"], ["人物 C", "對話泡泡", "列出幾個人的說法，帶出學員的處境。", "多人對話 講述法 一次出現一句，要強調的那一句用主色。", "人物C 多人對話 M07.P2"], ["指令 A", "指令示範", "切到工具現場示範之前。", "現場示範 講述法 上面放真實截圖，下面放要輸入的那句話，一個字都不改。沒有截圖時，只放那句話。 示範要對 AI 說什麼", "指令A 現場示範 M08.D1"], ["指令 B", "缺漏標示", "示範完，指出這句指令漏掉的要求。", "現場示範 講述法 虛線框代表還沒寫進去的東西。", "指令B 現場示範 M08.D2"], ["指令 C", "填空指令", "給學員一段可以套用的指令。", "學員套用 講述法 先看填空版，按一下再出現填好的例子。兩段字從同一條線開始。", "指令C 學員套用 M08.D3"], ["指令 D", "長指令", "要讓學員看到一段完整的長指令。", "學員套用 講述法 短句多就分兩欄，長句多就不分欄。小標題用主色。字會比較小，請學員同時看學習單。", "指令D 學員套用 M08.D4"], ["提問 A", "大字提問", "全班一起想一個問題。", "全班提問 互動法 一頁只問一題，最關鍵的那幾個字用主色。要補充一句話時，放進大字下面的灰色泡泡。 丟一個問題，停下來等", "提問A 全班提問 M09.Q1"], ["提問 B", "編號提問", "一次要回答好幾個問題，例如課後答疑。", "全班提問 互動法 標籤只寫「第一個問題」這種順序。問題一定放在大字裡。", "提問B 全班提問 M09.Q2"], ["活動 A", "填空句", "練習之前，先示範怎麼寫完一句話。", "示範填空 互動法 先看到空格，按一下才出現答案。", "活動A 示範填空 M10.A4"], ["活動 B", "換你練習", "學員用自己的工作練習剛學到的東西。", "個人練習 互動法 最多 3 題。最下面留一句，給一時想不到的人。 讓學員自己練習", "活動B 個人練習 M10.A2"], ["活動 C", "提示範例", "練習時容易卡住，學員需要抬頭看範例。", "個人練習 互動法 左邊放提示，右邊放範例，練習時一直留在畫面上。 練習時把範例留在畫面上", "活動C 個人練習 M10.A6"], ["活動 D", "寫學習單", "停下來，讓學員填紙本。", "個人練習 互動法 直接畫出學習單的那一格，學員才找得到要寫在哪裡。", "活動D 個人練習 M10.A5"], ["活動 E", "兩段式活動", "先自己想，再和同學分享，例如破冰。", "同學分享 互動法 膠囊寫出兩段各幾分鐘，示範答案按一下才出現。", "活動E 同學分享 M10.A1"], ["活動 F", "照步驟練習", "學員要打開工具，跟著操作。", "工具實作 互動法 一行一個動作，最多 5 步。 讓學員跟著操作工具", "活動F 工具實作 M10.A3"], ["轉場 A", "封面", "整份簡報的第一頁。", "開場 開場、換段、收尾 副標放在主色的色塊裡，只放一行，最多 14 個字。", "轉場A 開場 M11.T1"], ["轉場 B", "課程大綱", "開場說明整堂課怎麼走。換段時也可以再放一次。", "開場 開場、換段、收尾 放 3 到 5 段，超過就拆成兩張。每一段放一張真實照片。名稱用「動詞＋名詞」，每一段字數一樣，例如都寫 4 個字。下面一行問句，一行「動詞＋數量」，也盡量一樣長。時間用橘黃色。黃色方塊是分鐘數，灰色是休息。再放一次時，其他單元退成灰色。 開場介紹整堂課怎麼走", "轉場B 開場 M11.T2"], ["轉場 C", "章節頁", "新單元開始。", "換段 開場、換段、收尾 右邊放講師或課堂照片，標題最多兩行。 換到下一個單元", "轉場C 換段 M11.T3"], ["轉場 D", "過場句", "單元講完，用一句話帶到下一段。", "換段 開場、換段、收尾 整頁只有一句話。", "轉場D 換段 M11.T4"], ["轉場 E", "側邊位置標", "想讓學員隨時知道現在在哪一段。", "換段 開場、換段、收尾 現在這一段用主色，和左邊的外框連成一塊，其他段落只留灰字。可以加在任何內頁上。", "轉場E 換段 M11.T6"], ["轉場 F", "QR Code 頁", "課後填問卷、領講義或問問題。", "收尾 開場、換段、收尾 右邊寫掃描之後要做的事，最多 3 件。 請學員掃 QR Code 填問卷", "轉場F 收尾 M11.T5"]], "old": {"M01.S3": "步驟1A", "M01.S1": "步驟3A", "M01.S4": "步驟3B", "M01.S2": "步驟3A進度", "M03.C2": "重點2A", "M03.C1": "重點3A", "M02.L1": "重點3B", "M02.L5": "重點3D", "M02.L4": "重點5B", "M03.C3": "重點6A", "M02.L2": "重點3B進度", "M02.L3": "重點3B回顧", "M04.V1": "對照2A", "M04.V2": "對照2B", "M04.V3": "對照2C", "M06.E3": "對照3A", "M05.G1": "關係A", "M05.G4": "關係B", "M05.G2": "關係C", "M05.G3": "關係D", "M05.G5": "關係E", "M05.G6": "關係G", "M06.E1": "材料A", "M06.E2": "材料B", "M06.E4": "材料C", "M06.E5": "材料D", "M07.P1": "人物A", "M07.P3": "人物B", "M07.P2": "人物C", "M08.D1": "指令A", "M08.D2": "指令B", "M08.D3": "指令C", "M08.D4": "指令D", "M09.Q1": "提問A", "M09.Q2": "提問B", "M10.A4": "活動A", "M10.A2": "活動B", "M10.A6": "活動C", "M10.A5": "活動D", "M10.A1": "活動E", "M10.A3": "活動F", "M11.T1": "轉場A", "M11.T2": "轉場B", "M11.T3": "轉場C", "M11.T4": "轉場D", "M11.T6": "轉場E", "M11.T5": "轉場F", "M01": "步驟", "M02": "重點", "M03": "重點", "M04": "對照", "M05": "關係", "M06": "材料", "M07": "人物", "M08": "指令", "M09": "提問", "M10": "活動", "M11": "轉場"}}</script>
 <script>
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)], root = document.documentElement;
 
@@ -1647,13 +1988,15 @@ $$('.sl').forEach(e => ro.observe(e));
 
 // 左邊選，右邊看：網址的 # 決定右邊放哪一頁
 const views = $$('.view'), links = $$('.side a');
+const DATA = JSON.parse($('#data').textContent), FIND = DATA.find;
+const name = h => { try { h = decodeURIComponent(h); } catch (x) {} return DATA.old[h] || h; };   // 以前的編號換成現在的
 function go(h) {
-  const e = document.getElementById(h), view = e?.closest('.view') || $('#home'), fig = e?.closest('.v');
+  const e = document.getElementById(name(h)), view = e?.closest('.view') || $('#home'), fig = e?.closest('.v');
   views.forEach(v => v.hidden = v !== view);
-  links.forEach(a => a.hash === '#' + view.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  links.forEach(a => name(a.hash.slice(1)) === view.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('.back').hidden = view.id === 'home';
   $$('.v.hit').forEach(x => x.classList.remove('hit'));
-  if (fig) { fig.classList.add('hit'); fig.scrollIntoView({ block: 'center' }); } else scrollTo(0, 0);
+  if (fig) { fig.classList.add('hit'); fig.scrollIntoView({ block: 'center' }); } else if (e && e !== view) e.scrollIntoView(); else scrollTo(0, 0);
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
@@ -1665,15 +2008,15 @@ document.addEventListener('click', e => {
 addEventListener('popstate', () => go(location.hash.slice(1)));
 
 // 搜尋：編號和名稱優先，再看使用時機，最後看其他說明
-const FIND = JSON.parse($('#data').textContent), box = $('.seek input'), out = $('.seek-r');
+const box = $('.seek input'), out = $('.seek-r');
 const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 const clear = () => { box.value = ''; out.hidden = true; };
-const score = (f, words) => words.reduce((n, w) => { const k = f.findIndex(t => t.toLowerCase().includes(w)); return k < 0 ? -99 : n + 4 - k; }, 0);
+const score = (f, words) => words.reduce((n, w) => { const k = [f[0] + ' ' + f[4], ...f.slice(1, 4)].findIndex(t => t.toLowerCase().includes(w)); return k < 0 ? -99 : n + 4 - k; }, 0);
 const find = () => {
   const words = box.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) { out.hidden = true; return; }
   const hit = FIND.map(f => [f, score(f, words)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).map(x => x[0]);
-  out.innerHTML = hit.slice(0, 4).map(f => `<a href="#${f[0]}"><span><b>${f[0]}</b>${esc(f[1])}</span><small>${esc(f[2])}</small></a>`).join('')
+  out.innerHTML = hit.slice(0, 4).map(f => `<a href="#${f[0].replaceAll(' ', '')}"><span><b>${f[0]}</b>${esc(f[1])}</span><small>${esc(f[2])}</small></a>`).join('')
     + (hit.length > 4 ? `<p>還有 ${hit.length - 4} 個，多打幾個字會更準</p>` : hit.length ? '' : '<p>找不到，換一個詞試試看</p>');
   out.hidden = false;
 };
