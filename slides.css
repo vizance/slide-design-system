@@ -4,7 +4,7 @@
    page 內容高過 540，標題的框從 y 96 開始；page mid 內容 301 到 540，從 152 開始；page low 內容 300 以下，從 208 開始。
    標題兩行（two）時，mid 是內容 301 到 420，其他一樣。同一張清單連續出現時高度相同，標題不會跳。
    間距：沒有框的圖示，中間隔 120px；有框的卡片隔 64px；中間有箭頭時，箭頭兩邊各隔 32px 以內。
-   字級：24 頁尾、32 大綱小字、36 標籤、40 說明、48 內文、64 內容裡最大的字、88 標題、104 章節、132 大字。
+   字級：24 頁尾、32 大綱小字、36 標籤、40 說明、48 內文、64 內容裡最大的字、88 標題、104 章節、132 大字、240 單獨一個大數字。
    標題是內文的 1.8 倍，同一頁的內容不能比 64 大，這樣標題才會最先被看到。
    標題一行最多 18 個字，超過就在句子中間斷成兩行，外層加 two。
    主色有 3 種，看這堂課教什麼（themes.json）：綠是復盤與規劃，紫是 AI，藍是筆記與學習。一份簡報只用一種。
@@ -459,3 +459,221 @@ b{font-weight:700}
 .duo-c.one .duo-h,.duo-c.one .duo-p{margin:0;line-height:56px}
 /* 六格卡，每格只有一個詞 */
 .six.bare .six-c{height:200px;padding-top:64px}
+
+/* 1 步：大編號，下面的圓點是全部有幾步、現在到第幾步 */
+.solo{display:flex;align-items:center;gap:96px}
+.solo-n{width:320px;height:320px;border-radius:160px;background:var(--main);color:var(--paper);font-size:132px;font-weight:700;line-height:320px;text-align:center}
+.solo-t{font-size:64px;font-weight:700;line-height:100px}
+.solo-p{margin-top:40px;display:flex;align-items:center;gap:20px}
+.solo-d{width:40px;height:40px;border-radius:20px;background:var(--off)}
+.solo-d.now{background:var(--main)}
+.solo-k{margin-left:16px;font-size:40px;font-weight:500;line-height:60px;color:var(--gray-text)}
+/* 1 步：前一步、這一步、下一步 */
+.near{display:flex;align-items:center;gap:24px}
+.near-s{width:400px;height:280px;box-sizing:border-box;border-radius:24px;box-shadow:inset 0 0 0 4px var(--off);padding-top:64px;text-align:center;color:var(--off-text)}
+.near-m{width:700px;height:440px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 6px var(--main);padding-top:72px;text-align:center}
+.near-k{font-size:40px;font-weight:500;line-height:60px}
+.near-t{margin-top:12px;font-size:48px;font-weight:700;line-height:76px}
+.near-m .near-k{font-weight:700;color:var(--main)}
+.near-m .near-t{font-size:64px;line-height:96px}
+.near-d{margin-top:20px;font-size:40px;font-weight:500;line-height:60px}
+/* 2 步：先做這個，再做那個 */
+.then{display:flex;flex-direction:column}
+.then-r{display:flex;align-items:center;gap:56px}
+.then-n{width:176px;height:176px;border-radius:88px;background:var(--ink);color:var(--paper);font-size:64px;font-weight:700;line-height:176px;text-align:center}
+.then-t{font-size:64px;font-weight:700;line-height:100px}
+.then-a{margin:24px 0 24px 62px;width:52px;height:34px;background:var(--ink)}
+/* 2 步：確認過，才能做第二步 */
+.gate{display:flex;align-items:center;gap:24px}
+.gate-c{width:560px;height:320px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding-top:80px;text-align:center}
+.gate-t{font-size:48px;font-weight:700;line-height:76px}
+.gate-d{margin-top:16px;font-size:40px;font-weight:500;line-height:60px;color:var(--gray-text)}
+.gate-m{width:340px;height:340px;box-sizing:border-box;border-radius:170px;background:var(--main);color:var(--paper);padding-top:50px;display:flex;flex-direction:column;align-items:center}
+.gate-q{margin-top:8px;font-size:48px;font-weight:700;line-height:64px;text-align:center}
+/* 3 步：一階一階往上 */
+.stair{display:flex;align-items:flex-end;gap:16px}
+.stair-c{width:544px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:44px 48px 0}
+.stair-h{display:flex;align-items:center;gap:24px}
+.stair-n{width:80px;height:80px;border-radius:40px;background:var(--ink);color:var(--paper);font-size:40px;font-weight:700;line-height:80px;text-align:center}
+.stair-t{font-size:48px;font-weight:700;line-height:80px}
+.stair-d{margin-top:20px;font-size:40px;font-weight:500;line-height:60px;color:var(--gray-text)}
+/* 4 步：時間軸，上面寫什麼時候，下面寫做什麼 */
+.time{position:relative;width:1664px;display:flex;gap:32px}
+.time-l{position:absolute;left:192px;top:96px;width:1440px;height:8px;background:var(--ink)}
+.time-a{position:absolute;left:1630px;top:74px;width:34px;height:52px;background:var(--ink)}
+.time-c{position:relative;width:384px;display:flex;flex-direction:column;align-items:center}
+.time-k{font-size:48px;font-weight:700;line-height:64px;color:var(--main)}
+.time-o{margin-top:16px;width:40px;height:40px;border-radius:20px;background:var(--ink)}
+.time-t{margin-top:36px;font-size:48px;font-weight:700;line-height:72px}
+.time-d{margin-top:12px;font-size:40px;font-weight:500;line-height:60px;color:var(--gray-text)}
+/* 5 步：箭頭長條。黑色在下面、白色在上面，就有黑框 */
+.belt{position:relative;width:1664px;height:272px}
+.belt-o{position:absolute;top:0;width:360px;height:176px;background:var(--ink)}
+.belt-i{position:absolute;top:0;width:360px;height:176px;background:var(--paper)}
+.belt-t{position:absolute;top:50px;width:360px;font-size:48px;font-weight:700;line-height:76px;text-align:center}
+.belt-d{position:absolute;top:208px;width:360px;font-size:40px;font-weight:500;line-height:60px;text-align:center;color:var(--gray-text)}
+/* 6 步：排成一直線 */
+.five-s.six1 .five-c{width:264px}
+.five-s.six1 .five-l{left:132px;width:1400px}
+/* 6 步：直排 */
+.down-s.six2 .down-n{width:88px;height:88px;line-height:88px;font-size:40px}
+.down-s.six2 .down-t,.down-s.six2 .down-d{line-height:88px}
+.down-s.six2 .down-l{margin-left:40px;height:20px}
+/* 6 步兩排：第 3 格的線往下、往左，接回第 4 格 */
+.six-g{position:relative;width:1664px;height:92px}
+.six-g1{position:absolute;left:1405px;top:10px;width:6px;height:28px;background:var(--ink)}
+.six-g2{position:absolute;left:253px;top:32px;width:1158px;height:6px;background:var(--ink)}
+.six-g3{position:absolute;left:253px;top:32px;width:6px;height:18px;background:var(--ink)}
+.six-g4{position:absolute;left:230px;top:48px;width:52px;height:34px;background:var(--ink)}
+.six-s.wrap{gap:0}
+.six-s.wrap .six-k{height:272px;padding-top:32px;gap:12px}
+/* 步驟軌：編號用線串起來，右邊的例子上面寫清楚這是什麼 */
+.rail{position:relative}
+.rail-l{position:absolute;left:32px;top:36px;width:8px;height:568px;background:var(--off)}
+.rail-r{position:relative}
+.demo{width:624px;display:flex;flex-direction:column;gap:16px}
+.demo-h{font-size:40px;font-weight:700;line-height:56px;color:var(--main)}
+.demo .demo-i{height:568px}
+
+/* 1 個重點：一個大數字 */
+.stat{display:flex;align-items:center;gap:112px}
+.stat-n{font-size:240px;font-weight:700;line-height:280px;color:var(--main);white-space:nowrap}
+.stat-u{font-size:88px}
+.stat-t{font-size:48px;font-weight:700;line-height:80px}
+.stat-s{margin-top:28px;font-size:36px;font-weight:500;line-height:54px;color:var(--gray-text)}
+/* 5 個重點：一排圖示，沒有框 */
+.icons{width:1664px;display:flex;gap:80px}
+.icons-c{width:268px;display:flex;flex-direction:column;align-items:center}
+.icons-i{width:144px;height:144px}
+.icons-t{margin-top:36px;font-size:48px;font-weight:700;line-height:68px;white-space:nowrap}
+.icons-d{margin-top:12px;font-size:36px;font-weight:500;line-height:54px;text-align:center;color:var(--gray-text);white-space:nowrap}
+/* 6 個重點：圖示在左，沒有框 */
+.hex{width:1664px;display:flex;flex-wrap:wrap;gap:88px 64px}
+.hex-c{width:512px;display:flex;align-items:center;gap:32px}
+.hex-i{width:128px;height:128px;flex-shrink:0}
+.hex-t{font-size:48px;font-weight:700;line-height:68px;white-space:nowrap}
+.hex-d{margin-top:8px;font-size:36px;font-weight:500;line-height:54px;color:var(--gray-text);white-space:nowrap}
+/* 6 個重點：一列一個，中間用細線隔開 */
+.look6{display:flex;flex-direction:column;border-top:4px solid var(--ink)}
+.look6-r{display:flex;border-bottom:4px solid var(--off);padding:0 40px}
+.look6-t{width:280px;font-size:48px;font-weight:700;line-height:96px}
+.look6-d{font-size:40px;font-weight:500;line-height:96px;white-space:nowrap}
+
+/* 三欄並列：每一欄都回答同樣的問題 */
+.side.third{width:512px;height:560px}
+.side.third .side-h{height:120px}
+.tri-b{padding:36px 48px 0;display:flex;flex-direction:column}
+.tri-k{font-size:36px;font-weight:700;line-height:54px;color:var(--main)}
+.tri-k.next{margin-top:36px}
+.tri-p{margin-top:4px;font-size:48px;font-weight:700;line-height:72px}
+/* 太少、剛剛好、太多 */
+.amount{width:512px;height:480px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding-top:48px;display:flex;flex-direction:column;align-items:center}
+.amount-i{width:420px;height:136px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:center}
+.amount-t{margin-top:32px;font-size:64px;font-weight:700;line-height:92px}
+.amount-d{margin-top:12px;font-size:40px;font-weight:500;line-height:60px;text-align:center;color:var(--gray-text)}
+.amount.key1{background:var(--main);box-shadow:none;color:var(--paper)}
+.amount.key1 .amount-d{color:var(--paper)}
+/* 四象限：最想讓人看到的放右上角 */
+.cross{display:flex;flex-direction:column;gap:24px}
+.cross-r{display:flex;align-items:center;gap:24px}
+.cross-y{width:128px;font-size:48px;font-weight:700;line-height:72px;text-align:right;padding-right:16px}
+.cross-c{width:680px;height:224px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);font-size:48px;font-weight:500;line-height:224px;text-align:center}
+.cross-c.key1{background:var(--main);box-shadow:none;color:var(--paper);font-weight:700}
+.cross-x{width:680px;font-size:48px;font-weight:700;line-height:72px;text-align:center}
+
+/* 放大一句：前後文留著，中間那一句放大 */
+.zoom{width:1664px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:48px 72px}
+.zoom-s{font-size:36px;font-weight:500;line-height:60px;color:var(--gray-text)}
+.zoom-t{margin:28px 0;font-size:64px;font-weight:700;line-height:100px}
+/* 前後兩張圖，一樣大，看同一個地方 */
+.shots{display:flex;gap:15px}
+.shots .go{margin-top:152px}
+.shots-c{width:800px;display:flex;flex-direction:column}
+.shots-h{font-size:48px;font-weight:700;line-height:72px;text-align:center}
+.shots-h.now{color:var(--main)}
+.shots-i{margin-top:20px;width:800px;height:500px;box-sizing:border-box;border:4px solid var(--ink);object-fit:cover;background:var(--main-soft)}
+.shots-i.now{border:6px solid var(--main)}
+
+/* 情境主角：這個人做什麼、卡在哪裡、想要什麼 */
+.role{display:flex;align-items:center;gap:112px}
+.role-t{display:flex;flex-direction:column;gap:36px}
+.role-k{font-size:36px;font-weight:700;line-height:54px;color:var(--main)}
+.role-p{margin-top:4px;font-size:48px;font-weight:700;line-height:72px}
+/* 一來一往：兩個人分左右兩邊 */
+.chat.talk{width:1664px}
+.chat.talk .bub{flex:none}
+.msg.r{justify-content:flex-end}
+/* 三個人回答同一題 */
+.views{display:flex;gap:64px}
+.view3{width:512px;display:flex;flex-direction:column;align-items:center}
+.view3 .who{width:200px;height:200px;border-radius:100px;font-size:48px;line-height:200px;background:var(--off);color:var(--ink)}
+.view3-a{margin-top:24px;width:60px;height:36px;background:var(--ink)}
+.view3-b{width:512px;height:260px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700;line-height:76px;text-align:center}
+
+/* 逐行拆解：左邊寫這一行是什麼，右邊是指令原文 */
+.parts{display:flex;flex-direction:column;gap:24px}
+.parts-r{display:flex;align-items:center;gap:32px}
+.parts-k{width:200px;border-radius:16px;background:var(--ink);color:var(--paper);font-size:48px;font-weight:700;line-height:120px;text-align:center}
+.parts-p{flex:1;border-radius:16px;background:var(--tint);padding:0 56px;font-size:48px;font-weight:500;line-height:120px;white-space:nowrap}
+/* 挑一句來用：上面寫什麼時候用，下面是可以直接複製的指令 */
+.picks{display:flex;gap:64px}
+.picks-c{width:512px}
+.picks-h{font-size:48px;font-weight:700;line-height:72px;text-align:center}
+.picks-a{margin:16px auto 20px;width:52px;height:30px;background:var(--ink)}
+.picks-p{height:320px;box-sizing:border-box;border-radius:24px;background:var(--tint);padding:0 48px;display:flex;align-items:center;font-size:48px;font-weight:500;line-height:76px}
+
+/* 選擇題：三個選項一樣大、一樣顏色，不要洩漏答案 */
+.opts{display:flex;flex-direction:column;gap:28px}
+.opt{display:flex;align-items:center;gap:24px}
+.opt-n{width:120px;height:120px;border-radius:60px;background:var(--ink);color:var(--paper);font-size:64px;font-weight:700;line-height:120px;text-align:center}
+.opt-t{flex:1;border-radius:24px;box-shadow:inset 0 0 0 4px var(--ink);padding:0 64px;font-size:48px;font-weight:700;line-height:120px;white-space:nowrap}
+
+/* 先看一次範例，再換自己寫 */
+.try{display:flex;gap:64px}
+.try-c{width:800px;box-sizing:border-box;border-radius:24px;padding:44px 56px 52px}
+.try-c.ex{background:var(--tint)}
+.try-c.me{background:var(--paper);box-shadow:inset 0 0 0 6px var(--main)}
+.try-h{font-size:48px;font-weight:700;line-height:72px}
+.try-c.me .try-h{color:var(--main)}
+.try-r{margin-top:36px;display:flex;align-items:flex-end;gap:24px}
+.try-k{width:168px;font-size:40px;font-weight:500;line-height:80px;color:var(--gray-text)}
+.try-v{width:496px;border-bottom:4px solid var(--tint);font-size:48px;font-weight:700;line-height:76px}
+.try-c.me .try-v{border-bottom:4px solid var(--ink)}
+/* 表格填空：白色的格子是要填的 */
+.tb.low .td{line-height:120px}
+.tb.low .td.head{line-height:108px}
+.td.blank{background:var(--paper);box-shadow:inset 0 0 0 4px var(--main)}
+/* 輪流說、三段討論：一格一段時間，照箭頭走 */
+.turns{margin-top:36px;width:1664px;display:flex;align-items:stretch;gap:15px}
+.turn{width:800px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--main);padding:40px 56px}
+.turns.three .turn{width:512px;padding:40px 48px}
+.turn-h{display:flex;justify-content:space-between;align-items:center}
+.turn-t{font-size:48px;font-weight:700;line-height:72px;color:var(--main)}
+.turn-m{font-size:40px;font-weight:700;line-height:72px}
+.turn-p{margin-top:24px;font-size:48px;font-weight:500;line-height:72px}
+/* 看畫面操作：圖上的編號和右邊的編號一樣 */
+.tour{margin-top:28px;width:1664px;display:flex;gap:64px}
+.tour-w{position:relative;width:960px;height:560px;display:flex}
+.tour-i{width:960px;height:560px;box-sizing:border-box;border:4px solid var(--main);object-fit:cover;background:var(--main-soft)}
+.tour-d{position:absolute;width:80px;height:80px;border-radius:40px;background:var(--main);color:var(--paper);font-size:40px;font-weight:700;line-height:80px;text-align:center}
+.tour-s{width:640px;display:flex;flex-direction:column;justify-content:center;gap:52px}
+.tour-r{display:flex;align-items:flex-start;gap:28px}
+.tour-n{width:80px;height:80px;border-radius:40px;background:var(--main);color:var(--paper);font-size:40px;font-weight:700;line-height:80px;text-align:center;flex-shrink:0}
+.tour-t{font-size:48px;font-weight:700;line-height:80px}
+/* 做完檢查：方框留空，讓學員自己勾 */
+.ck{display:flex;align-items:center;gap:32px}
+.ck-b{width:60px;height:60px;box-sizing:border-box;border:5px solid var(--ink);border-radius:12px}
+
+/* 開場：上課前和下課後 */
+.gain{display:flex;align-items:center;gap:15px}
+.gain-c{width:800px;height:380px;box-sizing:border-box;border-radius:24px;box-shadow:inset 0 0 0 4px var(--off);padding-top:60px;text-align:center;color:var(--off-text)}
+.gain-c.key1{background:var(--main);box-shadow:none;color:var(--paper)}
+.gain-k{font-size:40px;font-weight:700;line-height:60px}
+.gain-t{margin-top:20px;font-size:64px;font-weight:700;line-height:96px}
+/* 收尾：帶走一件事，下面兩格自己填 */
+.take{margin-top:64px;display:flex;gap:64px}
+.take-c{display:flex;align-items:flex-end;gap:24px}
+.take-k{font-size:48px;font-weight:700;line-height:72px;white-space:nowrap}
+.take-l{width:420px;height:4px;background:var(--ink);margin-bottom:8px}
+/* 收尾：3、2、1 */
+.card-n{font-size:132px;font-weight:700;line-height:152px;text-align:center;color:var(--main)}

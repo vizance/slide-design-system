@@ -25,6 +25,7 @@ def slide(code):
     def poly(m):
         return 'style="clip-path:polygon(' + ",".join(f"{x}% {y}%" for x, y in re.findall(r"[ML](\S+) (\S+)", m.group(1))) + ')"'
     h = re.sub(r'outline="([^"]+)"', poly, h)
+    h = re.sub(r'style="([^"]*)"([^>]*?) style="([^"]*)"', r'style="\1;\3"\2', h)   # 本來就有 style 的形狀，合併成一個
     h = re.sub(r'(stroke|fill)="#007A78"', r'style="\1:var(--main)"', h).replace("#007A78", "var(--main)")   # 圖裡寫死的主色也跟著配色換
     h = re.sub(r'<img class="([^"]+)" alt="([^"]*)">', r'<div class="\1 ph"><span>\2</span></div>', h)
     h = re.sub(r"<section([^>]*?)>", lambda m: '<div class="s ' + (re.search(r'class="([^"]*)"', m.group(1)) or ["", ""])[1] + '">', h).replace("</section>", "</div>")
@@ -106,7 +107,7 @@ LINE = FIVE.replace('<p class="foot">', '<i class="guide" style="left:%spx"></i>
 SW = [("var(--main)", "主色 main", "綠、紫、藍其中一種。外框、標題重點字、現在講的這一項"), ("var(--tint)", "淺色 tint", "整份材料的底色：原文、指令、表格、範例"), ("var(--main-soft)", "中間色 main-soft", "表格標題列、課程大綱的連接線、照片空位"), ("#F3C000", "黃 yellow", "這一頁最要看的地方，只當底色，配黑字"), ("#D47C00", "橘黃 time", "只有課程大綱的時間。黃色的字在白底上看不清楚，所以深一點"), ("#111111", "黑 ink", "文字、圖示、外框、箭頭，還有整組一樣重要時的編號"), ("#5F5F5F", "深灰 gray-text", "副標、補充說明、頁尾"), ("#E6E6E6", "淺灰 off", "退後的編號和框，還有大字下面的補充泡泡"), ("#767676", "中灰 off-text", "退後的文字")]
 SW = '<div class="sw">' + "".join(f'<div><i style="background:{c}"></i><b>{n}</b><br>{"跟著配色換" if "var" in c else c}<br>{E(u)}</div>' for c, n, u in SW) + "</div>"
 HEX = '<table class="lv hex"><thead><tr><th>主題</th><th>主色</th><th>中間色</th><th>淺色</th></tr></thead><tbody>' + "".join(f'<tr data-theme="{t["id"]}"><td>{E(t["for"])}</td>' + "".join(f'<td><i class="dot" style="background:{t[k]}"></i>{t[k]}</td>' for k in ("main", "soft", "tint")) + "</tr>" for t in TH) + "</tbody></table>"
-TY = [(132, "大字", "封面、提問、換你練習"), (104, "章節", "章節頁、過場句"), (88, "標題", "每頁最上面的結論，一行最多 18 個字"), (64, "主角", "內容裡最大的字，例如圖解中間的色塊、要輸入的指令"), (48, "內文", "清單、卡片、表格"), (40, "說明", "卡片裡的第二行"), (36, "標籤", "時間、代號"), (32, "小字", "只有課程大綱的兩行說明"), (24, "頁尾", "左下角課程名稱")]
+TY = [(240, "數字", "整頁只有一個大數字時"), (132, "大字", "封面、提問、換你練習"), (104, "章節", "章節頁、過場句"), (88, "標題", "每頁最上面的結論，一行最多 18 個字"), (64, "主角", "內容裡最大的字，例如圖解中間的色塊、要輸入的指令"), (48, "內文", "清單、卡片、表格"), (40, "說明", "卡片裡的第二行"), (36, "標籤", "時間、代號"), (32, "小字", "只有課程大綱的兩行說明"), (24, "頁尾", "左下角課程名稱")]
 OLD = slide("重點 3B")
 # 標題的三種位置：各放一頁真的版型，左邊標出標題和內容的範圍
 TWO = re.sub(r'<div class="row"><p class="num">3</p>.*?</div>', "", OLD, flags=re.S).replace("3 個條件", "2 個條件").replace("page mid", "page low")
