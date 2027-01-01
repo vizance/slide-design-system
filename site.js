@@ -4,28 +4,15 @@ const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [..
 const ro = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('--k', e.contentRect.width / 1920)));
 $$('.sl').forEach(e => ro.observe(e));
 
-// 分層：網址的 # 決定打開到哪一層，其他都收起來
-const L1 = $('#L1'), R1 = $('#R1');
-const only = (q, keep) => $$(q).forEach(e => e.hidden = e !== keep);
-const mark = (a, on, v) => on ? a.setAttribute('aria-current', v) : a.removeAttribute('aria-current');
-const pick = (box, id) => $$('.tile', box).forEach(a => mark(a, a.hash === '#' + id, 'true'));
+// 左邊選，右邊看：網址的 # 決定右邊放哪一頁
+const views = $$('.view'), links = $$('.side a');
 function go(h) {
-  const e = document.getElementById(h);
-  const rule = e?.matches('.rule') ? e : null, inRules = h === 'rules' || !!rule;
-  const fig = e?.closest('.v'), mod = e?.closest('.mod');
-  const chain = [], steps = [];   // 從最外面一路走到目前這一層
-  for (let g = mod ? document.getElementById(mod.dataset.g) : e?.matches('.layer[id^=g]') ? e : null; g; g = document.getElementById(g.dataset.p)) chain.unshift(g);
-  steps.push(...chain.map(g => g.id)); if (mod) steps.push(mod.id);
-  const clu = mod && (e.closest('.clu') || $('.clu', mod)), tabs = mod && $('[data-tabs]', mod);
-  $('#find').hidden = inRules; $('#rules').hidden = !inRules;
-  $$('[data-nav]').forEach(a => mark(a, (a.dataset.nav === 'rules') === inRules, 'page'));
-  $$('.layer[id^=g]').forEach(g => g.hidden = !chain.includes(g)); only('.mod', mod); only('.clu', clu); only('.rule', rule);
-  $('.home-end').hidden = steps.length > 0;
-  [L1, ...chain].forEach((g, i) => { g.classList.toggle('done', !!steps[i]); pick(g, steps[i]); });
-  if (tabs) pick(tabs, clu.id);
-  R1.classList.toggle('done', !!rule); pick(R1, rule?.id);
+  const e = document.getElementById(h), view = e?.closest('.view') || $('#home'), fig = e?.closest('.v');
+  views.forEach(v => v.hidden = v !== view);
+  links.forEach(a => a.hash === '#' + view.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('.back').hidden = view.id === 'home';
   $$('.v.hit').forEach(x => x.classList.remove('hit'));
-  if (fig) { fig.classList.add('hit'); fig.scrollIntoView(); } else scrollTo(0, 0);
+  if (fig) { fig.classList.add('hit'); fig.scrollIntoView({ block: 'center' }); } else scrollTo(0, 0);
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');

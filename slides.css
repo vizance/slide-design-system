@@ -66,7 +66,11 @@ b{font-weight:700}
 
 /* 大字提問：補充的小字放在大字下面；「第一個問題」這種順序用主色標籤，放在大字上面 */
 .big{font-size:132px;font-weight:700;line-height:1.4;text-align:center}
-.big-sub{margin-top:36px;font-size:48px;font-weight:500;line-height:1.5;text-align:center;color:var(--gray-text)}
+.ask{display:flex;flex-direction:column;align-items:flex-start}
+.ask .big{text-align:left}
+.add{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start}
+.add-a{margin-left:48px;width:48px;height:36px;background:var(--off)}
+.add-t{margin-top:-1px;border-radius:20px;background:var(--off);padding:24px 44px;font-size:48px;font-weight:500;line-height:72px}
 .big-tag{margin-bottom:28px;border-radius:38px;background:var(--main);color:var(--paper);padding:0 36px;font-size:40px;font-weight:700;line-height:76px}
 
 /* 課程大綱：照片、時間、編號、3 到 4 個字的名稱、兩行說明。兩段之間的黃色方塊是分鐘數，灰色是休息 */
