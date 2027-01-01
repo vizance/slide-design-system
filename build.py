@@ -51,7 +51,7 @@ for g in D["groups"]:
 
 intents = "".join(f'<a href="#{c}"><span>{E(t)}</span><b>{c}</b></a>' for t, c in D["intents"])
 pages, fit = D["deck"]["pages"], D["deck"]["fit"]
-props = "\n".join(fig(x["id"], x["name"], f'<p>{E(x["why"])}</p><p class="hint2">講義第 {E(x["pages"])}{" 頁" if "頁" not in x["pages"] else ""}</p>', f'<span class="n">{x["count"]} 頁</span>' if x["count"] else "") for x in D["proposals"])
+props = "\n".join(fig(x["id"], x["name"], f'<p>{E(x["why"])}</p>' + (f'<p class="hint2">講義第 {E(x["pages"])}{" 頁" if "頁" not in x["pages"] else ""}</p>' if x["pages"] else ""), f'<span class="n">{x["count"]} 頁</span>' if x["count"] else "") for x in D["proposals"])
 chip = lambda t, s: f'<span class="chip" style="{s}">{t}</span>'
 L2 = slide("M02.L2")
 SW = [("#007A78", "深綠 teal", "外框、標題重點字、現在講的這一項"), ("#E4F1F0", "淺綠 tint", "一般內容的底色"), ("#B2DAD9", "中綠 teal-soft", "表格標題列、連接線、照片空位"), ("#F3C000", "黃 yellow", "這一頁最要看的地方，只當底色，配黑字"), ("#111111", "黑 ink", "文字、圖示，還有整組一樣重要時的編號"), ("#5F5F5F", "深灰 gray-text", "副標、補充說明、頁尾"), ("#E6E6E6", "淺灰 off", "退後的編號和框"), ("#767676", "中灰 off-text", "退後的文字")]

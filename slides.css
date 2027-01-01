@@ -224,6 +224,7 @@ b{font-weight:700}
 .terms .num{width:106px}
 .lab.term{width:400px;font-weight:700}
 .def{width:1110px;box-sizing:border-box;padding:0 40px;border-radius:16px;background:var(--tint);font-size:44px;font-weight:500;line-height:106px}
+.def.off{background:none;color:var(--off-text)}
 
 /* 前後對照長條：1 分鐘 = 12px，120 分鐘 = 1440px */
 .bars{width:1664px;display:flex;flex-direction:column;gap:56px}
