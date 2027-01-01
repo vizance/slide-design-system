@@ -73,7 +73,7 @@ def module(m):
     figs = lambda vs: "\n".join(fig(m, v) for v in vs)
     sub = lambda c: f'<h3 id="{i}{num(c)}">{E(c["name"])}</h3>' if count else f'<h3>{E(c["name"])}</h3>'
     body = "".join(f'{sub(c)}<div class="grid {"four" if count or max(len(x["items"]) for x in cs) > 3 else "three"}">{figs(c["items"])}</div>' for c in cs) if count or len(VS(m)) > 4 else f'<div class="grid">{figs(VS(m))}</div>'
-    if m.get("states"): body += f'<h3 id="{i}進度">講到第幾個、講完回顧</h3><p class="sub">同一款版型換個樣子，每一款都可以這樣用。編號後面加「進度」或「回顧」。</p><div class="grid four">{figs(m["states"])}</div>'
+    if m.get("states"): body += f'<h3 id="{i}進度">講到第幾個、講完回顧</h3><p class="sub">同一款版型換個樣子，編號後面加「進度」或「回顧」。</p><div class="grid four">{figs(m["states"])}</div>'
     jump = f'<nav class="jump" aria-label="跳到數量"><span>有幾{re.sub(r"[0-9 ]|以上", "", cs[0]["name"])}？</span>' + "".join(f'<a href="#{i}{num(c)}">{E(c["name"])}</a>' for c in cs) + (f'<a href="#{i}進度">進度、回顧</a>' if m.get("states") else "") + "</nav>" if count else ""
     return f'''<section class="view mod" id="{i}"><h2>{E(i)}</h2>
 <dl class="fit"><div><dt>適合</dt><dd>{link(m["when"])}</dd></div><div><dt>不適合</dt><dd>{link(m["avoid"])}</dd></div></dl>
