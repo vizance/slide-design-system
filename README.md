@@ -1,6 +1,6 @@
 # 朱騏簡報設計系統
 
-做企業內訓簡報時，用來挑版型的文件。打開網頁，先看這一頁是哪一類，再數有幾個，就能找到對應的版型編號。
+做簡報時，用來挑版型的文件。有兩套：企業內訓和線上課程用「課程版型」，講 YouTube 影片用「極簡線條」。打開網頁，先看這一頁是哪一類，就能找到對應的版型編號。
 
 **網頁：<https://vizance.github.io/slide-design-system/>**
 
@@ -11,7 +11,7 @@
 3. 同一排有好幾款時，看圖片下面寫的「什麼時候用」。點圖片可以放大，看製作時要注意什麼
 4. 討論簡報時直接講編號，例如「這一頁用步驟 5A」
 
-選單分成 3 大類，讓講師判斷講述會不會太多、哪裡要加互動：
+課程版型的選單分成 3 大類，讓講師判斷講述會不會太多、哪裡要加互動：
 
 | 大類 | 什麼時候用 | 類型 |
 | --- | --- | --- |
@@ -23,9 +23,27 @@
 
 已經知道編號或用途時，用最上面的搜尋框比較快，例如輸入「5 步」。用手機看時沒有左邊的選單，「全部版型」那一頁就是選單。
 
-## 怎麼選顏色
+## 講 YouTube 影片時
 
-版型都一樣，只有主色跟著課程主題換。用網頁最上面的按鈕切換。
+按網頁最上面的「YouTube 講解」，左邊的選單會換成極簡線條。白底、黑線，一頁講一個概念，標題正在講的那一個用藍色。
+
+| 類型 | 什麼時候用 |
+| --- | --- |
+| 線條版面 | 封面、換段、一句話、清單、指令、並排小圖 |
+| 線條順序 | 一件接著一件發生的事 |
+| 線條變化 | 變清楚、變多或變少 |
+| 線條比較 | 兩個東西差多少、差在哪裡 |
+| 線條關係 | 誰包含誰、誰連到誰 |
+
+編號沒有數字，例如「線條順序 A」。每一種線代表什麼、錄影時人要放在哪裡，寫在選單的「設計規則」。
+
+這一套的字級和標題位置跟課程版型不同，下面「字要多大」「標題要放多高」講的是課程版型。
+
+想直接給別人看這一套，在網址後面加 `?c=line`。
+
+## 課程版型怎麼選顏色
+
+版型都一樣，只有主色跟著課程主題換。用網頁最上面的前三顆按鈕切換。
 
 | 課程主題 | 主色 |
 | --- | --- |
@@ -73,7 +91,7 @@
 | --- | --- |
 | `modules.json` | 大類、類型、有幾個，還有每款版型的名稱、使用時機和提醒 |
 | `themes.json` | 每套配色的主題和色號 |
-| `slides/<編號>.html` | 每款版型的投影片原始碼，格式是 Claude Slides 的一頁。檔名的編號不留空格，例如 `步驟5A.html` |
+| `slides/<編號>.html` | 每款版型的投影片原始碼，格式是 Claude Slides 的一頁。檔名的編號不留空格，例如 `步驟5A.html`。`線條` 開頭的檔案由 Claude 用程式畫，想改就跟 Claude 說 |
 | `slides.css` | 投影片的樣式 |
 | `img/` | 課程大綱的示範照片 |
 | `site.css` | 網頁本身的樣式 |
@@ -86,11 +104,11 @@
 python3 build.py
 ```
 
-看到 `index.html：10 個類型、98 款版型、3 套配色` 這樣的訊息，就是產生成功。推到 `main` 之後，網頁大約幾分鐘內會更新。
+看到 `index.html：15 個類型、136 款版型、4 套配色` 這樣的訊息，就是產生成功。推到 `main` 之後，網頁大約幾分鐘內會更新。
 
 不要直接改 `index.html`，下次產生時會被蓋掉。
 
-同一個數量放 3 到 4 款。選單裡用空白隔開的每一群，也最多 4 個類型。超過 4 個時，`build.py` 會停下來提醒。
+課程版型同一個數量放 3 到 4 款。選單裡用空白隔開的每一群，也最多 4 個類型。超過 4 個時，`build.py` 會停下來提醒。
 
 ## 看到新的樣板怎麼加
 
@@ -105,7 +123,7 @@ python3 build.py
 
 ## 範例內容
 
-版型裡的會議、人名和日期都是虛構的示範文字。
+版型裡的會議、學習方法、人名、數字和日期都是虛構的示範文字。
 
 照片來自 [Unsplash](https://unsplash.com)，採 [Unsplash 授權](https://unsplash.com/license)。攝影者是 [engin akyurt](https://unsplash.com/photos/red-and-yellow-hand-tool-bPiuY2ZSlvU)、[Terrillo Walls](https://unsplash.com/photos/a-person-writing-on-a-notebook-with-a-pen-vq8vdVxFrtc)、[Mohamed Nohassi](https://unsplash.com/photos/-0xMiYQmk8g)、[Jakub Żerdzicki](https://unsplash.com/photos/someone-is-checking-items-off-a-checklist-weJ7qyjHYwk) 和 [Kat von Wood](https://unsplash.com/photos/person-raising-hand-in-a-classroom-setting-with-audience-W1HWLCLDeN4)。
 

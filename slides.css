@@ -672,3 +672,11 @@ b{font-weight:700}
 .take-l{width:420px;height:4px;background:var(--ink);margin-bottom:8px}
 /* 收尾：3、2、1 */
 .card-n{font-size:132px;font-weight:700;line-height:152px;text-align:center;color:var(--main)}
+
+/* 第四種風格「極簡線條」：白底、沒有外框，標題在左上角，其他都是線。圖的座標寫在每一頁裡，這裡只有固定的位置。
+   ln-e 左上角的小字（現在講到哪一段）、ln-h 標題、ln-s 出處、ln-cam 右邊留給人像的位置。右下角 x 1640、y 800 以後也留給人像 */
+.ln{background:var(--paper)}
+.ln-e{position:absolute;left:96px;top:72px;width:1200px;font-size:32px;font-weight:700;line-height:44px;letter-spacing:3px;color:var(--main)}
+.ln-h{position:absolute;left:96px;top:122px;width:1760px;font-size:72px;font-weight:700;line-height:100px}
+.ln-s{left:96px;bottom:44px;width:1500px;font-size:32px}
+.ln-cam{position:absolute;left:1448px;top:236px;width:376px;height:560px;border-radius:72px;background:#F4F4F4;display:flex;align-items:flex-end;justify-content:center}

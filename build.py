@@ -4,6 +4,7 @@ import collections, json, re, html, pathlib
 R = pathlib.Path(__file__).parent
 D = json.loads((R / "modules.json").read_text())
 TH = json.loads((R / "themes.json").read_text())
+COURSE, LINE = [t for t in TH if t["id"] != "line"], next(t for t in TH if t["id"] == "line")   # 課程簡報的配色、講 YouTube 影片的極簡線條
 E = html.escape
 
 def scope(css):
@@ -13,7 +14,7 @@ def scope(css):
     for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
         sel = sel.strip()
         if sel == ":root": out.append(f":root{{{body}}}"); continue
-        names = [".sl" if s.strip() == "body" else ".sl .s" if s.strip() == "section" else ".sl .s" + s.strip() if s.strip() in (".cover", ".chap") else ".sl " + s.strip() for s in sel.split(",")]
+        names = [".sl" if s.strip() == "body" else ".sl .s" if s.strip() == "section" else ".sl .s" + s.strip() if s.strip() in (".cover", ".chap", ".ln") else ".sl " + s.strip() for s in sel.split(",")]
         out.append(",".join(names) + "{" + body + "}")
     return "\n".join(out)
 
@@ -40,8 +41,11 @@ num = lambda c: re.match(r"\d", c["name"])[0]   # 「5 步」→ 5
 
 # 左邊的選單：外層是大類，大類裡用空白隔成幾小群。一群最多 4 個，再多就會看不完
 MENU = [(g["name"], g["sets"]) for g in D["groups"]]
+LINES = [i for g in D["groups"] if g.get("style") == "line" for c in g["sets"] for i in c]   # 極簡線條的類型。這幾頁有自己的選單和首頁
+n_line = sum(len(VS(M[i])) for i in LINES)
 BIG = {i: n for n, cs in MENU for c in cs for i in c}   # 搜尋「互動法」也找得到
 RULES = [("theme", "配色總覽"), ("standard", "重點層級"), ("align", "版面位置"), ("spec", "字級級距")]
+LINE_RULES = [("lines", "線和顏色的意思"), ("camera", "人像和字級")]
 for name, items in [(n, c) for n, cs in MENU for c in cs] + [(f'{m["name"]} {c["name"]}', c["items"]) for m in M.values() for c in m["sets"]]:
     if len(items) > 4: raise SystemExit(f"「{name}」有一群放了 {len(items)} 個，最多 4 個，請再分一群")
 if sorted(M) != sorted(i for _, cs in MENU for c in cs for i in c): raise SystemExit("有類型沒有分到大類，或分了兩次")
@@ -53,8 +57,12 @@ ALL = [f'{m["name"]} {v["code"]}' for m in M.values() for v in VS(m) + m.get("st
 if len(ALL) != len(set(ALL)): raise SystemExit("有編號重複了")
 
 item = lambda i, n, c="": f'<li><a href="#{i}">{E(n)}' + (f"<small>{c}</small>" if c else "") + "</a></li>"
-rule_items = "".join(item(*x) for x in RULES)
-side = '<ul><li><a href="#home">全部版型</a></li></ul>' + "".join(f"<h2>{E(n)}</h2>" + "".join("<ul>" + "".join(item(i, i) for i in c) + "</ul>" for c in cs) for n, cs in MENU) + f"<h2>設計規則</h2><ul>{rule_items}</ul>"
+rule_items, line_items = "".join(item(*x) for x in RULES), "".join(item(*x) for x in LINE_RULES)
+def menu(line):
+    """左邊的選單有兩份，照現在看的是課程簡報還是極簡線條換"""
+    top, rules = ("line", line_items) if line else ("home", rule_items)
+    return f'<div data-side="{"line" if line else "course"}"><ul><li><a href="#{top}">全部版型</a></li></ul>' + "".join(f"<h2>{E(n)}</h2>" + "".join("<ul>" + "".join(item(i, i) for i in c) + "</ul>" for c in cs) for n, cs in MENU if (cs[0][0] in LINES) == line) + f"<h2>設計規則</h2><ul>{rules}</ul></div>"
+side = menu(False) + menu(True)
 
 def fig(m, v):
     """一個版型：圖、編號、什麼時候用。製作時注意的事，放大才看得到"""
@@ -76,13 +84,14 @@ def module(m):
     body = "".join(f'{sub(c)}<div class="grid {"four" if count or max(len(x["items"]) for x in cs) > 3 else "three"}">{figs(c["items"])}</div>' for c in cs) if count or len(VS(m)) > 4 else f'<div class="grid">{figs(VS(m))}</div>'
     if m.get("states"): body += f'<h3 id="{i}進度">講到第幾個、講完回顧</h3><p class="sub">同一款版型換個樣子，編號後面加「進度」或「回顧」。</p><div class="grid four">{figs(m["states"])}</div>'
     jump = f'<nav class="jump" aria-label="跳到數量"><span>有幾{re.sub(r"[0-9 ]|以上", "", cs[0]["name"])}？</span>' + "".join(f'<a href="#{i}{num(c)}">{E(c["name"])}</a>' for c in cs) + (f'<a href="#{i}進度">進度、回顧</a>' if m.get("states") else "") + "</nav>" if count else ""
-    return f'''<section class="view mod" id="{i}"><h2>{E(i)}</h2>
+    return f'''<section class="view mod" id="{i}"{' data-style="line"' if i in LINES else ""}><h2>{E(i)}</h2>
 <dl class="fit"><div><dt>適合</dt><dd>{link(m["when"])}</dd></div><div><dt>不適合</dt><dd>{link(m["avoid"])}</dd></div></dl>
 {jump}{body}</section>'''
 
 span = lambda m: f'{num(m["sets"][0])} 到 {num(m["sets"][-1])} {re.sub(r"[0-9 ]|以上", "", m["sets"][0]["name"])}' if m.get("count") else ""
 tile = lambda i: f'<a class="tile" href="#{i}"><span class="pic">{slide(f"""{i} {M[i]["thumb"]}""")}</span><span class="tile-n">{i}<small>{span(M[i])}</small></span></a>'
-home = "".join(f'<section class="set n{sum(map(len, cs))}"><h2>{E(n)}</h2><div class="tiles">{"".join(tile(i) for c in cs for i in c)}</div></section>' for n, cs in MENU)
+home = "".join(f'<section class="set n{sum(map(len, cs))}"><h2>{E(n)}</h2><div class="tiles">{"".join(tile(i) for c in cs for i in c)}</div></section>' for n, cs in MENU if cs[0][0] not in LINES)
+line_home = "".join(tile(i) for i in LINES)
 mods = "\n".join(module(m) for m in M.values())
 
 # 搜尋用的資料：編號、名稱、使用時機、其他說明、也算編號的寫法（沒空格的、舊的）。最前面放類型和「5 步」這種，讓人先到那一頁
@@ -96,10 +105,10 @@ old = {v["old"]: key(f'{i} {v["code"]}') for i, m in M.items() for v in VS(m) + 
 for a in sorted({k[:3] for k in old}): old[a] = collections.Counter(re.match(NAMES, x)[0] for k, x in old.items() if k[:4] == a + ".").most_common(1)[0][0]
 data = json.dumps({"find": find, "old": old}, ensure_ascii=False).replace("</", "<\\/")
 
-swap = '<div class="swap" role="group" aria-label="切換配色">' + "".join(f'<button type="button" data-c="{t["id"]}" aria-pressed="false"><i style="background:{t["main"]}"></i>{E(t["for"])}</button>' for t in TH) + "</div>"
+swap = '<div class="swap" role="group" aria-label="切換配色">' + "".join(f'<button type="button" data-c="{t["id"]}" aria-pressed="false"><i style="background:{t["main"]}"></i>{E(t["for"])}</button>' for t in COURSE) + f'<button type="button" data-c="line" aria-pressed="false"><i class="o"></i>{E(LINE["for"])}</button></div>'
 fold = lambda t, body: f'<details class="fold"><summary>{t}</summary>{body}</details>'
 demo = lambda t, c: slide(c).replace("這裡放課程名稱", t["title"]).replace("副標題或上課時間", t["sub"]).replace("課程名稱｜", t["title"] + "｜")
-trio = "".join(f'<div class="trio-c" data-theme="{t["id"]}"><h3><i></i>{E(t["for"])}<small>{t["name"]}</small></h3><p>{E(t["topics"])}</p>' + "".join(f'<figure><div class="pic">{demo(t, c)}</div></figure>' for c in ("轉場 A", "重點 3B 進度")) + "</div>" for t in TH)
+trio = "".join(f'<div class="trio-c" data-theme="{t["id"]}"><h3><i></i>{E(t["for"])}<small>{t["name"]}</small></h3><p>{E(t["topics"])}</p>' + "".join(f'<figure><div class="pic">{demo(t, c)}</div></figure>' for c in ("轉場 A", "重點 3B 進度")) + "</div>" for t in COURSE)
 chip = lambda t, s: f'<span class="chip" style="{s}">{t}</span>'
 L2 = slide("重點 3B 進度")
 FIVE = re.sub(r'<div class="rows">.*?</div>\n</div>', '<div class="rows five">' + "".join(f'<div class="row"><p class="num">{i}</p><p class="lab">{t}</p></div>' for i, t in enumerate(["先定目標", "寄出會議通知和資料", "開會", "整理會議紀錄", "追蹤待辦"], 1)) + "</div>", slide("重點 3B"), flags=re.S).replace("一場好的會議，有", "開一場會，要做").replace("3 個條件", "5 件事")
@@ -115,6 +124,10 @@ MARK = lambda h, a, b, c, d: h.replace('<p class="foot">', f'<i class="zone-a" s
 SPOTS = [(MARK(FIVE.replace("page mid", "page"), 96, 208, 284, 900), "內容多", "標題的框從 96 開始", "內容高過 540"), (MARK(OLD, 152, 264, 382, 814), "內容中等", "從 152 開始", "內容 301 到 540"), (MARK(TWO, 208, 320, 474, 750), "內容少", "從 208 開始", "內容 300 以下")]
 SPOTS = '<div class="trio3">' + "".join(f'<figure><div class="pic">{h}</div><figcaption><b>{n}</b>：{a}<br><small>{b}</small></figcaption></figure>' for h, n, a, b in SPOTS) + "</div>"
 FAR = slide("重點 2A")
+KEY = lambda d: f'<svg viewBox="0 0 120 24" width="120" height="24" aria-hidden="true" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round">{d}</svg>'
+STROKE = [('<path d="M4 12H116"/>', "實線", "確定的，真的有", "事實、現在的路線"), ('<path d="M4 12H116" stroke-dasharray="11 10"/>', "虛線", "還沒發生、被省略，或只是推測", "還沒走的路、被 AI 跳過的步驟"), ('<path d="M4 12H116" stroke-width="5" stroke-dasharray=".5 10"/>', "點線", "自己的聯想", "突然想到的事"), ('<path d="M4 12H116" stroke="#BDBDBD"/>', "灰線", "退後，不是重點", "原本的路、還沒講到的段落"), ('<circle cx="60" cy="12" r="9" fill="#111" stroke="none"/>', "實心點", "已經有的東西", "一本書、一個想法"), ('<circle cx="60" cy="12" r="9"/>', "空心圈", "一個位置，或還空著", "終點、還沒填的答案"), ('<path d="M4 12H116" stroke="#1B64D9" stroke-width="6"/>', "藍色", "標題正在講的那一個", "一頁最多一處")]
+STROKES = '<table class="lv st"><thead><tr><th>樣子</th><th>叫什麼</th><th>代表什麼</th><th>例如</th></tr></thead><tbody>' + "".join(f"<tr><td>{KEY(d)}</td><td><b>{n}</b></td><td>{m}</td><td>{e}</td></tr>" for d, n, m, e in STROKE) + "</tbody></table>"
+SPOT = lambda c: slide(c).replace('<p class="ln-e">', '<i class="cam-zone"></i><p class="ln-e">')
 HOW = '<section class="set how"><h2>編號怎麼看</h2><p class="how-c">步驟 5A</p><dl><dt>步驟</dt><dd>這一頁在做什麼</dd><dt>5</dt><dd>有 5 步</dd><dt>A</dt><dd>5 步的第 1 款</dd></dl><p>「指令 A」這種沒有數字的，不用數有幾個。以前的編號也搜尋得到，例如 M02.L2。</p></section>'
 
 page = f'''<!doctype html>
@@ -133,7 +146,7 @@ page = f'''<!doctype html>
 {scope((R / "slides.css").read_text())}
 {"".join(f'[data-theme={t["id"]}]{{--main:{t["main"]};--main-soft:{t["soft"]};--tint:{t["tint"]}}}' for t in TH)}
 </style>
-<script>(()=>{{const k={json.dumps([t["id"] for t in TH])},q=new URLSearchParams(location.search).get('c');let c=q;if(!k.includes(c))try{{c=localStorage.getItem('c')}}catch(e){{}}document.documentElement.dataset.theme=k.includes(c)?c:k[0]}})()</script>
+<script>(()=>{{const k={json.dumps([t["id"] for t in COURSE])},q=new URLSearchParams(location.search).get('c');let c=q;if(!k.includes(c))try{{c=localStorage.getItem('c')}}catch(e){{}}c=k.includes(c)?c:k[0];document.documentElement.dataset.color=document.documentElement.dataset.theme=c}})()</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
@@ -146,11 +159,16 @@ page = f'''<!doctype html>
 <a class="back" href="#home">全部版型</a>
 <div class="view" id="home">{home}{HOW}
 <section class="set phone"><h2>設計規則</h2><ul>{rule_items}</ul></section>
-<p class="home-end">一共 {n_var} 款版型。最近更新：{D["updated"]}</p></div>
+<p class="home-end">課程簡報一共 {n_var - n_line} 款版型。最近更新：{D["updated"]}</p></div>
+<div class="view" id="line" data-style="line"><h2>講 YouTube 影片用的極簡線條</h2><p class="lead">一頁講一個概念，用線畫出來。字越少越好，其他的用講的。</p>
+<div class="tiles three">{line_home}
+<section class="how"><h2>先記這 3 件事</h2><ul class="mini">{"".join(f"<li>{KEY(STROKE[i][0])}<span>{STROKE[i][2]}</span></li>" for i in (0, 1, 6))}</ul><p><a href="#lines">看全部的線和顏色</a></p></section></div>
+<section class="set phone"><h2>設計規則</h2><ul>{line_items}</ul></section>
+<p class="home-end">極簡線條一共 {n_line} 款版型。標「提案」的是還在試用的版型。最近更新：{D["updated"]}</p></div>
 {mods}
-<section class="view rule" id="theme"><h2>配色總覽</h2><p class="lead">版型都一樣，只有主色跟著課程主題換。最上面的按鈕可以把整個網頁換成另一種顏色。</p>
+<section class="view rule" id="theme"><h2>配色總覽</h2><p class="lead">課程簡報的版型都一樣，只有主色跟著課程主題換。最上面的按鈕可以把整個網頁換成另一種顏色。</p>
 <div class="trio3">{trio}</div>
-<ol class="rules"><li>一份簡報只用一種主色，不在同一份裡混用。</li><li>主題混在一起時，看課程名稱主要在講什麼。例如「用 AI 寫電子報」的主角是 AI，就用紫色。</li><li>黃色、黑色和灰色，三套都一樣。</li></ol>
+<ol class="rules"><li>一份簡報只用一種主色，不在同一份裡混用。</li><li>主題混在一起時，看課程名稱主要在講什麼。例如「用 AI 寫電子報」的主角是 AI，就用紫色。</li><li>黃色、黑色和灰色，三套都一樣。</li><li>講 YouTube 影片時不用這三套，改用<a href="#line">極簡線條</a>。</li></ol>
 {fold("三套主色的色號", HEX)}
 {fold("每種顏色用在哪裡", SW)}
 </section>
@@ -233,6 +251,33 @@ page = f'''<!doctype html>
 <li>教育訓練簡報的標題建議 28 pt 以上，內文 16 pt 以上，差 1.75 倍。一頁最多用三種字級：<a href="https://www.brightcarbon.com/blog/presentation-font-size">BrightCarbon</a></li>
 </ul>
 <p class="sub">1.8 倍是照這些範圍和朱騏自己的講義訂的。他以前的講義，標題大約是內文的 1.7 到 2 倍。</p></details>
+</section>
+<section class="view rule" id="lines" data-style="line"><h2>線和顏色的意思</h2><p class="lead">同一種線，整份簡報都代表同一件事。觀眾看過幾頁就會懂，不用每一頁重新解釋。</p>
+{STROKES}
+<ol class="rules"><li>藍色只給標題正在講的那一個。標題講問題，藍色就放在問題上，不放在解法上。</li><li>幾樣東西一樣重要時，全部用黑色。整頁沒有藍色也可以。</li><li>一張圖只講一個概念。圖裡放不下的，拆成下一頁，或直接用講的。</li><li>箭頭的方向要和標題同一個意思。「從一個關鍵字開始」，箭頭就從關鍵字往外指。</li><li>做完先遮住標題看圖。猜不出這一頁在講什麼，就重畫。</li></ol>
+<details class="fold"><summary>什麼時候用極簡線條，什麼時候用課程版型</summary>
+<table class="lv"><thead><tr><th></th><th>極簡線條</th><th>課程版型</th></tr></thead><tbody>
+<tr><td>用在哪裡</td><td>講解 YouTube 影片</td><td>企業內訓、線上課程</td></tr>
+<tr><td>誰在看</td><td>觀眾邊聽邊看，看完就過去了</td><td>學員要照著做，會回頭翻</td></tr>
+<tr><td>畫面上放什麼</td><td>一張抽象圖，加幾個名稱</td><td>步驟、範例、練習題目</td></tr>
+<tr><td>人在哪裡</td><td>在畫面右邊或右下角</td><td>在投影幕旁邊</td></tr>
+</tbody></table></details>
+<details class="fold"><summary>這些做法從哪裡來</summary>
+<ul class="src">
+<li>一張圖講一個概念，用最基本的形狀和黑白兩色，把不需要的都拿掉：<a href="https://visualizevalue.com/perspectives/visual-thinking">Visualize Value</a></li>
+<li>先做減法，留下來的才看得到：<a href="https://visualizevalue.com/perspectives/simplicity">Visualize Value：Simplicity</a></li>
+<li>每個東西都強調，就等於沒有強調：<a href="https://www.nngroup.com/articles/visual-hierarchy-ux-definition/">Nielsen Norman Group</a></li>
+</ul>
+<p class="sub">每一種線代表什麼，是為這套簡報訂的。藍色和朱騏 YouTube 影片裡的解說板用同一個顏色。</p></details>
+</section>
+<section class="view rule" id="camera" data-style="line"><h2>人像和字級</h2><p class="lead">錄影時人會出現在畫面上，所以先把人的位置留好，圖才不會被擋住。</p>
+<div class="cmp">
+<figure><div class="pic">{slide("線條版面 E")}</div><figcaption><b>字比較多的頁</b>：右邊留一格放人像，灰色框只是佔位置</figcaption></figure>
+<figure><div class="pic">{SPOT("線條變化 D")}</div><figcaption><b>其他頁</b>：右下角留空，可以放圓形的小人像</figcaption></figure>
+</div>
+<ol class="rules"><li>標題固定在左上角，最多兩行，一行最多 24 個字。有人像的頁最多 17 個字。</li><li>標題上面那一行藍色小字，寫現在講到哪一段。</li><li>圖的正中間對齊畫面正中間，不要偏一邊。</li><li>線一律 4px。最重要的那一條可以用 8px。</li></ol>
+<ul class="ty">{"".join(f'<li><b>{s}</b><span style="font-size:{s * .42:.0f}px">{n}</span><small>{E(u)}</small></li>' for s, n, u in [(112, "封面", "影片標題"), (96, "換段", "這一段的名稱"), (80, "一句話", "整頁只有一句話時"), (72, "標題", "每頁左上角"), (40, "名稱", "圖上每一個東西叫什麼"), (32, "說明", "說明、出處、左上角小字")])}</ul>
+<p class="sub">最小的字是 32，因為很多人用手機看影片。課程版型最小是 24。</p>
 </section>
 </main>
 </div>

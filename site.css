@@ -37,7 +37,7 @@ main{max-width:1180px;padding:36px 48px 96px;outline:0}
 /* 切換配色 */
 .swap{display:flex;gap:6px;margin-left:auto}
 .swap button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid #DADADA;border-radius:8px;background:#fff;color:#111;font-family:inherit;font-size:15px;cursor:pointer}
-.swap button i{width:16px;height:16px;border-radius:8px}
+.swap button i{width:16px;height:16px;border-radius:8px}.swap button i.o{border:3px solid #111}
 .swap button[aria-pressed=true]{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main);font-weight:700}
 /* 全部版型：一個類型一張縮圖 */
 #home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
@@ -51,8 +51,15 @@ main{max-width:1180px;padding:36px 48px 96px;outline:0}
 .how-c{margin-top:8px;font-size:30px;font-weight:700;line-height:1.5;color:var(--main)}
 .how dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:4px 0 8px}.how dt{font-weight:700}
 .how p:last-child{font-size:16px;line-height:1.6;color:#5F5F5F}
+/* 極簡線條的首頁 */
+.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px;margin:28px 0 40px}.three .how h2{font-size:22px;line-height:1.5;font-weight:700}
+.mini{margin:8px 0}.mini li{display:flex;align-items:center;gap:16px;padding:8px 0}.mini svg{flex:none;width:80px;height:16px}
+.three .how p:last-child{font-size:inherit;color:inherit}
+.sl .cam-zone{position:absolute;left:1640px;top:800px;width:280px;height:280px;border-radius:140px;background:#F4F4F4}
+.lv svg{display:block}
 /* 一個類型，或一條規則。直接打開網址時瀏覽器會自己捲動，留高一點才不會被頁首蓋住 */
 .view{scroll-margin-top:400px}
+.view>.lead{margin-top:12px;font-size:20px;line-height:1.75;max-width:46em}
 .view>h2{display:flex;align-items:baseline;gap:14px;font-size:34px;line-height:1.35;font-weight:700}.view>h2 small{font-size:18px;font-weight:400;color:#767676}
 .fit{margin:12px 0 32px}.fit div{display:grid;grid-template-columns:64px minmax(0,1fr)}.fit dt{color:#5F5F5F}
 .mod h3{margin:40px 0 12px;font-size:22px;line-height:1.5;font-weight:700;scroll-margin-top:88px}.mod h3+.sub{margin:-8px 0 16px;color:#5F5F5F}
@@ -76,7 +83,7 @@ main{max-width:1180px;padding:36px 48px 96px;outline:0}
 .fold[open]{padding-bottom:28px}
 .fold>:nth-child(2){margin-top:8px}
 /* 規則 */
-.rule .lead{margin-top:12px;font-size:20px;line-height:1.75;max-width:36em}
+.rule .lead{margin-top:12px;font-size:20px;line-height:1.75;max-width:46em}
 .rule .rules{margin-bottom:36px}
 .sub{margin-top:12px;max-width:42em}
 .trio3{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -130,17 +137,17 @@ dialog::backdrop{background:rgba(17,17,17,.72)}
 @media(max-width:900px){
 .top{position:static;flex-wrap:wrap;height:auto;padding:12px 20px}.top h1{flex:1 1 auto;width:auto}
 .seek{flex-basis:100%;max-width:none}
-.swap{width:100%;margin:0}.swap button{flex:1 1 auto;justify-content:center;padding:0 6px;white-space:nowrap}
+.swap{width:100%;margin:0;flex-wrap:wrap}.swap button{flex:1 1 40%;justify-content:center;padding:0 6px;white-space:nowrap}
 .shell{display:block}.side{display:none}
 main{padding:24px 20px 72px}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .back{display:flex;align-items:center;min-height:44px;margin-bottom:8px;font-weight:700}.back::before{content:"←";margin-right:8px}
 .phone{display:block;grid-column:1/-1}.phone li{border-bottom:1px solid #E6E6E6}.phone a{display:flex;align-items:center;min-height:48px;color:#111;text-decoration:none}
 }
 @media(max-width:680px){
-#home{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.how{grid-column:1/-1}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+#home{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.how{grid-column:1/-1}.tiles,.tiles.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.three .how{grid-column:1/-1}
 .view>h2{font-size:28px}
 .grid,.grid.three,.grid.four,.cmp,.trio3,.dlg-d{grid-template-columns:minmax(0,1fr)}
 .sw{grid-template-columns:repeat(2,minmax(0,1fr))}
-.lv,.lv tbody,.lv tr,.lv td{display:block}.lv thead{display:none}.lv tr{border-top:1px solid #E6E6E6;padding:14px 0}.lv td{border:0;padding:3px 0}
+.lv,.lv tbody,.lv tr,.lv td{display:block}.lv thead{display:none}.lv tr{border-top:1px solid #E6E6E6;padding:14px 0}.lv td{border:0;padding:3px 0}.st td:last-child{color:#5F5F5F}.st td:last-child::before{content:"例如："}.phone+.home-end{margin-top:24px}
 .ty span{font-size:22px!important}
 }

@@ -5,14 +5,17 @@ const ro = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('
 $$('.sl').forEach(e => ro.observe(e));
 
 // 左邊選，右邊看：網址的 # 決定右邊放哪一頁
-const views = $$('.view'), links = $$('.side a');
+const views = $$('.view'), links = $$('.side a'), sides = $$('[data-side]');
+const swatch = $$('[data-c]'), paint = () => swatch.forEach(b => b.setAttribute('aria-pressed', b.dataset.c === root.dataset.theme));
 const DATA = JSON.parse($('#data').textContent), FIND = DATA.find;
 const name = h => { try { h = decodeURIComponent(h); } catch (x) {} return DATA.old[h] || h; };   // 以前的編號換成現在的
 function go(h) {
-  const e = document.getElementById(name(h)), view = e?.closest('.view') || $('#home'), fig = e?.closest('.v');
+  const e = document.getElementById(name(h)), view = e?.closest('.view') || $('#home'), fig = e?.closest('.v'), line = view.dataset.style === 'line', top = line ? 'line' : 'home';
   views.forEach(v => v.hidden = v !== view);
   links.forEach(a => name(a.hash.slice(1)) === view.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $('.back').hidden = view.id === 'home';
+  sides.forEach(s => s.hidden = (s.dataset.side === 'line') !== line);   // 極簡線條有自己的選單，也固定用自己的顏色
+  root.dataset.theme = line ? 'line' : root.dataset.color; paint();
+  $('.back').hidden = view.id === top; $('.back').hash = top;
   $$('.v.hit').forEach(x => x.classList.remove('hit'));
   if (fig) { fig.classList.add('hit'); fig.scrollIntoView({ block: 'center' }); } else if (e && e !== view) e.scrollIntoView(); else scrollTo(0, 0);
 }
@@ -53,11 +56,13 @@ $$('[data-zoom]').forEach(b => b.onclick = () => {
 $('button', dlg).onclick = () => dlg.close();
 dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 
-// 配色
-const swatch = $$('[data-c]'), paint = () => swatch.forEach(b => b.setAttribute('aria-pressed', b.dataset.c === root.dataset.theme));
+// 最上面的按鈕：前三顆換配色，最後一顆換成極簡線條
+const show = h => { try { history.pushState(null, '', '#' + h); } catch (x) {} go(h); };
 swatch.forEach(b => b.onclick = () => {
-  root.dataset.theme = b.dataset.c; paint();
-  try { localStorage.setItem('c', b.dataset.c); const u = new URL(location); u.searchParams.set('c', b.dataset.c); history.replaceState(null, '', u); } catch (x) {}
+  const c = b.dataset.c, was = root.dataset.theme;
+  if (c === 'line') { if (was !== 'line') show('line'); return; }
+  root.dataset.color = root.dataset.theme = c; paint();
+  try { localStorage.setItem('c', c); const u = new URL(location); u.searchParams.set('c', c); history.replaceState(null, '', u); } catch (x) {}
+  if (was === 'line') show('home');
 });
-paint();
-go(location.hash.slice(1));
+go(location.hash.slice(1) || (new URLSearchParams(location.search).get('c') === 'line' ? 'line' : 'home'));
