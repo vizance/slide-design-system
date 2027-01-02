@@ -477,12 +477,6 @@ b{font-weight:700}
 .near-m .near-k{font-weight:700;color:var(--main)}
 .near-m .near-t{font-size:64px;line-height:96px}
 .near-d{margin-top:20px;font-size:40px;font-weight:500;line-height:60px}
-/* 2 步：先做這個，再做那個 */
-.then{display:flex;flex-direction:column}
-.then-r{display:flex;align-items:center;gap:56px}
-.then-n{width:176px;height:176px;border-radius:88px;background:var(--ink);color:var(--paper);font-size:64px;font-weight:700;line-height:176px;text-align:center}
-.then-t{font-size:64px;font-weight:700;line-height:100px}
-.then-a{margin:24px 0 24px 62px;width:52px;height:34px;background:var(--ink)}
 /* 2 步：確認過，才能做第二步 */
 .gate{display:flex;align-items:center;gap:24px}
 .gate-c{width:560px;height:320px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding-top:80px;text-align:center}
@@ -490,13 +484,11 @@ b{font-weight:700}
 .gate-d{margin-top:16px;font-size:40px;font-weight:500;line-height:60px;color:var(--gray-text)}
 .gate-m{width:340px;height:340px;box-sizing:border-box;border-radius:170px;background:var(--main);color:var(--paper);padding-top:50px;display:flex;flex-direction:column;align-items:center}
 .gate-q{margin-top:8px;font-size:48px;font-weight:700;line-height:64px;text-align:center}
-/* 3 步：一階一階往上 */
-.stair{display:flex;align-items:flex-end;gap:16px}
-.stair-c{width:544px;box-sizing:border-box;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--ink);padding:44px 48px 0}
-.stair-h{display:flex;align-items:center;gap:24px}
-.stair-n{width:80px;height:80px;border-radius:40px;background:var(--ink);color:var(--paper);font-size:40px;font-weight:700;line-height:80px;text-align:center}
-.stair-t{font-size:48px;font-weight:700;line-height:80px}
-.stair-d{margin-top:20px;font-size:40px;font-weight:500;line-height:60px;color:var(--gray-text)}
+/* 3 步：排成一直線，每一步下面可以寫兩行 */
+.five-s.line3 .five-c{width:544px}
+.five-s.line3 .five-l{left:272px;width:1120px}
+.five-s.line3 .five-t{font-size:48px;line-height:72px}
+.five-s.line3 .five-d{font-size:40px;line-height:60px}
 /* 4 步：時間軸，上面寫什麼時候，下面寫做什麼 */
 .time{position:relative;width:1664px;display:flex;gap:32px}
 .time-l{position:absolute;left:192px;top:96px;width:1440px;height:8px;background:var(--ink)}
@@ -587,12 +579,15 @@ b{font-weight:700}
 .zoom-t{margin:28px 0;font-size:64px;font-weight:700;line-height:100px}
 /* 前後兩張圖，一樣大，看同一個地方 */
 .shots{display:flex;gap:15px}
-.shots .go{margin-top:152px}
+.shots .go{margin-top:92px}
 .shots-c{width:800px;display:flex;flex-direction:column}
 .shots-h{font-size:48px;font-weight:700;line-height:72px;text-align:center}
 .shots-h.now{color:var(--main)}
 .shots-i{margin-top:20px;width:800px;height:500px;box-sizing:border-box;border:4px solid var(--ink);object-fit:cover;background:var(--main-soft)}
 .shots-i.now{border:6px solid var(--main)}
+/* 2 步，各配一張畫面：上面是第幾步、做什麼，兩張圖都用黑框 */
+.shots-k{display:flex;justify-content:center;align-items:center;gap:24px}
+.shots-n{width:72px;height:72px;border-radius:36px;background:var(--ink);color:var(--paper);font-size:40px;font-weight:700;line-height:72px;text-align:center}
 
 /* 情境主角：這個人做什麼、卡在哪裡、想要什麼 */
 .role{display:flex;align-items:center;gap:112px}
